@@ -1,0 +1,21 @@
+{
+  "result": "DNS_FAILED",
+  "code": -3,
+  "error": "[Errno -3] Temporary failure in name resolution",
+  "scope": "System getaddrinfo in the restricted tool environment; fixed public hostname; not a playback or TLS verification test",
+  "hostname": "www.youtube.com",
+  "utc": "2026-10-18T19:30:06.824996+00:00",
+  "standalone_rust_connector": {
+    "result": "DNS_FAILED",
+    "same_dependency_versions_as_servo": true,
+    "cause": "failed to lookup address information: Temporary failure in name resolution",
+    "script_sha256": "8a749745e798f4a17cc8effc05d34ea66b21cf9cf779c6a311d46b24a6327016"
+  },
+  "curl_probe": {
+    "result": "HTTP_200",
+    "command_prefix": "curl -fsSL",
+    "noproxy": true,
+    "downloaded_bytes": 1324258,
+    "scope": "Separate curl command; does not establish native worker connectivity"
+  }
+}

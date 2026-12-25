@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "date": "2026-10-18",
+  "scope": "XGEN application-local storage, protected profiles and joined native navigation rail",
+  "status": {
+    "previous_xgen_ui_candidate": "validated",
+    "current_visibility_and_window_drag_corrections": "Validated and installed; see panel-header.json for current tests, captures and binary identity"
+  },
+  "storage": {
+    "implementation": "Local Gen Cypher 3.0.0 public API; symmetric v3, suite 0x0301, authenticated XGF3 files",
+    "coverage": [
+      "profile catalog",
+      "profile settings and identity",
+      "restorable tab addresses",
+      "global appearance"
+    ],
+    "normal_appearance_path": "$XDG_CONFIG_HOME/genez/appearance.xgen; fallback $HOME/.config/genez/appearance.xgen",
+    "installation_key": "64 random bytes in $XDG_DATA_HOME/genez/vault.key; fallback $HOME/.local/share/genez/vault.key; Unix mode 0600; not an OS keystore",
+    "profile_key": "Independent random 64-byte DEK, wrapped under installation-derived key or optional pattern-derived key; no device-only backup wrapper for a pattern-protected profile",
+    "pattern": {
+      "grid": [
+        4,
+        4
+      ],
+      "distinct_points_min": 6,
+      "distinct_points_max": 16,
+      "transitions": "SHA3-512 prehash and context-bound HKDF-SHA3-512 chain per directed transition",
+      "kdf": "Argon2id v0x13",
+      "memory_mib": 64,
+      "passes": 3,
+      "lanes": 1,
+      "salt_bytes": 32
+    },
+    "migration": "Validate bounded legacy JSON; install XGF3 atomically and authenticate installed bytes before deleting matching originals; preserve divergent originals; never fall back to JSON if ciphertext exists but fails authentication",
+    "guide": "../implementation/xgen-local-storage.md",
+    "tls_changed": false
+  },
+  "ui": {
+    "rail_hit_width_points": 56,
+    "joined_surface_x_points": [
+      0,
+      440
+    ],
+    "content_x_points": 56,
+    "content_max_width_points": 384,
+    "site_viewport_resized_by_module": false,
+    "tab_strip_glyph_and_logo_scale": 0.9,
+    "rail_glyphs_globally_reduced": false,
+    "keyring": "Explicit placeholder under Wallet: no site credential/key storage, import or creation backend"
+  },
+  "checks": {
+    "rust_tests": {
+      "passed": 282,
+      "failed": 0,
+      "application": 47,
+      "cli_and_workers": 14,
+      "desktop": 134,
+      "infrastructure": 87,
+      "counting": "Latest successful results per package; ignored tests and superseded desktop reruns are not counted twice"
+    },
+    "clippy": "Final pass; project targets only; see retained final log",
+    "build": "Optimized browser-profile desktop build succeeded and binary installed",
+    "installed_internal_smoke": {
+      "views": 5,
+      "vertices": 29790,
+      "html_css_commands": 240
+    },
+    "installed_servo_smoke": {
+      "views": 5,
+      "vertices": 29956,
+      "real_frames_presented": 2,
+      "viewport": [
+        1264,
+        772
+      ],
+      "dom_click_counter": 2
+    },
+    "post_cleanup_servo_smoke": "Passed with same counts as installed Servo smoke",
+    "registry_archive_verification": {
+      "archives": 573,
+      "root_lock_sha256": "13b8f255c2ec47dbbdc514ef0cc0d77739564d4e717aaca43e811df70cb1e116",
+      "source_report": "/tmp/genez-xgen-lock-report.json",
+      "stage": "Prior offline dependency preparation; not a new check in this documentation task"
+    }
+  },
+  "capture_provenance": {
+    "renderer": "Real egui shell; CPU mesh export; no interactive desktop session",
+    "site_source": "xgen-native/servo-page-provenance.json",
+    "source_report": "xgen-native/capture-source.json",
+    "visible_site_pixels_compared": 21827604,
+    "visible_site_pixels_identical": true,
+    "page_pixels_resized_or_restyled": false,
+    "network": "Local embedded fixture only",
+    "comparison_scope": "Broader original export set listed in capture-source.json; six representative PNGs retained here"
+  },
+  "captures": [
+    {
+      "path": "xgen-native/launcher.png",
+      "source": "/tmp/genez-xgen-launcher-captures/launcher-660x760.png",
+      "width": 660,
+      "height": 760,
+      "bytes": 89670,
+      "sha256": "34f8792141b23782cb8d8f46cb20c5cfd8a593b9520889764cfec4e884d0dc93",
+      "scope": "Local UI fixture: profile launcher",
+      "modified": false
+    },
+    {
+      "path": "xgen-native/launcher-locked.png",
+      "source": "/tmp/genez-xgen-launcher-captures/launcher-locked-660x760-scrolled.png",
+      "width": 660,
+      "height": 760,
+      "bytes": 85311,
+      "sha256": "788d8921b331cf15b848dcf740a46f199fc05eedd753b1b5b2ed171785ec77de",
+      "scope": "Local UI fixture: locked profile; grid visible after scrolling",
+      "modified": false
+    },
+    {
+      "path": "xgen-native/profiles.png",
+      "source": "/tmp/genez-xgen-launcher-captures/profiles-integrated-1024x620.png",
+      "width": 1024,
+      "height": 620,
+      "bytes": 137510,
+      "sha256": "054506024b4c42bab193a9cecf1e96fa7f523f578b6359ab9dbe633ff3284095",
+      "scope": "Local UI fixture: profile manager over native home; no website pixels",
+      "modified": false
+    },
+    {
+      "path": "xgen-native/favorites.png",
+      "source": "/tmp/genez-xgen-nav-captures/minimal-favorites-1024x768.png",
+      "width": 1024,
+      "height": 768,
+      "bytes": 140951,
+      "sha256": "2fda6286490878d006642b48a8e28f1dc18723655feb1c27e54a60e9ba8d4649",
+      "scope": "Real egui shell using unchanged local Servo page pixels; joined rail and Favorites",
+      "modified": false
+    },
+    {
+      "path": "xgen-native/keyring.png",
+      "source": "/tmp/genez-xgen-nav-captures/minimal-keyring-1024x768.png",
+      "width": 1024,
+      "height": 768,
+      "bytes": 141634,
+      "sha256": "e05c9610ead8525155e00cf4fa48af6da66af9d62289802e898342827901227e",
+      "scope": "Real egui shell using unchanged local Servo page pixels; explicit unavailable keyring",
+      "modified": false
+    },
+    {
+      "path": "xgen-native/analysis.png",
+      "source": "/tmp/genez-xgen-nav-captures/minimal-analysis-1024x768.png",
+      "width": 1024,
+      "height": 768,
+      "bytes": 158341,
+      "sha256": "ebb60a12c529e5aa3f6b2d6b8b185e5a683890cfc9fc32ba4da4aba26a877ee5",
+      "scope": "Real egui shell using unchanged local Servo page pixels; empty analysis state",
+      "modified": false
+    }
+  ],
+  "binaries": {
+    "target/debug/genez": {
+      "bytes": 29389632,
+      "sha256": "228d4e3fd65fb89ab581b5647aa39c01358b2a00b3f261fb568f6423aa08837b"
+    },
+    "target/debug/genez-inspect": {
+      "bytes": 17283896,
+      "sha256": "fe7565847ef17e1e538a5118e50d7adaf8830adc42a4c44e78c42111c1a3a7de"
+    },
+    ".tooling/servo-target/debug/genez-servo": {
+      "bytes": 125287736,
+      "sha256": "b3168432afcd8f82bf9ae578a9f793c5e1b79d64240bb0265bd345fd77558b8e"
+    }
+  },
+  "binary_scope": "Previous validated XGEN/UI candidate only; current correction candidate is not identified or validated by these hashes",
+  "cleanup": {
+    "before_gib": 3.51,
+    "after_gib": 1.39,
+    "freed_gib": 2.12,
+    "optimized_binaries_retained": true
+  },
+  "logs": [
+    {
+      "path": ".tooling/validation/xgen-final-tests.log",
+      "source": "/tmp/genez-xgen-final-tests.log",
+      "sha256": "29b971798674087f0dfd8c0dd53a6c2ee550dc4bd4d4d2e7f256cfca79099faf",
+      "bytes": 35083,
+      "scope": "Successful aggregate before final desktop additions; application 47, CLI 14 and infrastructure 87 retained; superseded desktop result 133"
+    },
+    {
+      "path": ".tooling/validation/xgen-desktop-final.log",
+      "source": "/tmp/genez-xgen-desktop-final.log",
+      "sha256": "187aef80e0ab05cfb59b8b57eda69eebcf38e6d2ebcd7f75d356c9fb0571ae1b",
+      "bytes": 14351,
+      "scope": "Final desktop source tests: 134 passed, 3 ignored"
+    },
+    {
+      "path": ".tooling/validation/xgen-desktop-installed-tests.log",
+      "source": "/tmp/genez-xgen-desktop-installed-tests.log",
+      "sha256": "35c4f202f14697009afffb3bf025e4bf4e03cfd78e55f2f7a56e8c7098b1c0d1",
+      "bytes": 14351,
+      "scope": "Installed-source desktop recheck: 134 passed, 3 ignored"
+    },
+    {
+      "path": ".tooling/validation/xgen-clippy-final.log",
+      "source": "/tmp/genez-xgen-clippy-final.log",
+      "sha256": "b49b3b806c4cb4e277a6064d37b76844dba5b20ad5d605c47e8969fca63acd77",
+      "bytes": 262,
+      "scope": "Final successful Clippy after earlier warnings were corrected"
+    },
+    {
+      "path": ".tooling/validation/xgen-build.log",
+      "source": "/tmp/genez-xgen-build.log",
+      "sha256": "31b34c49fb4305a9677aa199b273903a1ae563bd34f5f95789a018c57b5c805a",
+      "bytes": 157,
+      "scope": "Optimized desktop build"
+    },
+    {
+      "path": ".tooling/validation/xgen-internal.log",
+      "source": "/tmp/genez-xgen-internal.log",
+      "sha256": "b430dfebfb2e10c3c02433ed95afa0e8f4ae229eb85aa1f83d66efad74efdd97",
+      "bytes": 104,
+      "scope": "Installed internal renderer smoke"
+    },
+    {
+      "path": ".tooling/validation/xgen-servo.log",
+      "source": "/tmp/genez-xgen-servo.log",
+      "sha256": "68c219db5e51b84a339b979806093d72d10599445ba4072027fde194d6a4c2a4",
+      "bytes": 142,
+      "scope": "Installed Servo smoke"
+    },
+    {
+      "path": ".tooling/validation/xgen-cleanup.log",
+      "source": "/tmp/genez-xgen-cleanup.log",
+      "sha256": "a4e0fe31f882ca1c09fb033a2b54043cfffb8c6bca8e2e3f190eff6d926117cf",
+      "bytes": 262,
+      "scope": "Workspace cleanup with binaries retained"
+    },
+    {
+      "path": ".tooling/validation/xgen-post-clean.log",
+      "source": "/tmp/genez-xgen-post-clean.log",
+      "sha256": "68c219db5e51b84a339b979806093d72d10599445ba4072027fde194d6a4c2a4",
+      "bytes": 142,
+      "scope": "Installed Servo smoke after cleanup"
+    }
+  ],
+  "limits": [
+    "No independent cryptographic audit or cryptanalytic security proof",
+    "Installation key is a private local file; processes running as the same user may read it",
+    "Lost installation key or forgotten pattern has no recovery reset",
+    "No TLS or site WebCrypto replacement",
+    "No Internet compatibility, physical GPU, audible output or interactive window-manager validation",
+    "Servo retained its prior binary hash and was not rebuilt for this UI lot"
+  ],
+  "current_corrections_report": "panel-header.json",
+  "completed_current_corrections": [
+    "Explicit egui layer ordering prevents joined-rail glass from painting over reopened module text and controls",
+    "Main-window title drag uses native primary-down admission only in free areas; removes legacy delayed whole-tab-strip drag handling"
+  ]
+}

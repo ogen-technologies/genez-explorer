@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "upstream": "https://github.com/GStreamer/gstreamer",
+  "tag": "1.28.2",
+  "source_prefix": "https://raw.githubusercontent.com/GStreamer/gstreamer/1.28.2/subprojects/gst-plugins-bad/gst-libs/gst/mse/",
+  "api": "unstable",
+  "soname": "libgstmse-genez-1.0.so.0",
+  "patch_abi": 1,
+  "license": "LGPL-2.1-or-later; preserve individual source notices",
+  "files": [
+    {
+      "path": "gst/mse/gstappendpipeline-private.h",
+      "sha256_upstream": "d104c9fd21f19b9c26ed2e0d9efc0901cc36de659591d89d4b6f29ba23568dbd",
+      "sha256_local": "b24b4f0f2a65c41adce4d1fc5f43ac70805522be59846584fd47dfb7bfaaf5cc"
+    },
+    {
+      "path": "gst/mse/gstappendpipeline.c",
+      "sha256_upstream": "9ea030449a1c0a369a4b668b0a5d493822ea6d4a7c48d869856baf3a73d96e45",
+      "sha256_local": "77b8df2377f6fe4fa6ec00af3582b7e4cd84b78fa4bdb0fbd54c605e4d0b9f80"
+    },
+    {
+      "path": "gst/mse/gstmediasource-private.h",
+      "sha256_upstream": "d42d37b4577db1de1dfd05c811d7b98746c91ff4a790482111870c00daf5d707",
+      "sha256_local": "d42d37b4577db1de1dfd05c811d7b98746c91ff4a790482111870c00daf5d707"
+    },
+    {
+      "path": "gst/mse/gstmediasource.c",
+      "sha256_upstream": "917e34f0eec79c0ddb8aa3b01e227aa429492293238d1b25de2c83af4189341e",
+      "sha256_local": "d947903b9038eb0e6c5689de57783a9e8e7b0ffa5fa8c2b0c8911281da77195b"
+    },
+    {
+      "path": "gst/mse/gstmediasource.h",
+      "sha256_upstream": "bf93e49701239cc015a5aa95d58cc1dc4c5334c6d157d77c1536b25f50b19519",
+      "sha256_local": "bf93e49701239cc015a5aa95d58cc1dc4c5334c6d157d77c1536b25f50b19519"
+    },
+    {
+      "path": "gst/mse/gstmediasourcesamplemap-private.h",
+      "sha256_upstream": "d6c9af654e21a7f08d31896536f83835e8d204426326c228fda1255879e4bf9f",
+      "sha256_local": "d6c9af654e21a7f08d31896536f83835e8d204426326c228fda1255879e4bf9f"
+    },
+    {
+      "path": "gst/mse/gstmediasourcesamplemap.c",
+      "sha256_upstream": "82825c863cab51aa07a01eb021867201ca0c3ab058f4b9911e59ae254026795f",
+      "sha256_local": "319cdfd8268c86c0369ad405ff009c62a96746ba035392a417f72efe99af446e"
+    },
+    {
+      "path": "gst/mse/gstmediasourcetrack-private.h",
+      "sha256_upstream": "ed22fca8f0b10810d3066b0d3e267a7c62c07293ee9a3d823bb20fdfb180e7e4",
+      "sha256_local": "ed22fca8f0b10810d3066b0d3e267a7c62c07293ee9a3d823bb20fdfb180e7e4"
+    },
+    {
+      "path": "gst/mse/gstmediasourcetrack.c",
+      "sha256_upstream": "7d3081575cbf878e8e897f12182bbcc64fac64b34af872ecfdb0001d879fba4a",
+      "sha256_local": "7d3081575cbf878e8e897f12182bbcc64fac64b34af872ecfdb0001d879fba4a"
+    },
+    {
+      "path": "gst/mse/gstmediasourcetrackbuffer-private.h",
+      "sha256_upstream": "9c4eb56fdce12f618aca4110a9019766e09e98697fd2a34b344e1d761b4b1eea",
+      "sha256_local": "9c4eb56fdce12f618aca4110a9019766e09e98697fd2a34b344e1d761b4b1eea"
+    },
+    {
+      "path": "gst/mse/gstmediasourcetrackbuffer.c",
+      "sha256_upstream": "b7bf8229a11c13a8d50bcd8eca760455c54b449b3d5b4ff7985b99b99fe575b3",
+      "sha256_local": "2f24be4f31d11818d00284f52ff7b9c07c99d559c3ab4347fdd743e0d56e2309"
+    },
+    {
+      "path": "gst/mse/gstmseeventqueue-private.h",
+      "sha256_upstream": "a250b42037315904aeef2c31a2f2718ddf4911559247690218a87f9b58aed089",
+      "sha256_local": "a250b42037315904aeef2c31a2f2718ddf4911559247690218a87f9b58aed089"
+    },
+    {
+      "path": "gst/mse/gstmseeventqueue.c",
+      "sha256_upstream": "1639f1810382db70b83287a4b70d41727fbb78f6414940e96b7d333c8707b10c",
+      "sha256_local": "1639f1810382db70b83287a4b70d41727fbb78f6414940e96b7d333c8707b10c"
+    },
+    {
+      "path": "gst/mse/gstmselogging-private.h",
+      "sha256_upstream": "5a78e1afc003914475e31ec5510e03a57a7856f5ce388dda562a33d6a7690a82",
+      "sha256_local": "5a78e1afc003914475e31ec5510e03a57a7856f5ce388dda562a33d6a7690a82"
+    },
+    {
+      "path": "gst/mse/gstmselogging.c",
+      "sha256_upstream": "9936666a125e77c73497efbcc22e4c33fafd284561a213f8e55f04eec697c768",
+      "sha256_local": "9936666a125e77c73497efbcc22e4c33fafd284561a213f8e55f04eec697c768"
+    },
+    {
+      "path": "gst/mse/gstmsemediatype-private.h",
+      "sha256_upstream": "654395b09137a57fcb676b53dabfebd3ec8ba46ad287c860818d6bb0a2ebf7d6",
+      "sha256_local": "654395b09137a57fcb676b53dabfebd3ec8ba46ad287c860818d6bb0a2ebf7d6"
+    },
+    {
+      "path": "gst/mse/gstmsemediatype.c",
+      "sha256_upstream": "a00cc8f1b8c45c857fdba4aac38175b572c97e69b749d7cc9013740bb245168c",
+      "sha256_local": "a00cc8f1b8c45c857fdba4aac38175b572c97e69b749d7cc9013740bb245168c"
+    },
+    {
+      "path": "gst/mse/gstmsesrc-private.h",
+      "sha256_upstream": "68267980cf14c394c58b1fc817ca538c576e8c34be24a3153f8b84dd36c38ab0",
+      "sha256_local": "68267980cf14c394c58b1fc817ca538c576e8c34be24a3153f8b84dd36c38ab0"
+    },
+    {
+      "path": "gst/mse/gstmsesrc.c",
+      "sha256_upstream": "cca9008a11696bc4fd19d2d0201c0acb2e4b017f880add0efa3133672d5d2e52",
+      "sha256_local": "63655f93abe488c1b72794fa777fc686d80721d0e8f1f428ff039e08851fe74f"
+    },
+    {
+      "path": "gst/mse/gstmsesrc.h",
+      "sha256_upstream": "c28310d283c897201524800ea879cfd727219649fa98ed4d75943f6c937851df",
+      "sha256_local": "c28310d283c897201524800ea879cfd727219649fa98ed4d75943f6c937851df"
+    },
+    {
+      "path": "gst/mse/gstsourcebuffer-private.h",
+      "sha256_upstream": "84d287a8a543771c97c4c18a5a666df9c0fcdb7bf554c2a62a1f17565dcaeb30",
+      "sha256_local": "6d71d1e3dcd9d6f3d94c27afc7f6a02f2a2bca605e8afdbb8d30f3b7bca56c85"
+    },
+    {
+      "path": "gst/mse/gstsourcebuffer.c",
+      "sha256_upstream": "13492aa3f6666b1cc55bbf915475a42c678207539d315b410912bcd0ad2aac2c",
+      "sha256_local": "e12bf9e216d3f5c8ca72c1a9ec8ac966fe3d92d4ed4bfc3e6777c6f463202075"
+    },
+    {
+      "path": "gst/mse/gstsourcebuffer.h",
+      "sha256_upstream": "8b1b98dee35c6d45b2569b742bf71208d2e6ccac11c6f87fbf4a50ce0e41fb3e",
+      "sha256_local": "8b1b98dee35c6d45b2569b742bf71208d2e6ccac11c6f87fbf4a50ce0e41fb3e"
+    },
+    {
+      "path": "gst/mse/gstsourcebufferlist-private.h",
+      "sha256_upstream": "8166c44d5887ca709d8d50775d6c8ee0ebf3796174ae310c8e8d1b9e4ad406da",
+      "sha256_local": "8166c44d5887ca709d8d50775d6c8ee0ebf3796174ae310c8e8d1b9e4ad406da"
+    },
+    {
+      "path": "gst/mse/gstsourcebufferlist.c",
+      "sha256_upstream": "784a412ab668ec1e64ef152a29060e895245e0f94dc01d5d1d2e9d5604793cac",
+      "sha256_local": "784a412ab668ec1e64ef152a29060e895245e0f94dc01d5d1d2e9d5604793cac"
+    },
+    {
+      "path": "gst/mse/gstsourcebufferlist.h",
+      "sha256_upstream": "2a55bb18d69efbee8c59d46852d1c4fef3af8646485ce188eb517fde9f0adb8c",
+      "sha256_local": "2a55bb18d69efbee8c59d46852d1c4fef3af8646485ce188eb517fde9f0adb8c"
+    },
+    {
+      "path": "gst/mse/meson.build",
+      "sha256_upstream": "22183b768e9c4f007d698cc12e788fc96b0a7835ecd2d331dc8fde43f8c63341",
+      "sha256_local": "22183b768e9c4f007d698cc12e788fc96b0a7835ecd2d331dc8fde43f8c63341"
+    },
+    {
+      "path": "gst/mse/mse-prelude.h",
+      "sha256_upstream": "0a25e14319ca201af8298d794a47b0be5f13fa5746182fd742ab2fc111365a02",
+      "sha256_local": "0a25e14319ca201af8298d794a47b0be5f13fa5746182fd742ab2fc111365a02"
+    },
+    {
+      "path": "gst/mse/mse.h",
+      "sha256_upstream": "da46aea211dd3035e4005b2409c2845f4597f9514c7161bf16803533deea8b82",
+      "sha256_local": "da46aea211dd3035e4005b2409c2845f4597f9514c7161bf16803533deea8b82"
+    }
+  ],
+  "license_file": {
+    "path": "COPYING.LIB",
+    "upstream": "https://raw.githubusercontent.com/GStreamer/gstreamer/1.28.2/subprojects/gst-plugins-bad/COPYING",
+    "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+  },
+  "patch": {
+    "path": "genez.patch",
+    "sha256": "e86f91226f25f75bf58b076abf8026727778b5a08235fc67ed13b34316f1360c"
+  },
+  "generated_files": [
+    {
+      "path": "gst/mse/mse-enumtypes-private.c",
+      "sha256": "6011b1d50b74d95f623b1b1cae458ee3bebd6e0759cb599cf0359ea819523509",
+      "generator": "generate-enums.py; GLib glib-mkenums 2.88.0"
+    },
+    {
+      "path": "gst/mse/mse-enumtypes-private.h",
+      "sha256": "f60ee724714d96d781b9f61d803ac03e93445fec036e489771eaf665018530d7",
+      "generator": "generate-enums.py; GLib glib-mkenums 2.88.0"
+    },
+    {
+      "path": "gst/mse/mse-enumtypes.c",
+      "sha256": "735159e1c9c2debd29f196bb9d23dd86aa66c3a551a5d01495794550e1a3f075",
+      "generator": "generate-enums.py; GLib glib-mkenums 2.88.0"
+    },
+    {
+      "path": "gst/mse/mse-enumtypes.h",
+      "sha256": "bf6649b41235b0e3bff003259d9cb40f1a568e9a40813343ef8106e67dabc074",
+      "generator": "generate-enums.py; GLib glib-mkenums 2.88.0"
+    }
+  ],
+  "local_files": [
+    {
+      "path": "genez-mse-version.c",
+      "sha256": "0b3971cd956b80d62227f96bb895b2657899b08195cd9cf58ee629e1137b5670"
+    },
+    {
+      "path": "build-local.sh",
+      "sha256": "e024ea39e053a94f38771720fed818c3a778ee1ddd0726035fa1c8b709a845b2"
+    },
+    {
+      "path": "test-remove.c",
+      "sha256": "adf66427fe540a399d7db7ae4b977ac9c58153f81b8ec98e03c6f4d997dcecdf"
+    },
+    {
+      "path": "generate-enums.py",
+      "sha256": "9f7958db53afdeb326b035ef522d4161991cd0a36a6304d1818f14fb81e85134"
+    }
+  ],
+  "header_packages": [
+    {
+      "archive": "libgstreamer1.0-dev.deb",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gstreamer1.0/libgstreamer1.0-dev_1.28.2-1_amd64.deb",
+      "sha256": "73185705f6a50c5381035829c03fde588150c7c5acb35acc0a198bf6f9b1059f"
+    },
+    {
+      "archive": "libgstreamer-plugins-base1.0-dev.deb",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gst-plugins-base1.0/libgstreamer-plugins-base1.0-dev_1.28.2-1ubuntu0.1_amd64.deb",
+      "sha256": "1de7f9df88023e4c16e14756a5e77fd1e5cff40c0ecac146252fcd4585f8cb55"
+    },
+    {
+      "archive": "libgio-2.0-dev.deb",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/glib2.0/libgio-2.0-dev_2.88.0-1ubuntu0.1_amd64.deb",
+      "sha256": "61064485b5aca20235061ba40ad96479b157d01dd665eae5ada1d6ea633082b5"
+    }
+  ]
+}

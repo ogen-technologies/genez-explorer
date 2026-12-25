@@ -1,0 +1,63 @@
+{
+  "result": "PASS_FOR_REPORTED_SCOPE",
+  "profile": "browser",
+  "binaries": {
+    "target/debug/genez": {
+      "bytes": 33584832,
+      "sha256": "e6a99185cfed99bc14b971e0765dcfd9e086b0ac186b992434f403f8145440a0"
+    },
+    "target/debug/genez-inspect": {
+      "bytes": 17183736,
+      "sha256": "dc388f54de514eee432275ce93817191db718843624583810b53e83420e099d0"
+    },
+    ".tooling/servo-target/debug/genez-servo": {
+      "bytes": 118666848,
+      "sha256": "f19309001b2d5b81e846ce61bf3d37b7bb8ccaf8f724f9ac31aa7cac7e204f39"
+    }
+  },
+  "rust_tests": {
+    "workspace": 227,
+    "native_and_media": 36,
+    "browser_servo_integration": 11
+  },
+  "distinct_rust_tests": 274,
+  "animation": {
+    "scenarios": 6,
+    "native_clicks": 72.0,
+    "visual_updates_per_second_range": [
+      59.616,
+      60.118
+    ],
+    "maximum_visual_gap_ms": 33.426,
+    "freezes_over_250ms": false,
+    "maximum_epoch_error_ms": 0.93
+  },
+  "media": {
+    "sink": "fakesink",
+    "web_audio_nonzero_pcm": true,
+    "context_close_resolved": true,
+    "video_distinct_frames": 24
+  },
+  "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+  "renderer_backend": "software",
+  "unsupported_features": [
+    "Web Animations API",
+    "WebGL/WebGPU",
+    "MSE/DRM",
+    "WebRTC/capture",
+    "MediaElementAudioSource routing"
+  ],
+  "environment_limits": [
+    "Physical GPU device unavailable in sandbox",
+    "Physical audio output not proven; explicit fakesink used",
+    "Native socket test skipped with exit77 EPERM"
+  ],
+  "cleanup": {
+    "workspace_before_gib": 8.62,
+    "workspace_after_gib": 1.28,
+    "workspace_freed_gib": 7.34,
+    "optimized_binaries_retained": true,
+    "temporary_audio_target_removed": true
+  },
+  "vendor_patch_sha256": "921ab6281fa9292e5ba16bafc13131a8b00e9c119957ad1cc60892482881efc3"
+}

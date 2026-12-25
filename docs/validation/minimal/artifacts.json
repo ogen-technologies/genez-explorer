@@ -1,0 +1,84 @@
+{
+  "artifacts": [
+    {
+      "path": "minimal-drawer-1024x768.png",
+      "sha256": "2379ba01b67b8162a4ea9495aab53d41019fe8745dbfa468a1a74f50d09f59a5",
+      "bytes": 104791
+    },
+    {
+      "path": "minimal-drawer-1366x768.png",
+      "sha256": "11b1f5898c2c9c3da7c773728b6e2c2b34bb5d0a4d818c75aff3561b0df12a8d",
+      "bytes": 123022
+    },
+    {
+      "path": "minimal-drawer-1519x902.png",
+      "sha256": "84b6aceef2945540998a6f6e691dfcd4d793a321c555d36296890d615177044d",
+      "bytes": 146515
+    },
+    {
+      "path": "minimal-drawer-1920x1080.png",
+      "sha256": "9a1230682ea070955b762337ca60d73761112256ef1cbd87f7463038ce317574",
+      "bytes": 174187
+    },
+    {
+      "path": "minimal-home-1024x768.png",
+      "sha256": "f2ce35b58d62e42a8287ee634f6c7fe89c20ee734a39ace242bfedfe8f3541ff",
+      "bytes": 48205
+    },
+    {
+      "path": "minimal-home-1366x768.png",
+      "sha256": "a05cf7825ff380622f80c63b9e75824831804bd819dd6ca6a47ff1f62cbf7c01",
+      "bytes": 53651
+    },
+    {
+      "path": "minimal-home-1519x902.png",
+      "sha256": "2303324f4116e8ac041eb85e6d591758d8b24c8607e8c6fe260a36dc0ac95372",
+      "bytes": 60877
+    },
+    {
+      "path": "minimal-home-1920x1080.png",
+      "sha256": "c527eba4d38f898b0e7ac4c2cfc77ab0b06adf44fd4f0491ef42ddbdc3b0e3ee",
+      "bytes": 75374
+    },
+    {
+      "path": "minimal-navigation-1024x768.png",
+      "sha256": "3333b0854be1fac01a1254bede0ceb8c39193980c52ef9c335105ec5673ea47e",
+      "bytes": 104784
+    },
+    {
+      "path": "minimal-navigation-1366x768.png",
+      "sha256": "5b8f4110e7389dc4d46f7e0a876b02609724899249aa357a2690d145604bd2ba",
+      "bytes": 111266
+    },
+    {
+      "path": "minimal-navigation-1519x902.png",
+      "sha256": "1def8601452db5df482de0bf5502088d1a0ef96d1f4b1585c05f8e5f23c38153",
+      "bytes": 126358
+    },
+    {
+      "path": "minimal-navigation-1920x1080.png",
+      "sha256": "4dc657bac41b3b257262c4cebb91ebec710329d8144a7e4404d7290c5f0bc56e",
+      "bytes": 149872
+    },
+    {
+      "path": "minimal-security-1024x768.png",
+      "sha256": "0266b763415e44c4dcfdc1e71be42f83febb33efbd7c2489bd544ade5c4c5c9f",
+      "bytes": 120878
+    },
+    {
+      "path": "minimal-security-1366x768.png",
+      "sha256": "6f69420bf14dbd45358099e95fcd240b2993c2f299ff5669b367611babbc5110",
+      "bytes": 131184
+    },
+    {
+      "path": "minimal-security-1519x902.png",
+      "sha256": "d4683e9aece205259a3603cdbdc09effd403c46b1ff29a357f4bd9d1c3d5fcb9",
+      "bytes": 148118
+    },
+    {
+      "path": "minimal-security-1920x1080.png",
+      "sha256": "65ed6594bc3732b6c6c57fde004cd283beccbf848c87b9d132aa6f23327d0247",
+      "bytes": 173853
+    }
+  ]
+}

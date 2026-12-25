@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-18",
+  "scope": "Native module navigation, compact toolbar, cached glass and precise global colour settings",
+  "navigation": {
+    "rail_width_points": 56,
+    "rail_width_fixed": true,
+    "expanded_icon_labels_removed": true,
+    "module_width_points_max": 384,
+    "module_margin_points": 12,
+    "module_height": "Available page viewport minus two margins",
+    "module_destinations": [
+      "Wallet",
+      "Cloud",
+      "Favorites",
+      "History",
+      "Downloads",
+      "Extensions",
+      "Protection",
+      "Analysis",
+      "Profiles",
+      "Ai",
+      "Session"
+    ],
+    "home": "Select or open a unique Home tab",
+    "controller": "One Panel state across modules and popovers; same module toggles closed, another replaces it",
+    "rail_toggle": "Close active module or reopen last module, Favorites initially; Ctrl+Shift+B",
+    "right_popovers_retained": [
+      "Main menu",
+      "Current site privacy"
+    ],
+    "viewport_or_site_replaced_by_module": false,
+    "input": "Opening releases web pointer/focus; closing gesture consumed; outgoing snapshot inert from next frame; Escape restores opener"
+  },
+  "chrome": {
+    "tabs_height_points": 48,
+    "toolbar_height_points": 40,
+    "previous_toolbar_height_points": 60,
+    "address_height_points": 32,
+    "toolbar_target_points": 32,
+    "rail_and_panel_target_points": 44,
+    "url_lock_points": 18,
+    "total_page_top_points": 88
+  },
+  "glass": {
+    "source": "Already presented PageFrame CPU pixels, region only",
+    "extra_native_capture": false,
+    "gpu_readback": false,
+    "source_mutated": false,
+    "sampling_step_points": 6,
+    "thumbnail_max_pixels": [
+      96,
+      240
+    ],
+    "maximum_refresh_hz": 15,
+    "filter": "Four taps per reduced pixel; three separable box passes",
+    "opacity_tint": 0.86,
+    "rounded_mesh": true,
+    "cache": "One texture; static frames reused, pending revisions rate-limited; session/geometry change forces refresh",
+    "release": "Close completion, missing frame, performance mode and app/profile destruction",
+    "without_frame": "Native tint0.94 without retaining an old site",
+    "performance_mode": "Opaque surface, cache released, no sampling or blur",
+    "motion_ms": {
+      "module_enter": 380,
+      "popover_enter": 360,
+      "exit": 220,
+      "hover": 160
+    }
+  },
+  "appearance": {
+    "roles": 26,
+    "scope": "Global browser appearance, separate from profile identity and security",
+    "base": "Existing UIX Graphite palette",
+    "ui": "Profiles and settings > Display",
+    "editing": [
+      "RGB colour picker",
+      "Exact HEX #RRGGBB",
+      "Draft preview",
+      "Apply",
+      "Cancel",
+      "Reset defaults"
+    ],
+    "controls": "Apply/Cancel/Reset fixed above bounded scrolling content",
+    "navigation_selection_role": "rail_selected",
+    "navigation_selection_foreground_role": "rail_selected_text",
+    "pressed_role": "pressed",
+    "active_switch_foreground_role": "activity_text, independent from application background",
+    "storage": "$XDG_CONFIG_HOME/genez/appearance.json, otherwise $HOME/.config/genez/appearance.json",
+    "format": "Version1 JSON, missing known roles use their default",
+    "max_file_bytes": 32768,
+    "unix_permissions": {
+      "directory": "0700",
+      "file": "0600"
+    },
+    "commit": "Private temporary file, sync, atomic rename, directory sync; links and nonregular files refused",
+    "threading": "Explicit startup load; bounded single-request worker save with real acknowledgement; no I/O per paint",
+    "shutdown_wait_max_seconds": 1,
+    "failed_load": "Defaults and persistent error feedback; explicit Apply can replace malformed JSON",
+    "normal_user_config_changed_by_tools": false
+  },
+  "checks": {
+    "rust_tests": {
+      "passed": 126,
+      "failed": 0,
+      "ignored": 14,
+      "desktop_passed": 112,
+      "cli_and_worker_passed": 14,
+      "ignored_breakdown": {
+        "native_browser_integrations": 11,
+        "explicit_desktop_benchmarks": 3
+      }
+    },
+    "clippy": {
+      "passed": true,
+      "package": "genez-desktop",
+      "options": "--all-targets --no-deps -- -D warnings"
+    },
+    "build": {
+      "passed": true,
+      "profile": "browser",
+      "offline": true,
+      "locked": true,
+      "native_engine_rebuilt": false
+    },
+    "assets": "scripts/verify-design-system.py passed; local font/source/brand hashes and no uix runtime import",
+    "behavior": [
+      "Each rail module preserves active tab, other tabs, session, Arc<PageFrame>, upload count and viewport",
+      "Shortcut, toolbar, home and main-menu actions share the module controller",
+      "No website resize or JavaScript evaluation from module opening/replacement",
+      "Painted custom toolbar and selected rail colours with unchanged site/session/security",
+      "Native edge resize, dismissal frame ownership, next-frame input, focus return, fractional DPI",
+      "Bounded Analysis controls/cards/details with 2000 events, filter cache and empty states",
+      "Fixed appearance actions during actual scrolling in a short window",
+      "Real editor HEX typing, apply/cancel/reset, bounded async persistence, private files, corrupt/oversize/link rejection",
+      "Static glass reuse, revision budget, session invalidation, opaque fallback, transparency and genuine edge blur"
+    ],
+    "page_pixel_exports": {
+      "captures": [
+        "minimal-navigation-1024x768.png",
+        "minimal-menu-1024x768.png",
+        "minimal-security-1024x768.png",
+        "minimal-favorites-1024x768.png",
+        "minimal-analysis-1024x768.png",
+        "minimal-home-1024x768.png",
+        "minimal-navigation-1366x768.png",
+        "minimal-menu-1366x768.png",
+        "minimal-security-1366x768.png",
+        "minimal-favorites-1366x768.png",
+        "minimal-analysis-1366x768.png",
+        "minimal-home-1366x768.png",
+        "minimal-navigation-1519x902.png",
+        "minimal-menu-1519x902.png",
+        "minimal-security-1519x902.png",
+        "minimal-favorites-1519x902.png",
+        "minimal-analysis-1519x902.png",
+        "minimal-home-1519x902.png",
+        "minimal-navigation-1920x1080.png",
+        "minimal-menu-1920x1080.png",
+        "minimal-security-1920x1080.png",
+        "minimal-favorites-1920x1080.png",
+        "minimal-analysis-1920x1080.png",
+        "minimal-home-1920x1080.png"
+      ],
+      "limits": "External Servo pixels; no Internet or interactive desktop validation",
+      "page_frame_source": "/tmp/genez-modules-servo-pages",
+      "page_pixels_resized_or_restyled": false,
+      "renderer": "real egui shell and CPU mesh export",
+      "uniform_test_fixtures_exported_as_sites": false,
+      "visible_site_pixels_compared": 18499002,
+      "visible_site_pixels_identical": true
+    },
+    "custom_theme_pixels": {
+      "capture": "minimal-custom-theme-1519x902.png",
+      "rail_selected_rgb": [
+        74,
+        51,
+        86
+      ],
+      "rail_selected_text_rgb": [
+        255,
+        222,
+        155
+      ],
+      "source": "/tmp/genez-modules-servo-pages",
+      "source_pixels_resized": false,
+      "toolbar_rgb": [
+        28,
+        16,
+        39
+      ],
+      "visible_site_pixels_compared": 869282
+    },
+    "visible_site_pixels_identical_total": 19368284,
+    "installed_smokes": {
+      "servo": {
+        "passed": true,
+        "output": "Interface Servo vérifiée : 5 vues, 29924 sommets tessellés, 2 images réelles présentées, 1264×772 pixels, deux clics DOM : compteur=2."
+      },
+      "internal": {
+        "passed": true,
+        "output": "Interface native vérifiée : 5 vues rendues, 29930 sommets tessellés, 240 commandes HTML/CSS peintes."
+      },
+      "post_cleanup_servo": {
+        "passed": true,
+        "output": "Interface Servo vérifiée : 5 vues, 29924 sommets tessellés, 2 images réelles présentées, 1264×772 pixels, deux clics DOM : compteur=2."
+      }
+    }
+  },
+  "installed_binaries": [
+    {
+      "path": "target/debug/genez",
+      "bytes": 28909760,
+      "sha256": "e43149951beadfb0d4a64dcf27237c1e331bba04823f864c0a95413fce1c693d"
+    },
+    {
+      "path": "target/debug/genez-inspect",
+      "bytes": 17294520,
+      "sha256": "58e36b40292c4e5c6f593e4aa75c9f386083cd8d92137497c5d5b6b481d4e5a8"
+    },
+    {
+      "path": ".tooling/servo-target/debug/genez-servo",
+      "bytes": 125287736,
+      "sha256": "b3168432afcd8f82bf9ae578a9f793c5e1b79d64240bb0265bd345fd77558b8e"
+    }
+  ],
+  "cleanup": {
+    "workspace_bytes_before": 3565223936,
+    "workspace_bytes_after": 1486032896,
+    "bytes_removed": 2079191040,
+    "binary_hashes_unchanged": true,
+    "post_cleanup_servo_smoke_passed": true,
+    "workspace_bytes_after_retaining_validation_artifacts": 1487196160
+  },
+  "captures": [
+    {
+      "path": "docs/validation/navigation-modules/navigation.png",
+      "sha256": "1a5e292d130db235ddb834f53c868779af49219fd7cd1e9c2c6be59e023b32f4",
+      "bytes": 130069
+    },
+    {
+      "path": "docs/validation/navigation-modules/favorites.png",
+      "sha256": "7cede4a417581008e66eed949ebce4d279370a91000c812d896864da6f9a782d",
+      "bytes": 158838
+    },
+    {
+      "path": "docs/validation/navigation-modules/analysis.png",
+      "sha256": "c9bfb4149388c8e70fbfd7ce3f0baff1f4f377b1e87ce9275f66f0ef08bf546f",
+      "bytes": 155629
+    },
+    {
+      "path": "docs/validation/navigation-modules/custom-theme.png",
+      "sha256": "7b5af602e076011605a96adb52ca17ffec39fde86f967baa2c620b11dc6ea535",
+      "bytes": 200192
+    },
+    {
+      "path": "docs/validation/navigation-modules/profiles.png",
+      "sha256": "802ab5b5564101a24c1aa1c2cababc5b0a28007d087c1482cb252f341764db6f",
+      "bytes": 142265
+    },
+    {
+      "path": "docs/validation/navigation-modules/home.png",
+      "sha256": "e771e609aad5857be3a0a87f2117373691ae17c8007f5d8bdbe1eac439620049",
+      "bytes": 290947
+    }
+  ],
+  "limits": [
+    "Captures are real CPU exports of egui primitives, not an interactive Wayland/X11 window-manager validation.",
+    "Page images come from the local embedded HTML through installed Servo with exact viewport dimensions and no external network.",
+    "Profile capture uses Home and a named local UI fixture; it is not an observed visited website.",
+    "Glass uses reduced cached CPU pixels at15Hz maximum, not GPU backdrop-filter; performance and missing-frame paths use native fallback.",
+    "Appearance persistence targets Unix in the present implementation, as the existing profile store.",
+    "Normal page rendering, web APIs and multimedia engine remain unchanged; physical GPU/audio output and Internet compatibility are not newly qualified.",
+    "Only scoped desktop/CLI tests were rerun, not the complete host/native suite or benchmarks."
+  ],
+  "reproduction": {
+    "test": "CARGO_BUILD_JOBS=2 sh scripts/dev-local.sh test --profile browser --offline --locked -p genez-desktop -p genez-cli",
+    "clippy": "CARGO_BUILD_JOBS=2 sh scripts/dev-local.sh clippy --profile browser --offline --locked -p genez-desktop --all-targets --no-deps -- -D warnings",
+    "build": "CARGO_BUILD_JOBS=2 sh scripts/dev-local.sh build --profile browser --offline --locked -p genez-desktop",
+    "captures": "GENEZ_MINIMAL_CAPTURE_DIR + GENEZ_MINIMAL_PAGE_FRAME containing exact native source PNGs; GENEZ_PROFILES_CAPTURE_DIR for owned UI",
+    "launch": "./target/debug/genez",
+    "logs": ".tooling/validation/navigation-modules-*.log"
+  }
+}

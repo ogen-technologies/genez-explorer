@@ -1,0 +1,1 @@
+Servo DOM, ES modules/TLA, CSS Grid/CSSOM, click/pointer, native cookie/storage denial, cookie/storage rejection, blocked third party, resize, two tabs and PNG: OK (/tmp/genez-render-baseline/standards.png)

@@ -1,0 +1,211 @@
+{
+  "result": "PASS",
+  "initial": {
+    "entries": [
+      {
+        "id": "target",
+        "ratio": 1,
+        "visible": true,
+        "top": 20,
+        "rootBottom": 320
+      },
+      {
+        "id": "near",
+        "ratio": 0,
+        "visible": false,
+        "top": 340,
+        "rootBottom": 320
+      }
+    ],
+    "expanded": [
+      {
+        "id": "near",
+        "ratio": 0.75,
+        "visible": true,
+        "top": 340,
+        "rootBottom": 400
+      }
+    ],
+    "scrollY": 0,
+    "margin": "0px 0px 80px 0px",
+    "mediaSource": "undefined",
+    "sourceBuffer": "undefined"
+  },
+  "partial": {
+    "entries": [
+      {
+        "id": "target",
+        "ratio": 1,
+        "visible": true,
+        "top": 20,
+        "rootBottom": 320
+      },
+      {
+        "id": "near",
+        "ratio": 0,
+        "visible": false,
+        "top": 340,
+        "rootBottom": 320
+      },
+      {
+        "id": "target",
+        "ratio": 0.5,
+        "visible": true,
+        "top": 280,
+        "rootBottom": 320
+      }
+    ],
+    "expanded": [
+      {
+        "id": "near",
+        "ratio": 0.75,
+        "visible": true,
+        "top": 340,
+        "rootBottom": 400
+      }
+    ],
+    "scrollY": 0,
+    "margin": "0px 0px 80px 0px",
+    "mediaSource": "undefined",
+    "sourceBuffer": "undefined"
+  },
+  "scrolled": {
+    "entries": [
+      {
+        "id": "target",
+        "ratio": 1,
+        "visible": true,
+        "top": 20,
+        "rootBottom": 320
+      },
+      {
+        "id": "near",
+        "ratio": 0,
+        "visible": false,
+        "top": 340,
+        "rootBottom": 320
+      },
+      {
+        "id": "target",
+        "ratio": 0.5,
+        "visible": true,
+        "top": 280,
+        "rootBottom": 320
+      },
+      {
+        "id": "target",
+        "ratio": 0,
+        "visible": false,
+        "top": 350,
+        "rootBottom": 320
+      },
+      {
+        "id": "target",
+        "ratio": 1,
+        "visible": true,
+        "top": 50,
+        "rootBottom": 320
+      },
+      {
+        "id": "near",
+        "ratio": 1,
+        "visible": true,
+        "top": 40,
+        "rootBottom": 320
+      }
+    ],
+    "expanded": [
+      {
+        "id": "near",
+        "ratio": 0.75,
+        "visible": true,
+        "top": 340,
+        "rootBottom": 400
+      },
+      {
+        "id": "near",
+        "ratio": 1,
+        "visible": true,
+        "top": 40,
+        "rootBottom": 400
+      }
+    ],
+    "scrollY": 300,
+    "margin": "0px 0px 80px 0px",
+    "mediaSource": "undefined",
+    "sourceBuffer": "undefined"
+  },
+  "final": {
+    "entries": [
+      {
+        "id": "target",
+        "ratio": 1,
+        "visible": true,
+        "top": 20,
+        "rootBottom": 320
+      },
+      {
+        "id": "near",
+        "ratio": 0,
+        "visible": false,
+        "top": 340,
+        "rootBottom": 320
+      },
+      {
+        "id": "target",
+        "ratio": 0.5,
+        "visible": true,
+        "top": 280,
+        "rootBottom": 320
+      },
+      {
+        "id": "target",
+        "ratio": 0,
+        "visible": false,
+        "top": 350,
+        "rootBottom": 320
+      },
+      {
+        "id": "target",
+        "ratio": 1,
+        "visible": true,
+        "top": 50,
+        "rootBottom": 320
+      },
+      {
+        "id": "near",
+        "ratio": 1,
+        "visible": true,
+        "top": 40,
+        "rootBottom": 320
+      },
+      {
+        "id": "near",
+        "ratio": 0,
+        "visible": false,
+        "top": 1100,
+        "rootBottom": 320
+      }
+    ],
+    "expanded": [
+      {
+        "id": "near",
+        "ratio": 0.75,
+        "visible": true,
+        "top": 340,
+        "rootBottom": 400
+      },
+      {
+        "id": "near",
+        "ratio": 1,
+        "visible": true,
+        "top": 40,
+        "rootBottom": 400
+      }
+    ],
+    "scrollY": 300,
+    "margin": "0px 0px 80px 0px",
+    "mediaSource": "undefined",
+    "sourceBuffer": "undefined"
+  }
+}

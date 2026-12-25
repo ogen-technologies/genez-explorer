@@ -1,0 +1,163 @@
+{
+  "origin": "UIX handoff provided for this application; no runtime import",
+  "native_theme": "Graphite, independent from browser security",
+  "fonts": {
+    "body": "DM Sans 400",
+    "strong": "DM Sans 600",
+    "display": "Manrope 600",
+    "packaging": "Static TTF instances from local variable WOFF2; regenerated offline by scripts/prepare-design-fonts.py",
+    "license": "SIL OFL 1.1, notices retained beside assets"
+  },
+  "icons": "Lucide ISC source subset; native vector equivalents keep the same action vocabulary",
+  "material": "Opaque native glass fallback with a single bounded shadow per floating group; performance removes shadow and ambience",
+  "retained_assets": [
+    {
+      "path": "fonts/dm-sans-LICENSE",
+      "sha256": "6fbd040a29c2037a765dfb9f2561e9965b5c95c6dcb5dce516089d63d5f17af7"
+    },
+    {
+      "path": "fonts/dm-sans-latin-400.ttf",
+      "sha256": "49caf1cf9a72cd87baffef62a7bab7995ac56e5d927734d5b1732c9b3504c965"
+    },
+    {
+      "path": "fonts/dm-sans-latin-600.ttf",
+      "sha256": "04725628a91f4fdf323225175ef95034c4fe7cd33fa40d6a0e2ee95a547a477a"
+    },
+    {
+      "path": "fonts/dm-sans-latin-ext-400.ttf",
+      "sha256": "54f9e5aeb3f7e6bf4de49ea01cf419001ae1f1b785baaf44278e08c7ff75bf5a"
+    },
+    {
+      "path": "fonts/dm-sans-latin-ext-600.ttf",
+      "sha256": "e44c0390a3bdf33f3ae7421f3749e91d6bc03d2de3df021ab7bc099e6af253f7"
+    },
+    {
+      "path": "fonts/manifest.json",
+      "sha256": "26ce55f2e0cebec6928f3d3ba39dc13de1e73e58ee9ef108b1c930b8ef4397d6"
+    },
+    {
+      "path": "fonts/manrope-LICENSE",
+      "sha256": "d826ab6583b12c26807d8716a545bdbbb672df04f48608a364ba9efdbe501c30"
+    },
+    {
+      "path": "fonts/manrope-latin-600.ttf",
+      "sha256": "d1fe6585a12cb6d4f05142e84d61fdeb7af87232f9d69ed23a0e2fee1b85fbf3"
+    },
+    {
+      "path": "fonts/manrope-latin-ext-600.ttf",
+      "sha256": "fab645d0249275d6ccf335ba1413ce3ca85f233416bbbe9873854666034aeb71"
+    },
+    {
+      "path": "fonts/source/dm-sans-latin-ext-wght-normal.woff2",
+      "sha256": "a5d38fe99f930275684999b462c7123faa063d9e44e73b4b241723d884aa0f49"
+    },
+    {
+      "path": "fonts/source/dm-sans-latin-wght-normal.woff2",
+      "sha256": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543"
+    },
+    {
+      "path": "fonts/source/manrope-latin-ext-wght-normal.woff2",
+      "sha256": "3911b66d9f2e005a4b989223405d0e5032619c668597ba467cc76a23c8fffcfb"
+    },
+    {
+      "path": "fonts/source/manrope-latin-wght-normal.woff2",
+      "sha256": "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972"
+    },
+    {
+      "path": "icons/ArrowLeft.svg",
+      "sha256": "63520199ae95b7ca1b3183b1edbe9a11bab868a0d62c6e5e0e19856bf1268789"
+    },
+    {
+      "path": "icons/ArrowRight.svg",
+      "sha256": "8f9be7c72d92d8451cc909d36b3610e375a81207dd0db6a55bf38b1402908d8b"
+    },
+    {
+      "path": "icons/Check.svg",
+      "sha256": "75a69ba77596c0a2cc89b3d83386cdd802274bbe4b010f625334c5176cf4abe5"
+    },
+    {
+      "path": "icons/ChevronDown.svg",
+      "sha256": "fc061c36ca25e22efbf18ebd6b411bb36ad5bf6a7843890adc98f91c8e2e5a97"
+    },
+    {
+      "path": "icons/ChevronLeft.svg",
+      "sha256": "ea458653b2251df3939c6564d6d30a35374456de34a86d1308e3deccd3f5a911"
+    },
+    {
+      "path": "icons/ChevronRight.svg",
+      "sha256": "7c7098e72323826c45b2efeb8d1c3baa5df04c56e0cfc2128c84171ef738fd91"
+    },
+    {
+      "path": "icons/CircleAlert.svg",
+      "sha256": "2292ddde61e7d8914d1dd38651acf7c5e06970f89bcc6c0adb78ed4804c33fac"
+    },
+    {
+      "path": "icons/Download.svg",
+      "sha256": "7712f26ee5560167aad99817295a902bbbd3781a6c383c75c1029e2ca2185997"
+    },
+    {
+      "path": "icons/ExternalLink.svg",
+      "sha256": "8ae0aa968aa72ddec319c5f8e7e16b47f6eae03c0457452d12c7ea1ffe57cc6f"
+    },
+    {
+      "path": "icons/Info.svg",
+      "sha256": "6af1e2adc41d44b9bb9916ebcd65ab317144351da1e3d02ee008bf86832abc32"
+    },
+    {
+      "path": "icons/LICENSE",
+      "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+    },
+    {
+      "path": "icons/LockKeyhole.svg",
+      "sha256": "686b2d4dacae6153f7af91bd96a372ae8cca23c3bc8bbe8fe78873167faa0ff3"
+    },
+    {
+      "path": "icons/Menu.svg",
+      "sha256": "eb760d27894bba11c382f7297719b52d138719f600fb446bedf1dd9cde4af4a7"
+    },
+    {
+      "path": "icons/Pencil.svg",
+      "sha256": "4b9453c4ad708d7a5e97e4234d7f0ea9a8d6a29afca831b4664930bdcff0d739"
+    },
+    {
+      "path": "icons/Plus.svg",
+      "sha256": "a01640a011b01d1e04bd6d889d60a6ee6e7079d99bab50ea4ac48e9c6d55f52b"
+    },
+    {
+      "path": "icons/Search.svg",
+      "sha256": "07763438ef8252a2600c2c400006dea75bb9d8885300f508bcb5de564de08745"
+    },
+    {
+      "path": "icons/Settings2.svg",
+      "sha256": "b5244b1ee659cbb49315955171db8f9edbc6c9a1abaedf660f32ad80d62d1202"
+    },
+    {
+      "path": "icons/Shield.svg",
+      "sha256": "cd075e708808e728c445f50ae8937a002da2098eb117b24f117491b928f2046e"
+    },
+    {
+      "path": "icons/ShieldCheck.svg",
+      "sha256": "61cf2d6c644ccf33041ceb9cb429413d424fd886417b36f8faa96b34c89c4dfa"
+    },
+    {
+      "path": "icons/Star.svg",
+      "sha256": "640dedd7bfb79e51cafbb868da3a2b02f8de34fbb5ea1f2638a0470f021b61a9"
+    },
+    {
+      "path": "icons/Trash2.svg",
+      "sha256": "300f9da4d21f05544f8a2f01bde79719a8bd9a4aeee517a8d005f87f9c9fd57a"
+    },
+    {
+      "path": "icons/UserRound.svg",
+      "sha256": "1f81c1be3824f9ee5710a444bbebe9d11e2584e8438ad7553de5e43c31d2e8d2"
+    },
+    {
+      "path": "icons/X.svg",
+      "sha256": "54224466199986e5e7409b61c3425378bb75e26adc67cb9e9bd0a31c88b74a87"
+    },
+    {
+      "path": "reference/tokens.json",
+      "sha256": "34b5addcfd63f984c9c17951385ded818f908305edf5ae09120d723932c6209f"
+    }
+  ]
+}

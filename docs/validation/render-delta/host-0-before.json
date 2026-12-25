@@ -1,0 +1,122 @@
+{
+  "benchmark": "genez-host-render-pipeline-v2",
+  "cases": [
+    {
+      "changed_frames": 180,
+      "changed_frames_per_second": 59.926718392682204,
+      "click_to_marker_texture_ms": {
+        "max": 33.854288000000004,
+        "p50": 33.259105999999996,
+        "p95": 33.72779,
+        "samples": 12
+      },
+      "clicks_sent": 12,
+      "clicks_validated_in_texture": 12,
+      "egui_cpu_ms": {
+        "max": 0.478161,
+        "p50": 0.30924799999999997,
+        "p95": 0.399856,
+        "samples": 190
+      },
+      "physical_gpu_upload_measured": false,
+      "received_damage_frames": 0,
+      "received_frames": 180,
+      "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+      "seconds": 3.003668561,
+      "texture_change_gap_ms": {
+        "max": 30.268705,
+        "p50": 16.671149,
+        "p95": 17.222174,
+        "samples": 179
+      },
+      "texture_delta_bytes": 21335024,
+      "texture_deltas": 683,
+      "texture_update_bytes_per_changed_frame": 118527,
+      "texture_update_bytes_per_second": 7102988.7508284245,
+      "verified_damage_frames": 0,
+      "viewport": [
+        960,
+        640
+      ]
+    },
+    {
+      "changed_frames": 180,
+      "changed_frames_per_second": 59.95913339362999,
+      "click_to_marker_texture_ms": {
+        "max": 50.723902,
+        "p50": 33.316152,
+        "p95": 34.356527,
+        "samples": 12
+      },
+      "clicks_sent": 12,
+      "clicks_validated_in_texture": 12,
+      "egui_cpu_ms": {
+        "max": 2.466401,
+        "p50": 1.3207360000000001,
+        "p95": 1.4942600000000001,
+        "samples": 190
+      },
+      "physical_gpu_upload_measured": false,
+      "received_damage_frames": 0,
+      "received_frames": 180,
+      "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+      "seconds": 3.002044723,
+      "texture_change_gap_ms": {
+        "max": 33.154841999999995,
+        "p50": 16.686589,
+        "p95": 17.303023,
+        "samples": 179
+      },
+      "texture_delta_bytes": 22170192,
+      "texture_deltas": 678,
+      "texture_update_bytes_per_changed_frame": 123167,
+      "texture_update_bytes_per_second": 7385030.552724381,
+      "verified_damage_frames": 0,
+      "viewport": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "changed_frames": 113,
+      "changed_frames_per_second": 35.55509180248716,
+      "click_to_marker_texture_ms": {
+        "max": 103.332202,
+        "p50": 79.481903,
+        "p95": 87.432133,
+        "samples": 12
+      },
+      "clicks_sent": 12,
+      "clicks_validated_in_texture": 12,
+      "egui_cpu_ms": {
+        "max": 12.271139999999999,
+        "p50": 9.931975,
+        "p95": 11.009834,
+        "samples": 124
+      },
+      "physical_gpu_upload_measured": false,
+      "received_damage_frames": 0,
+      "received_frames": 113,
+      "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+      "seconds": 3.1781664530000002,
+      "texture_change_gap_ms": {
+        "max": 34.300276,
+        "p50": 27.722957,
+        "p95": 31.06215,
+        "samples": 112
+      },
+      "texture_delta_bytes": 14674384,
+      "texture_deltas": 448,
+      "texture_update_bytes_per_changed_frame": 129861,
+      "texture_update_bytes_per_second": 4617248.409424325,
+      "verified_damage_frames": 0,
+      "viewport": [
+        3840,
+        2160
+      ]
+    }
+  ],
+  "debug_assertions": false,
+  "fixture": "<!doctype html><meta charset=utf-8><title>Host pipeline</title>\n<style>body{margin:0;background:#101820}#marker{position:fixed;left:4px;top:4px;width:8px;height:8px;background:rgb(0,0,0)}\nbutton{position:fixed;left:16px;top:24px;width:128px;height:40px}\n.box{position:fixed;width:120px;height:60px;background:#45d0ba;animation:slide 2s linear infinite alternate}\n#a{left:32px;top:100px}#b{right:32px;bottom:32px;background:#c570e4}\n@keyframes slide{from{transform:translateX(0)}to{transform:translateX(180px)}}\ncanvas{position:fixed;left:32px;top:240px}</style>\n<div id=marker></div><button id=hit>Native click</button><div id=a class=box></div><div id=b class=box></div>\n<canvas width=640 height=80></canvas><script>\nlet count=0;hit.onclick=()=>{count++;marker.style.backgroundColor=`rgb(${count},0,0)`};\nconst c=document.querySelector('canvas').getContext('2d',{alpha:false});\nfunction tick(t){c.fillStyle='#152034';c.fillRect(0,0,640,80);c.fillStyle='#3dff87';c.fillRect((t/4)%480,8,160,64);requestAnimationFrame(tick)}\nrequestAnimationFrame(tick);\n</script>",
+  "measurement": "real Servo + binary pipe + actor + native input + egui CPU draw/tessellation + validated texture delta pixels; excludes GPU upload, window, physical display and Internet"
+}

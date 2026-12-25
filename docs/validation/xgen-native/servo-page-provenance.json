@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "origin": "https://genez.local/welcome",
+  "local": true,
+  "network": "disabled-local-document",
+  "binary": ".tooling/servo-target/debug/genez-servo",
+  "binary_sha256": "b3168432afcd8f82bf9ae578a9f793c5e1b79d64240bb0265bd345fd77558b8e",
+  "fixture": "crates/genez-application/fixtures/welcome.html",
+  "fixture_sha256": "83f0c93a9e450d24ccda08c7a08564989a709734d02753e0e73c5d57a30cae47",
+  "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+  "renderer_backend": "software",
+  "engine": "Servo",
+  "engine_version": "0.7.0",
+  "captures": [
+    {
+      "path": "page-968x680.png",
+      "width": 968,
+      "height": 680,
+      "png_bytes": 153858,
+      "png_sha256": "80ef69445f5ca7cf043f893a1f540781be31d7844448c81abd65ac13d1bc38e9",
+      "document": {
+        "origin": "https://genez.local",
+        "width": 968,
+        "height": 680,
+        "title": "Laboratoire Genez",
+        "background": "rgb(11, 19, 34)",
+        "javascript": "JavaScript actif : HTML5 · CSS · JAVASCRIPT."
+      }
+    },
+    {
+      "path": "page-1310x680.png",
+      "width": 1310,
+      "height": 680,
+      "png_bytes": 162022,
+      "png_sha256": "90c4cabe5cba1fe2df10904462df00aba79f4d28dac5e4c3b4b380966d5e6ac8",
+      "document": {
+        "origin": "https://genez.local",
+        "width": 1310,
+        "height": 680,
+        "title": "Laboratoire Genez",
+        "background": "rgb(11, 19, 34)",
+        "javascript": "JavaScript actif : HTML5 · CSS · JAVASCRIPT."
+      }
+    },
+    {
+      "path": "page-1463x814.png",
+      "width": 1463,
+      "height": 814,
+      "png_bytes": 180603,
+      "png_sha256": "036e82f97b0c00916af8041691115ac6e7134eb263ca239592b8e34d213be002",
+      "document": {
+        "origin": "https://genez.local",
+        "width": 1463,
+        "height": 814,
+        "title": "Laboratoire Genez",
+        "background": "rgb(11, 19, 34)",
+        "javascript": "JavaScript actif : HTML5 · CSS · JAVASCRIPT."
+      }
+    },
+    {
+      "path": "page-1864x992.png",
+      "width": 1864,
+      "height": 992,
+      "png_bytes": 211672,
+      "png_sha256": "b20077d84fd1ba48f3207ae5c3895dceca019a369cc5aa6bda67fe844b4e3987",
+      "document": {
+        "origin": "https://genez.local",
+        "width": 1864,
+        "height": 992,
+        "title": "Laboratoire Genez",
+        "background": "rgb(11, 19, 34)",
+        "javascript": "JavaScript actif : HTML5 · CSS · JAVASCRIPT."
+      }
+    }
+  ],
+  "page_content_modified": false,
+  "images_resized": false,
+  "blocked_external_fixture_resources": [
+    "https://images.example.net/banner.png",
+    "https://metrics.example.net/analytics.js"
+  ]
+}

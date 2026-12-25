@@ -1,0 +1,127 @@
+{
+  "result": "PASS_FOR_REPORTED_SCOPE",
+  "measured_at_utc": "2026-10-18T02:31:55Z",
+  "profile": "browser",
+  "binaries": {
+    "target/debug/genez": {
+      "bytes": 29345344,
+      "sha256": "ba1bde290c1f495c1592c2437abd890d1a2efc0248f1d9f6b6ca2e136ab6fc58"
+    },
+    "target/debug/genez-inspect": {
+      "bytes": 17273976,
+      "sha256": "82b737ef992d6f2bf64cd10753faa7a48c2a8494976ca6360fa5b9066262ed05"
+    },
+    ".tooling/servo-target/debug/genez-servo": {
+      "bytes": 125177248,
+      "sha256": "721a147565135747c50e068187f318525d3a236b8f45813ae8e91a430ea94a64"
+    }
+  },
+  "rust_tests": {
+    "host": 211,
+    "native_and_media": 51,
+    "browser_servo_integration": 11
+  },
+  "distinct_rust_correctness_tests": 273,
+  "explicit_rust_benchmarks": 3,
+  "checks": {
+    "host_clippy": "PASS",
+    "native_clippy_own_packages": "PASS",
+    "vendor_patch_byte_for_byte": "PASS",
+    "installed_desktop_servo_smoke": "PASS",
+    "installed_internal_smoke": "PASS",
+    "visibility_animations_timers_audio_resume_hidden_exports": "PASS",
+    "webgl1_webgl2_shaders_and_exported_pixels": "PASS",
+    "html_media_replay_and_webaudio_pcm": "PASS",
+    "mixed_media_24_distinct_video_frames": "PASS",
+    "post_cleanup_installed_servo_smoke": "PASS_2_NATIVE_CLICKS"
+  },
+  "architecture": {
+    "host_rgba_pool_frames": 2,
+    "host_rgba_pool_max_capacity_bytes": 67108864,
+    "gui_conversion_cache_images": 1,
+    "gui_conversion_cache_max_capacity_bytes": 33554432,
+    "max_texture_patches_per_frame": 16,
+    "in_flight_captures_per_session": 1,
+    "unconsumed_frame_blocks_capture": true,
+    "input_dispatched_before_pixel_preparation": true,
+    "closed_generations_cannot_publish_late_events": true,
+    "minimized_window_requests_hidden_state": true,
+    "native_hidden_throttling": true,
+    "document_page_visibility_events": true,
+    "initial_hidden_creation_atomic_guaranteed": false
+  },
+  "benchmarks": {
+    "frame-upload": "fluidity-frame-upload.json",
+    "frame-pool": "fluidity-frame-pool.json",
+    "host-pipeline": "fluidity-host-pipeline.json",
+    "background": "fluidity-background.json",
+    "animations": "fluidity-animations.json",
+    "visibility": "fluidity-visibility.json",
+    "media": "fluidity-media.json",
+    "mixed-media": "fluidity-mixed-media.json",
+    "webgl": "fluidity-webgl.json"
+  },
+  "background": {
+    "order": "ABBA",
+    "fixture_and_renderer_match": true,
+    "seconds_per_window": 1.75,
+    "cpu_tick_hz": 100,
+    "legacy_background_ticks": [
+      17,
+      18
+    ],
+    "native_hidden_ticks": [
+      0,
+      0
+    ],
+    "legacy_background_raf_callbacks": [
+      58,
+      59
+    ],
+    "native_hidden_raf_callbacks": [
+      0,
+      0
+    ],
+    "note": "0 observed ticks means below 10ms process CPU resolution, not zero resource use. This does not measure foreground FPS."
+  },
+  "animations": {
+    "cases": 6,
+    "passed": true,
+    "css_raf_canvas_updates_per_second": [
+      59.558,
+      60.239
+    ],
+    "webgl_updates_per_second": [
+      53.235,
+      53.989
+    ],
+    "maximum_visual_gap_ms": 34.345,
+    "freezes_over_250ms": false,
+    "native_clicks_validated": 72.0
+  },
+  "environment": {
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+    "logical_cpus": 16,
+    "observed_renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+    "physical_gpu_verified": false,
+    "physical_audio_verified": false,
+    "test_audio_sink": "fakesink_explicit"
+  },
+  "limits": [
+    "GPU readback and full RGBA IPC remain.",
+    "Isolated CPU microbenchmark times must not be added to claim an end-to-end frame time.",
+    "Host pipeline validates egui texture pixels and excludes GPU upload, window and monitor scanout.",
+    "No browser market comparison or physical hardware acceleration claim.",
+    "Initial hidden is requested after WebView creation, with no atomic pre-parser guarantee.",
+    "Hidden coordinate scrolling has no hit-test surface; hidden programmatic DOM scroll is validated instead.",
+    "Servo MediaSource/SourceBuffer, adaptive YouTube, Web Animations and shared GPU textures remain unsupported."
+  ],
+  "cleanup": {
+    "workspace_bytes_after": 1396969472,
+    "workspace_gib_after": 1.301,
+    "cargo_intermediates_removed": true,
+    "offline_tools_and_runnable_binaries_preserved": true,
+    "native_build_directory_removed": true,
+    "native_build_bytes_removed": 3507433472
+  }
+}

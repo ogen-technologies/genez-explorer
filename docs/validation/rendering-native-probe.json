@@ -1,0 +1,421 @@
+{
+  "schema": 1,
+  "timestamp_utc": "2026-10-18T00:31:46.017039+00:00",
+  "status": "completed",
+  "binary": ".tooling/servo-target/debug/genez-servo",
+  "binary_sha256": "f19309001b2d5b81e846ce61bf3d37b7bb8ccaf8f724f9ac31aa7cac7e204f39",
+  "rebuilt_native_engine": false,
+  "profile": "Strict",
+  "origin": "https://genez.local/welcome",
+  "local_document": true,
+  "network_allowed": false,
+  "expected_user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Servo/0.7.0 Firefox/153.0 Genez/0.1",
+  "document": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Servo/0.7.0 Firefox/153.0 Genez/0.1",
+    "appVersion": "4.0",
+    "platform": "Linux",
+    "origin": "https://genez.local",
+    "devicePixelRatio": 1,
+    "viewport": [
+      1000,
+      600
+    ],
+    "canvas2d": true,
+    "fontSizePx": 16,
+    "sample": "GENEZ navigateur moderne — café é è ç à 0123456789",
+    "fonts": [
+      {
+        "family": "Arial",
+        "canvasFont": "16px \"Arial\"",
+        "width": 415,
+        "actualBoundingBoxAscent": 17.1,
+        "actualBoundingBoxDescent": 4.683333333333334
+      },
+      {
+        "family": "sans-serif",
+        "canvasFont": "16px sans-serif",
+        "width": 412,
+        "actualBoundingBoxAscent": 17.1,
+        "actualBoundingBoxDescent": 4.683333333333334
+      },
+      {
+        "family": "serif",
+        "canvasFont": "16px serif",
+        "width": 415,
+        "actualBoundingBoxAscent": 17.1,
+        "actualBoundingBoxDescent": 4.683333333333334
+      },
+      {
+        "family": "Liberation Sans",
+        "canvasFont": "16px \"Liberation Sans\"",
+        "width": 401,
+        "actualBoundingBoxAscent": 14.483333333333333,
+        "actualBoundingBoxDescent": 3.3833333333333333
+      },
+      {
+        "family": "Noto Sans",
+        "canvasFont": "16px \"Noto Sans\"",
+        "width": 412,
+        "actualBoundingBoxAscent": 17.1,
+        "actualBoundingBoxDescent": 4.683333333333334
+      },
+      {
+        "family": "Noto Serif",
+        "canvasFont": "16px \"Noto Serif\"",
+        "width": 415,
+        "actualBoundingBoxAscent": 17.1,
+        "actualBoundingBoxDescent": 4.683333333333334
+      },
+      {
+        "family": "monospace",
+        "canvasFont": "16px monospace",
+        "width": 500,
+        "actualBoundingBoxAscent": 14.85,
+        "actualBoundingBoxDescent": 3.7666666666666666
+      }
+    ],
+    "features": {
+      "FontFace": "undefined",
+      "documentFonts": "object",
+      "IntersectionObserver": "undefined",
+      "Worker": "function",
+      "variableFonts": false,
+      "containerQueries": false
+    }
+  },
+  "worker": {
+    "status": "error",
+    "message": "Worker error"
+  },
+  "system_fontconfig": {
+    "Arial": {
+      "returncode": 0,
+      "match": "Liberation Sans|Regular|/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+    },
+    "sans-serif": {
+      "returncode": 0,
+      "match": "Noto Sans|Regular|/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf"
+    },
+    "serif": {
+      "returncode": 0,
+      "match": "Noto Serif|Regular|/usr/share/fonts/truetype/noto/NotoSerif-Regular.ttf"
+    },
+    "Liberation Sans": {
+      "returncode": 0,
+      "match": "Liberation Sans|Regular|/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+    },
+    "Noto Sans": {
+      "returncode": 0,
+      "match": "Noto Sans|Regular|/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf"
+    },
+    "Noto Serif": {
+      "returncode": 0,
+      "match": "Noto Serif|Regular|/usr/share/fonts/truetype/noto/NotoSerif-Regular.ttf"
+    },
+    "monospace": {
+      "returncode": 0,
+      "match": "DejaVu Sans Mono|Book|/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
+    }
+  },
+  "comparisons": {
+    "arial_matches_liberation_sans": false,
+    "sans_matches_noto_sans": true,
+    "serif_matches_noto_serif": true
+  },
+  "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+  "renderer_backend": "software",
+  "probe_fixture_sha256": "651ffe6fa7c1c8a8acf77460bb1ee8460b39e7080aa414d4b5efa88e8132a4b9",
+  "screenshot": {
+    "path": "/tmp/genez-rendering-native-probe/canvas.png",
+    "width": 1000,
+    "height": 600,
+    "sha256": "d0b6b66f003b075896a8b95fc6c0890ae785ee452d5b095bf8de693e3650a8b4"
+  },
+  "console": [],
+  "blocked_resources": [],
+  "limitations": [
+    "Local restricted document, not the Google results page. No conclusion that Google modern UI is restored.",
+    "No HTTP User-Agent header observation: local content uses no network.",
+    "Canvas measurements compare fallback geometry; they do not identify the exact font glyph source.",
+    "Worker blob execution may be denied by the local CSP/background-load policy. No policy relaxation used.",
+    "DPR is the headless Servo view default, not a test of the Ubuntu display scale.",
+    "A second native launch was used only after the follow-up requested DOM/computed-style and production-whitelist comparisons; no rebuild or policy relaxation."
+  ],
+  "native_whitelist_fontconfig": {
+    "inherited_key_names": [
+      "DBUS_SESSION_BUS_ADDRESS",
+      "DISPLAY",
+      "WAYLAND_DISPLAY",
+      "XAUTHORITY",
+      "XDG_RUNTIME_DIR"
+    ],
+    "library_path": ".tooling/servo-sysroot/usr/lib/x86_64-linux-gnu",
+    "matches": {
+      "Arial": {
+        "returncode": 0,
+        "match": "Liberation Sans|Regular|/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+        "stderr": ""
+      },
+      "sans-serif": {
+        "returncode": 0,
+        "match": "Noto Sans|Regular|/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
+        "stderr": ""
+      },
+      "serif": {
+        "returncode": 0,
+        "match": "Noto Serif|Regular|/usr/share/fonts/truetype/noto/NotoSerif-Regular.ttf",
+        "stderr": ""
+      },
+      "Liberation Sans": {
+        "returncode": 0,
+        "match": "Liberation Sans|Regular|/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+        "stderr": ""
+      },
+      "Noto Sans": {
+        "returncode": 0,
+        "match": "Noto Sans|Regular|/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
+        "stderr": ""
+      },
+      "Noto Serif": {
+        "returncode": 0,
+        "match": "Noto Serif|Regular|/usr/share/fonts/truetype/noto/NotoSerif-Regular.ttf",
+        "stderr": ""
+      },
+      "monospace": {
+        "returncode": 0,
+        "match": "DejaVu Sans Mono|Book|/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+        "stderr": ""
+      }
+    }
+  },
+  "native_whitelist_probe": {
+    "schema": 1,
+    "timestamp_utc": "2026-10-18T00:32:51.910054+00:00",
+    "status": "passed",
+    "binary": ".tooling/servo-target/debug/genez-servo",
+    "binary_sha256": "f19309001b2d5b81e846ce61bf3d37b7bb8ccaf8f724f9ac31aa7cac7e204f39",
+    "rebuilt_native_engine": false,
+    "profile": "Strict",
+    "origin": "https://genez.local/welcome",
+    "local_document": true,
+    "network_allowed": false,
+    "expected_user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Servo/0.7.0 Firefox/153.0 Genez/0.1",
+    "document": {
+      "bodyFontFamily": "sans-serif",
+      "bodyFontSize": "16px",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Servo/0.7.0 Firefox/153.0 Genez/0.1",
+      "appVersion": "4.0",
+      "platform": "Linux",
+      "origin": "https://genez.local",
+      "devicePixelRatio": 1,
+      "viewport": [
+        1000,
+        600
+      ],
+      "canvas2d": true,
+      "fontSizePx": 16,
+      "sample": "GENEZ navigateur moderne — café é è ç à 0123456789",
+      "fonts": [
+        {
+          "family": "Arial",
+          "dom": {
+            "fontFamily": "Arial",
+            "fontSize": "16px",
+            "width": 415,
+            "height": 21.816666666666666
+          },
+          "canvasFont": "16px \"Arial\"",
+          "width": 415,
+          "actualBoundingBoxAscent": 17.1,
+          "actualBoundingBoxDescent": 4.683333333333334
+        },
+        {
+          "family": "sans-serif",
+          "dom": {
+            "fontFamily": "sans-serif",
+            "fontSize": "16px",
+            "width": 412,
+            "height": 21.816666666666666
+          },
+          "canvasFont": "16px sans-serif",
+          "width": 412,
+          "actualBoundingBoxAscent": 17.1,
+          "actualBoundingBoxDescent": 4.683333333333334
+        },
+        {
+          "family": "serif",
+          "dom": {
+            "fontFamily": "serif",
+            "fontSize": "16px",
+            "width": 415,
+            "height": 21.816666666666666
+          },
+          "canvasFont": "16px serif",
+          "width": 415,
+          "actualBoundingBoxAscent": 17.1,
+          "actualBoundingBoxDescent": 4.683333333333334
+        },
+        {
+          "family": "Liberation Sans",
+          "dom": {
+            "fontFamily": "Liberation Sans",
+            "fontSize": "16px",
+            "width": 401,
+            "height": 18.4
+          },
+          "canvasFont": "16px \"Liberation Sans\"",
+          "width": 401,
+          "actualBoundingBoxAscent": 14.483333333333333,
+          "actualBoundingBoxDescent": 3.3833333333333333
+        },
+        {
+          "family": "Noto Sans",
+          "dom": {
+            "fontFamily": "Noto Sans",
+            "fontSize": "16px",
+            "width": 412,
+            "height": 21.816666666666666
+          },
+          "canvasFont": "16px \"Noto Sans\"",
+          "width": 412,
+          "actualBoundingBoxAscent": 17.1,
+          "actualBoundingBoxDescent": 4.683333333333334
+        },
+        {
+          "family": "Noto Serif",
+          "dom": {
+            "fontFamily": "Noto Serif",
+            "fontSize": "16px",
+            "width": 415,
+            "height": 21.816666666666666
+          },
+          "canvasFont": "16px \"Noto Serif\"",
+          "width": 415,
+          "actualBoundingBoxAscent": 17.1,
+          "actualBoundingBoxDescent": 4.683333333333334
+        },
+        {
+          "family": "monospace",
+          "dom": {
+            "fontFamily": "monospace",
+            "fontSize": "16px",
+            "width": 500,
+            "height": 18.65
+          },
+          "canvasFont": "16px monospace",
+          "width": 500,
+          "actualBoundingBoxAscent": 14.85,
+          "actualBoundingBoxDescent": 3.7666666666666666
+        },
+        {
+          "family": "Arial, sans-serif",
+          "dom": {
+            "fontFamily": "Arial, sans-serif",
+            "fontSize": "16px",
+            "width": 412,
+            "height": 21.816666666666666
+          },
+          "canvasFont": "16px Arial, sans-serif",
+          "width": 412,
+          "actualBoundingBoxAscent": 17.1,
+          "actualBoundingBoxDescent": 4.683333333333334
+        },
+        {
+          "family": "Google Sans, Arial, sans-serif",
+          "dom": {
+            "fontFamily": "Google Sans, Arial, sans-serif",
+            "fontSize": "16px",
+            "width": 412,
+            "height": 21.816666666666666
+          },
+          "canvasFont": "16px Google Sans, Arial, sans-serif",
+          "width": 412,
+          "actualBoundingBoxAscent": 17.1,
+          "actualBoundingBoxDescent": 4.683333333333334
+        }
+      ],
+      "features": {
+        "FontFace": "undefined",
+        "documentFonts": "object",
+        "IntersectionObserver": "undefined",
+        "Worker": "function",
+        "variableFonts": false,
+        "containerQueries": false
+      }
+    },
+    "worker": {
+      "status": "error",
+      "message": "Worker error"
+    },
+    "system_fontconfig": {
+      "Arial": {
+        "returncode": 0,
+        "match": "Liberation Sans|Regular|/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+      },
+      "sans-serif": {
+        "returncode": 0,
+        "match": "Noto Sans|Regular|/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf"
+      },
+      "serif": {
+        "returncode": 0,
+        "match": "Noto Serif|Regular|/usr/share/fonts/truetype/noto/NotoSerif-Regular.ttf"
+      },
+      "Liberation Sans": {
+        "returncode": 0,
+        "match": "Liberation Sans|Regular|/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+      },
+      "Noto Sans": {
+        "returncode": 0,
+        "match": "Noto Sans|Regular|/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf"
+      },
+      "Noto Serif": {
+        "returncode": 0,
+        "match": "Noto Serif|Regular|/usr/share/fonts/truetype/noto/NotoSerif-Regular.ttf"
+      },
+      "monospace": {
+        "returncode": 0,
+        "match": "DejaVu Sans Mono|Book|/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
+      }
+    },
+    "comparisons": {
+      "arial_matches_liberation_sans": false,
+      "sans_matches_noto_sans": true,
+      "serif_matches_noto_serif": true
+    },
+    "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+    "renderer_backend": "software",
+    "probe_fixture_sha256": "0c64ff040248f0daffced7f6aaec7df3ae9597ccf53c2d2e9cb4ee9daf0791ed",
+    "screenshot": {
+      "path": "/tmp/genez-rendering-native-whitelist-probe/canvas.png",
+      "width": 1000,
+      "height": 600,
+      "sha256": "a1a842c60e73e6478db2cf617e054a0f61255f1ebb131f1a22227bb17a2a6dfd"
+    },
+    "console": [],
+    "blocked_resources": [],
+    "limitations": [
+      "Local restricted document, not the Google results page. No conclusion that Google modern UI is restored.",
+      "No HTTP User-Agent header observation: local content uses no network.",
+      "Canvas measurements compare fallback geometry; they do not identify the exact font glyph source.",
+      "Worker blob execution may be denied by the local CSP/background-load policy. No policy relaxation used.",
+      "DPR is the headless Servo view default, not a test of the Ubuntu display scale."
+    ],
+    "execution_environment": "native-whitelist"
+  },
+  "observations": [
+    "The configured compatibility User-Agent is exposed exactly by the installed native engine in the local document.",
+    "Canvas Arial metrics differ from Liberation Sans and match the serif sample, although system Fontconfig selects Liberation Sans for Arial.",
+    "Generic sans-serif and explicit fallback lists ending in sans-serif match Noto Sans in this probe.",
+    "The DOM probe reports explicit sans-serif computed style and distinct measured geometry from serif; generic sans-serif is not globally replaced by serif.",
+    "The full environment and the production native whitelist produced the same font metrics in this scenario.",
+    "The local blob Worker emitted an error. WorkerNavigator User-Agent was not observed."
+  ],
+  "checks": {
+    "navigator_user_agent_matches_expected": true,
+    "native_canvas_and_dom_metrics_available": true,
+    "generic_sans_serif_is_distinct_from_serif": true,
+    "arial_matches_system_fontconfig_alias": false,
+    "worker_navigator_user_agent": "not_observed_local_worker_error",
+    "google_modern_interface_restored": "not_tested"
+  }
+}

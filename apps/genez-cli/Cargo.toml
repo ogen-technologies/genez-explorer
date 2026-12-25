@@ -1,0 +1,33 @@
+[package]
+name = "genez-cli"
+version.workspace = true
+repository.workspace = true
+publish = false
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "genez-inspect"
+path = "src/main.rs"
+
+[features]
+production = ["genez-infrastructure/production"]
+
+[dependencies]
+genez-domain.workspace = true
+genez-engine.workspace = true
+genez-layout.workspace = true
+genez-css.workspace = true
+genez-script.workspace = true
+genez-application.workspace = true
+genez-infrastructure.workspace = true
+serde_json.workspace = true
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[dev-dependencies]
+base64 = "0.22.1"
+sha1 = "0.10.7"
+
+[lints]
+workspace = true

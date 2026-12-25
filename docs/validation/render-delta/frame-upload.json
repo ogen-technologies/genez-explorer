@@ -1,0 +1,351 @@
+{
+  "benchmark": "genez-frame-upload-cpu-v3",
+  "buffer_strategy": "adaptive retains one Arc image and recycles its pixels after each delta is dropped; legacy allocates each image",
+  "cases": [
+    {
+      "adaptive": {
+        "cpu_p50_ms": 0.31339,
+        "cpu_p95_ms": 0.34402,
+        "cpu_p99_ms": 0.357511,
+        "patches_per_sample": 0,
+        "prepared_bytes_per_sample": 0
+      },
+      "case": "idle",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "legacy_bbox": {
+        "cpu_p50_ms": 0.313166,
+        "cpu_p95_ms": 0.342904,
+        "cpu_p99_ms": 0.380728,
+        "patches_per_sample": 0,
+        "prepared_bytes_per_sample": 0
+      },
+      "same_direction_damage_comparison": null
+    },
+    {
+      "adaptive": {
+        "cpu_p50_ms": 0.320629,
+        "cpu_p95_ms": 0.332124,
+        "cpu_p99_ms": 0.33756200000000003,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 160
+      },
+      "case": "caret",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "legacy_bbox": {
+        "cpu_p50_ms": 0.337476,
+        "cpu_p95_ms": 0.55743,
+        "cpu_p99_ms": 0.6141420000000001,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 160
+      },
+      "same_direction_damage_comparison": {
+        "verified_hint": {
+          "cpu_p50_ms": 0.000191,
+          "cpu_p95_ms": 0.000207,
+          "cpu_p99_ms": 0.000213,
+          "patches_per_sample": 1,
+          "prepared_bytes_per_sample": 160
+        },
+        "without_hint": {
+          "cpu_p50_ms": 0.321728,
+          "cpu_p95_ms": 0.422881,
+          "cpu_p99_ms": 0.427618,
+          "patches_per_sample": 1,
+          "prepared_bytes_per_sample": 160
+        }
+      }
+    },
+    {
+      "adaptive": {
+        "cpu_p50_ms": 0.624177,
+        "cpu_p95_ms": 0.633843,
+        "cpu_p99_ms": 0.639254,
+        "patches_per_sample": 2,
+        "prepared_bytes_per_sample": 30720
+      },
+      "case": "sparse_corners",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "legacy_bbox": {
+        "cpu_p50_ms": 1.789232,
+        "cpu_p95_ms": 2.0286700000000004,
+        "cpu_p99_ms": 2.08525,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 8294400
+      },
+      "same_direction_damage_comparison": {
+        "verified_hint": {
+          "cpu_p50_ms": 0.00010899999999999999,
+          "cpu_p95_ms": 0.000116,
+          "cpu_p99_ms": 0.000118,
+          "patches_per_sample": 2,
+          "prepared_bytes_per_sample": 8
+        },
+        "without_hint": {
+          "cpu_p50_ms": 0.62931,
+          "cpu_p95_ms": 0.737715,
+          "cpu_p99_ms": 0.792623,
+          "patches_per_sample": 2,
+          "prepared_bytes_per_sample": 30720
+        }
+      }
+    },
+    {
+      "adaptive": {
+        "cpu_p50_ms": 0.768033,
+        "cpu_p95_ms": 0.797833,
+        "cpu_p99_ms": 0.8269249999999999,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 8294400
+      },
+      "case": "full",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "legacy_bbox": {
+        "cpu_p50_ms": 1.472887,
+        "cpu_p95_ms": 1.51078,
+        "cpu_p99_ms": 1.558565,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 8294400
+      },
+      "same_direction_damage_comparison": {
+        "verified_hint": {
+          "cpu_p50_ms": 0.676474,
+          "cpu_p95_ms": 0.697492,
+          "cpu_p99_ms": 0.7118180000000001,
+          "patches_per_sample": 1,
+          "prepared_bytes_per_sample": 8294400
+        },
+        "without_hint": {
+          "cpu_p50_ms": 0.679578,
+          "cpu_p95_ms": 0.7158909999999999,
+          "cpu_p99_ms": 0.71614,
+          "patches_per_sample": 1,
+          "prepared_bytes_per_sample": 8294400
+        }
+      }
+    },
+    {
+      "adaptive": {
+        "cpu_p50_ms": 2.622347,
+        "cpu_p95_ms": 2.67257,
+        "cpu_p99_ms": 2.701514,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 8294400
+      },
+      "case": "alpha",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "legacy_bbox": {
+        "cpu_p50_ms": 2.507249,
+        "cpu_p95_ms": 2.632402,
+        "cpu_p99_ms": 2.633529,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 8294400
+      },
+      "same_direction_damage_comparison": {
+        "verified_hint": {
+          "cpu_p50_ms": 2.603835,
+          "cpu_p95_ms": 2.63279,
+          "cpu_p99_ms": 2.637114,
+          "patches_per_sample": 1,
+          "prepared_bytes_per_sample": 8294400
+        },
+        "without_hint": {
+          "cpu_p50_ms": 2.659177,
+          "cpu_p95_ms": 2.713941,
+          "cpu_p99_ms": 2.7924130000000003,
+          "patches_per_sample": 1,
+          "prepared_bytes_per_sample": 8294400
+        }
+      }
+    },
+    {
+      "adaptive": {
+        "cpu_p50_ms": 2.478164,
+        "cpu_p95_ms": 2.654981,
+        "cpu_p99_ms": 2.685362,
+        "patches_per_sample": 0,
+        "prepared_bytes_per_sample": 0
+      },
+      "case": "idle",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "legacy_bbox": {
+        "cpu_p50_ms": 2.492957,
+        "cpu_p95_ms": 2.6683589999999997,
+        "cpu_p99_ms": 2.769631,
+        "patches_per_sample": 0,
+        "prepared_bytes_per_sample": 0
+      },
+      "same_direction_damage_comparison": null
+    },
+    {
+      "adaptive": {
+        "cpu_p50_ms": 2.638806,
+        "cpu_p95_ms": 3.064013,
+        "cpu_p99_ms": 3.345971,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 160
+      },
+      "case": "caret",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "legacy_bbox": {
+        "cpu_p50_ms": 2.573715,
+        "cpu_p95_ms": 2.728132,
+        "cpu_p99_ms": 2.76998,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 160
+      },
+      "same_direction_damage_comparison": {
+        "verified_hint": {
+          "cpu_p50_ms": 0.000188,
+          "cpu_p95_ms": 0.00020800000000000001,
+          "cpu_p99_ms": 0.000217,
+          "patches_per_sample": 1,
+          "prepared_bytes_per_sample": 160
+        },
+        "without_hint": {
+          "cpu_p50_ms": 2.5108040000000003,
+          "cpu_p95_ms": 2.673997,
+          "cpu_p99_ms": 2.6765209999999997,
+          "patches_per_sample": 1,
+          "prepared_bytes_per_sample": 160
+        }
+      }
+    },
+    {
+      "adaptive": {
+        "cpu_p50_ms": 4.839994,
+        "cpu_p95_ms": 5.265863,
+        "cpu_p99_ms": 5.30447,
+        "patches_per_sample": 2,
+        "prepared_bytes_per_sample": 28672
+      },
+      "case": "sparse_corners",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "legacy_bbox": {
+        "cpu_p50_ms": 15.216547,
+        "cpu_p95_ms": 15.688633000000001,
+        "cpu_p99_ms": 16.04183,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 33177600
+      },
+      "same_direction_damage_comparison": {
+        "verified_hint": {
+          "cpu_p50_ms": 0.00011,
+          "cpu_p95_ms": 0.00011999999999999999,
+          "cpu_p99_ms": 0.000123,
+          "patches_per_sample": 2,
+          "prepared_bytes_per_sample": 8
+        },
+        "without_hint": {
+          "cpu_p50_ms": 4.9802800000000005,
+          "cpu_p95_ms": 5.46467,
+          "cpu_p99_ms": 5.4754130000000005,
+          "patches_per_sample": 2,
+          "prepared_bytes_per_sample": 28672
+        }
+      }
+    },
+    {
+      "adaptive": {
+        "cpu_p50_ms": 4.277975,
+        "cpu_p95_ms": 4.3209420000000005,
+        "cpu_p99_ms": 4.364612999999999,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 33177600
+      },
+      "case": "full",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "legacy_bbox": {
+        "cpu_p50_ms": 12.374713,
+        "cpu_p95_ms": 12.709389,
+        "cpu_p99_ms": 12.810118000000001,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 33177600
+      },
+      "same_direction_damage_comparison": {
+        "verified_hint": {
+          "cpu_p50_ms": 3.902123,
+          "cpu_p95_ms": 4.045526,
+          "cpu_p99_ms": 4.479362,
+          "patches_per_sample": 1,
+          "prepared_bytes_per_sample": 33177600
+        },
+        "without_hint": {
+          "cpu_p50_ms": 3.9794829999999997,
+          "cpu_p95_ms": 4.237699,
+          "cpu_p99_ms": 4.559093,
+          "patches_per_sample": 1,
+          "prepared_bytes_per_sample": 33177600
+        }
+      }
+    },
+    {
+      "adaptive": {
+        "cpu_p50_ms": 10.563983,
+        "cpu_p95_ms": 10.703664999999999,
+        "cpu_p99_ms": 10.724928,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 33177600
+      },
+      "case": "alpha",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "legacy_bbox": {
+        "cpu_p50_ms": 17.103047999999998,
+        "cpu_p95_ms": 17.483873,
+        "cpu_p99_ms": 17.596514,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 33177600
+      },
+      "same_direction_damage_comparison": {
+        "verified_hint": {
+          "cpu_p50_ms": 10.556987,
+          "cpu_p95_ms": 10.653911,
+          "cpu_p99_ms": 10.68355,
+          "patches_per_sample": 1,
+          "prepared_bytes_per_sample": 33177600
+        },
+        "without_hint": {
+          "cpu_p50_ms": 10.622516000000001,
+          "cpu_p95_ms": 10.738368999999999,
+          "cpu_p99_ms": 10.756643,
+          "patches_per_sample": 1,
+          "prepared_bytes_per_sample": 33177600
+        }
+      }
+    }
+  ],
+  "damage_comparison": "same A-to-B direction in both branches, same pixels and conversion buffer lifetime; verified hints require exact Arc base identity, revision and bounded disjoint rectangles; unchanged host frames are not emitted",
+  "debug_assertions": false,
+  "measurement": "CPU exact damage and pixel preparation; excludes Servo, IPC, GPU uploads and display",
+  "samples_per_case": 32,
+  "warmup_samples": 6
+}

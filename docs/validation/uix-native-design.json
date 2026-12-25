@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-18",
+  "scope": "Native Rust/egui UIX refactor; existing browser and profile architecture retained",
+  "references": {
+    "analysis": "docs/design-system-reference.json",
+    "video_contact_sheet": "docs/validation/uix-reference-video.png",
+    "implementation": "docs/implementation/native-ui.md",
+    "input_directory_required_at_build_or_runtime": false
+  },
+  "presentation": {
+    "palette": "UIX Graphite; appearance independent of browser identity and protection",
+    "font_roles": {
+      "body": "local DM Sans 400",
+      "strong": "local DM Sans 600",
+      "display": "local Manrope 600",
+      "technical": "actual egui monospace family"
+    },
+    "geometry_points": {
+      "tabs_height": 48,
+      "toolbar_height": 60,
+      "address_height": 44,
+      "rail_collapsed": 56,
+      "rail_expanded": 232,
+      "icon_target": 44,
+      "primary_action_height": 52,
+      "secondary_action_height": 44,
+      "field_radius": 14,
+      "panel_radius": 24,
+      "dialog_radius": 28,
+      "form_max_width": 680
+    },
+    "motion_ms": {
+      "hover": 160,
+      "rail_composition": 380,
+      "sheet_enter": 360,
+      "sheet_exit": 220
+    },
+    "easing": "cubic-bezier(.22,.8,.24,1)",
+    "material": "Opaque native glass fallback; one short shadow per floating group; no backdrop readback or blur of visited pages",
+    "preferences": {
+      "reduced_motion": "in-window; initial environment override GENEZ_REDUCED_MOTION",
+      "performance": "in-window; initial environment override GENEZ_UI_PERFORMANCE; removes shadows and ambience",
+      "persistence": "context lifetime, including profile relaunch; not a new profile-store format"
+    },
+    "exit_behavior": "Dismissal gesture consumed once; following frame releases input/focus while bounded decorative ClippedShapes snapshot fades without widgets",
+    "outgoing_shape_bound": 2048,
+    "feedback": "Completed-action notice expires after 3 seconds; actual errors remain until cleared"
+  },
+  "checks": {
+    "host_rust_tests": {
+      "passed": 255,
+      "failed": 0,
+      "ignored": 17,
+      "ignored_breakdown": {
+        "native_browser_integrations": 11,
+        "explicit_benchmarks": 4,
+        "external_encoding_and_native_font_fixtures": 2
+      },
+      "desktop_passed": 91
+    },
+    "clippy": {
+      "passed": true,
+      "options": "--all-targets --no-deps -- -D warnings"
+    },
+    "build": {
+      "passed": true,
+      "profile": "browser",
+      "offline": true,
+      "locked": true,
+      "native_engine_rebuilt": false
+    },
+    "assets": {
+      "passed": true,
+      "static_font_instances": 6,
+      "retained_sources": 37,
+      "verification_script": "scripts/verify-design-system.py",
+      "licenses_retained": true,
+      "source_fonts_retained_for_offline_regeneration": true
+    },
+    "functional_ui": [
+      "URL/control geometry at four desktop sizes and DPI 1, 1.25, 2",
+      "compact launcher 480x520 and regular 660x760; real footer clicks and long names",
+      "integrated profiles and error/retry actions at 1024x620",
+      "native keyboard switches, full-width capsule label alignment",
+      "Escape and outside dismissal consume closing frame then immediately release page input",
+      "useful initial focus, Tab to close and focus return to opener",
+      "reduced motion and performance preserve site frame and browser identity",
+      "semantic text contrast at least 4.5 on tested native surfaces"
+    ],
+    "servo_page_pixels": {
+      "captures": [
+        "minimal-navigation-1024x768.png",
+        "minimal-menu-1024x768.png",
+        "minimal-security-1024x768.png",
+        "minimal-home-1024x768.png",
+        "minimal-navigation-1366x768.png",
+        "minimal-menu-1366x768.png",
+        "minimal-security-1366x768.png",
+        "minimal-home-1366x768.png",
+        "minimal-navigation-1519x902.png",
+        "minimal-menu-1519x902.png",
+        "minimal-security-1519x902.png",
+        "minimal-home-1519x902.png",
+        "minimal-navigation-1920x1080.png",
+        "minimal-menu-1920x1080.png",
+        "minimal-security-1920x1080.png",
+        "minimal-home-1920x1080.png"
+      ],
+      "limits": "External Servo pixels; no Internet or interactive desktop validation",
+      "page_frame_source": "/tmp/genez-uix-servo-pages",
+      "page_pixels_resized_or_restyled": false,
+      "renderer": "real egui shell and CPU mesh export",
+      "uniform_test_fixtures_exported_as_sites": false,
+      "visible_site_pixels_compared": 11514922,
+      "visible_site_pixels_identical": true
+    },
+    "installed_smokes": {
+      "servo": {
+        "passed": true,
+        "views": 5,
+        "viewport": [
+          1264,
+          752
+        ],
+        "real_images_presented": 2,
+        "dom_clicks_confirmed": 2,
+        "renderer": "software",
+        "audio_sink": "fakesink"
+      },
+      "internal": {
+        "passed": true,
+        "views": 5
+      },
+      "installed_home_export": {
+        "passed": true,
+        "size": [
+          1519,
+          902
+        ]
+      }
+    },
+    "post_cleanup_servo_smoke": {
+      "passed": true,
+      "output": "Interface Servo vérifiée : 5 vues, 28000 sommets tessellés, 2 images réelles présentées, 1264×752 pixels, deux clics DOM : compteur=2."
+    }
+  },
+  "native_page_source": {
+    "report": "docs/validation/uix-native/servo-page-provenance.json",
+    "fixture": "crates/genez-application/fixtures/welcome.html",
+    "engine_sha256": "b3168432afcd8f82bf9ae578a9f793c5e1b79d64240bb0265bd345fd77558b8e",
+    "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+    "images_resized": false,
+    "images_recolored": false
+  },
+  "installed_binaries": [
+    {
+      "path": "target/debug/genez",
+      "bytes": 29955520,
+      "sha256": "6e0116d5e80fb447d8977f44289090bdbca407a62b35702549526d194d8f6586"
+    },
+    {
+      "path": "target/debug/genez-inspect",
+      "bytes": 17294520,
+      "sha256": "58e36b40292c4e5c6f593e4aa75c9f386083cd8d92137497c5d5b6b481d4e5a8"
+    },
+    {
+      "path": ".tooling/servo-target/debug/genez-servo",
+      "bytes": 125287736,
+      "sha256": "b3168432afcd8f82bf9ae578a9f793c5e1b79d64240bb0265bd345fd77558b8e"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/validation/uix-native/launcher-small.png",
+      "sha256": "0fa484a518ae5583dcec1ff19ffc3db4e0515375af24fa9d89a78df8534a5d60",
+      "bytes": 63871
+    },
+    {
+      "path": "docs/validation/uix-native/launcher.png",
+      "sha256": "e0e3eb520e618ed23482bca0e44b401a8d1b5994772f6143d0470860646847d1",
+      "bytes": 97047
+    },
+    {
+      "path": "docs/validation/uix-native/profiles.png",
+      "sha256": "757c90b9d545faa0c82411cde263ddc0c545af9edb6d8296956f52da287ad578",
+      "bytes": 63762
+    },
+    {
+      "path": "docs/validation/uix-native/home.png",
+      "sha256": "87898cc877558c171c1645aadb3d1e1192bd3556cf3bc074a75352513f093fa3",
+      "bytes": 287976
+    },
+    {
+      "path": "docs/validation/uix-native/navigation.png",
+      "sha256": "ef6889392e3b70d250e6d0cd3baac315b8e5bcdb7357a0d88c2d7c7459af985c",
+      "bytes": 129549
+    },
+    {
+      "path": "docs/validation/uix-native/menu.png",
+      "sha256": "55cae36feb015d55f43b802b24fc0e5d6ef8ae1aac4d7b76765216470ca33afb",
+      "bytes": 161548
+    },
+    {
+      "path": "docs/validation/uix-native/privacy.png",
+      "sha256": "be205503b81c0a8bb946ec4103cbcda8ce04165de0f88da851a4c691d0ce36fa",
+      "bytes": 132860
+    },
+    {
+      "path": "docs/validation/uix-native/error.png",
+      "sha256": "6965ef506bac68bc2419378a7fb41d9f9ecfb0d738b55046492dec7ef3dc1c6e",
+      "bytes": 55599
+    }
+  ],
+  "reproduction": {
+    "host_tests": "env CARGO_BUILD_JOBS=2 sh scripts/dev-local.sh test --profile browser --offline --locked -p genez-desktop -p genez-cli -p genez-infrastructure -p genez-application -p genez-domain",
+    "native_frame_export": "GENEZ_MINIMAL_CAPTURE_DIR and GENEZ_MINIMAL_PAGE_FRAME directory supplied to export_minimal_captures_only_when_requested_and_never_synthesize_a_visited_site; native frames generated at exact inner viewport sizes",
+    "installed_smoke": "GENEZ_SERVO_RENDERER=software GENEZ_AUDIO_SINK=fakesink ./target/debug/genez --servo --smoke-test",
+    "launch": "./target/debug/genez",
+    "logs_directory": ".tooling/validation/uix-*.log"
+  },
+  "limits": [
+    "Native opaque fallback selected instead of GPU backdrop blur.",
+    "Graphite is the selected product palette; four ambience selector not introduced.",
+    "Desktop minimum remains 900x620, launcher 480x520; no mobile port claimed.",
+    "CPU mesh exports and scripted native inputs do not replace an interactive Wayland/X11 session or screen-reader qualification.",
+    "Reference gallery read with delivered screenshots; interactive Chromium execution blocked by local socket EPERM.",
+    "Native Servo source and binary unchanged; existing web API and media limitations persist.",
+    "Software Servo captures and fakesink smoke do not prove physical GPU performance or audible hardware output."
+  ],
+  "cleanup": {
+    "passed": true,
+    "workspace_bytes_before": 3254292480,
+    "workspace_bytes_after": 1487568896,
+    "bytes_removed": 1766723584,
+    "scope": "Workspace build intermediates and unpacked registry sources; installed binaries and offline toolchain/cache preserved",
+    "installed_binary_hashes_unchanged": true,
+    "post_cleanup_servo_smoke_passed": true,
+    "cleanup_script_uses_atomic_binary_replacement": true,
+    "note": "Initial cleanup removed intermediates but direct strip refused a running executable; script now strips a private same-directory copy and atomically replaces the entry without interrupting a live process."
+  }
+}

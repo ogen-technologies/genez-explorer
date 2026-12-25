@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "date": "2026-10-18",
+  "scope": "Joined navigation-panel visibility and native header movement",
+  "status": "validated and installed",
+  "visibility": {
+    "cause": "Moving several egui Areas to the top preserves their existing relative order; persistent navigation glass could cover a reopened module.",
+    "correction": "Background page, Middle dismissal, Foreground navigation; tool content and noninteractive outgoing snapshot declared as direct sublayers above navigation.",
+    "regression_reproduced": "Disabling explicit sublayer ordering makes the new test fail: module text shape 114 covered by glass shape 154.",
+    "matrix": {
+      "window_sizes": [
+        [
+          1519,
+          902
+        ],
+        [
+          1024,
+          620
+        ]
+      ],
+      "motion": [
+        false,
+        true
+      ],
+      "performance": [
+        false,
+        true
+      ],
+      "cases": 8
+    },
+    "checks": [
+      "Actual close and reopen via X or Escape",
+      "Real painted shape order and bright glyph pixels",
+      "Profiles, History and Appearance controls via real pointer events",
+      "Scroll rail destinations into view in compact window"
+    ]
+  },
+  "native_header": {
+    "cause": "The main window used a whole-tab-strip drag_started widget, whose drag state could survive a native move when the compositor consumed button release.",
+    "correction": "Shared WindowChrome admission from current primary-down in free title space; hover-only title hit area keeps egui from retaining a click/drag capture.",
+    "checks": [
+      "Repeated drags with or without button-up",
+      "No restart on motion/held/release frames",
+      "First minimize/maximize/close click after consumed release",
+      "Title release above controls does not activate them",
+      "Focus loss and pointer interruption recovery",
+      "Completed unmoved double clicks maximize/restore",
+      "Native window movement is excluded from double clicks",
+      "Resize edges take priority",
+      "Main-window integration excludes new-tab, tab and system controls"
+    ]
+  },
+  "checks": {
+    "desktop_tests": {
+      "passed": 144,
+      "failed": 0,
+      "ignored": 3
+    },
+    "clippy": "Desktop all-targets --no-deps, warnings denied; passed",
+    "build": "Offline locked browser profile; installed atomically at target/debug/genez",
+    "assets": "Design-system assets and brand provenance verification passed",
+    "installed_internal_smoke": "Interface native vérifiée : 5 vues rendues, 29790 sommets tessellés, 240 commandes HTML/CSS peintes.",
+    "installed_servo_smoke": "Interface Servo vérifiée : 5 vues, 29956 sommets tessellés, 2 images réelles présentées, 1264×772 pixels, deux clics DOM : compteur=2.",
+    "post_cleanup_servo_smoke": "Interface Servo vérifiée : 5 vues, 29956 sommets tessellés, 2 images réelles présentées, 1264×772 pixels, deux clics DOM : compteur=2."
+  },
+  "binaries": {
+    "target/debug/genez": {
+      "bytes": 29395264,
+      "sha256": "5394305849b18b8234739e4c722e5b06101537c881bc623af3ebd911d101257e"
+    },
+    "target/debug/genez-inspect": {
+      "bytes": 17283896,
+      "sha256": "fe7565847ef17e1e538a5118e50d7adaf8830adc42a4c44e78c42111c1a3a7de"
+    },
+    ".tooling/servo-target/debug/genez-servo": {
+      "bytes": 125287736,
+      "sha256": "b3168432afcd8f82bf9ae578a9f793c5e1b79d64240bb0265bd345fd77558b8e"
+    }
+  },
+  "cleanup": {
+    "before_gib": 3.43,
+    "after_gib": 1.39,
+    "freed_gib": 2.04,
+    "runnable_binaries_retained": true
+  },
+  "captures": [
+    {
+      "path": "panel-header/panel-reopened-1519x902.png",
+      "source": "/tmp/genez-panel-header-captures/panel-reopened-1519x902-motion-true-performance-false.png",
+      "size": [
+        1519,
+        902
+      ],
+      "sha256": "b2505a0fa788d3b7c8b694a3b7697c45d7690955722c1b660496e683b4d7e75c",
+      "scope": "Actual egui Home and Profiles UI after close/reopen; local fixture profiles; all texture deltas retained from frame zero; unchanged bytes"
+    },
+    {
+      "path": "panel-header/panel-reopened-1024x620.png",
+      "source": "/tmp/genez-panel-header-captures/panel-reopened-1024x620-motion-true-performance-false.png",
+      "size": [
+        1024,
+        620
+      ],
+      "sha256": "6149e49df25fd6e38cbaf49ff3267d1c199e6f2561a1542e96be54e0bae2ca09",
+      "scope": "Actual egui Home and Profiles UI after close/reopen; local fixture profiles; all texture deltas retained from frame zero; unchanged bytes"
+    }
+  ],
+  "logs": [
+    {
+      "path": ".tooling/validation/panel-header-red.log",
+      "sha256": "46e6933bd269abbd9f5d6899216e26b34bdeb5a343c00eb9d69ee9616790b97a"
+    },
+    {
+      "path": ".tooling/validation/panel-header-tests.log",
+      "sha256": "aaee3adebfde80ca815c397b8110b9b06c00824a94d9ee3337f82b63c68c416e"
+    },
+    {
+      "path": ".tooling/validation/panel-header-clippy.log",
+      "sha256": "ee6fc3765d806ca2e2ce70e128d09a42aca7fe47231783d29760da59f20cbc46"
+    },
+    {
+      "path": ".tooling/validation/panel-header-build.log",
+      "sha256": "bb74967fc0fc85a8298069153201f2254523dc3a5ad686f5d0398e6a7c3e6a0f"
+    },
+    {
+      "path": ".tooling/validation/panel-header-internal.log",
+      "sha256": "b430dfebfb2e10c3c02433ed95afa0e8f4ae229eb85aa1f83d66efad74efdd97"
+    },
+    {
+      "path": ".tooling/validation/panel-header-servo.log",
+      "sha256": "68c219db5e51b84a339b979806093d72d10599445ba4072027fde194d6a4c2a4"
+    },
+    {
+      "path": ".tooling/validation/panel-header-post-clean.log",
+      "sha256": "68c219db5e51b84a339b979806093d72d10599445ba4072027fde194d6a4c2a4"
+    },
+    {
+      "path": ".tooling/validation/panel-header-cleanup.log",
+      "sha256": "cbf95585337cfbe5ba916a1d3eceff296f2c2a72ecdf475f8592a360fe67fa9f"
+    },
+    {
+      "path": ".tooling/validation/panel-header-assets.log",
+      "sha256": "f9169ea7b07ed5e3901f60d9c2ced02bdae0476eca3f1acddc328586b6077590"
+    }
+  ],
+  "limits": [
+    "Exports render real native UI meshes and local profile fixtures; no Google content synthesized.",
+    "Window-manager gestures verified by event sequences and emitted native commands; no interactive Ubuntu desktop session claimed.",
+    "Servo smoke uses software rendering and an audio fakesink; no physical GPU/audio validation.",
+    "Servo and CLI executables unchanged; only desktop rebuilt."
+  ]
+}

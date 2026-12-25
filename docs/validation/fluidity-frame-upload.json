@@ -1,0 +1,236 @@
+{
+  "benchmark": "genez-frame-upload-cpu-v2",
+  "buffer_strategy": "adaptive retains one Arc image and recycles its pixels after each delta is dropped; legacy allocates each image",
+  "cases": [
+    {
+      "adaptive": {
+        "cpu_p50_ms": 0.39026,
+        "cpu_p95_ms": 0.506124,
+        "cpu_p99_ms": 0.520509,
+        "patches_per_sample": 0,
+        "prepared_bytes_per_sample": 0
+      },
+      "case": "idle",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "legacy_bbox": {
+        "cpu_p50_ms": 0.35226799999999997,
+        "cpu_p95_ms": 0.44026,
+        "cpu_p99_ms": 0.44213,
+        "patches_per_sample": 0,
+        "prepared_bytes_per_sample": 0
+      }
+    },
+    {
+      "adaptive": {
+        "cpu_p50_ms": 0.368441,
+        "cpu_p95_ms": 0.44194100000000003,
+        "cpu_p99_ms": 0.48510600000000004,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 160
+      },
+      "case": "caret",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "legacy_bbox": {
+        "cpu_p50_ms": 0.372263,
+        "cpu_p95_ms": 0.456774,
+        "cpu_p99_ms": 0.462804,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 160
+      }
+    },
+    {
+      "adaptive": {
+        "cpu_p50_ms": 0.7296349999999999,
+        "cpu_p95_ms": 0.9166559999999999,
+        "cpu_p99_ms": 0.919309,
+        "patches_per_sample": 2,
+        "prepared_bytes_per_sample": 30720
+      },
+      "case": "sparse_corners",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "legacy_bbox": {
+        "cpu_p50_ms": 2.077514,
+        "cpu_p95_ms": 2.8217659999999998,
+        "cpu_p99_ms": 3.695277,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 8294400
+      }
+    },
+    {
+      "adaptive": {
+        "cpu_p50_ms": 1.074538,
+        "cpu_p95_ms": 1.281929,
+        "cpu_p99_ms": 1.2920710000000002,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 8294400
+      },
+      "case": "full",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "legacy_bbox": {
+        "cpu_p50_ms": 1.567335,
+        "cpu_p95_ms": 1.742929,
+        "cpu_p99_ms": 1.755716,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 8294400
+      }
+    },
+    {
+      "adaptive": {
+        "cpu_p50_ms": 2.502018,
+        "cpu_p95_ms": 2.9740130000000002,
+        "cpu_p99_ms": 3.025163,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 8294400
+      },
+      "case": "alpha",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "legacy_bbox": {
+        "cpu_p50_ms": 2.6357120000000003,
+        "cpu_p95_ms": 2.9467149999999998,
+        "cpu_p99_ms": 3.038209,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 8294400
+      }
+    },
+    {
+      "adaptive": {
+        "cpu_p50_ms": 2.9896599999999998,
+        "cpu_p95_ms": 3.530609,
+        "cpu_p99_ms": 3.555542,
+        "patches_per_sample": 0,
+        "prepared_bytes_per_sample": 0
+      },
+      "case": "idle",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "legacy_bbox": {
+        "cpu_p50_ms": 3.068692,
+        "cpu_p95_ms": 3.309037,
+        "cpu_p99_ms": 3.496229,
+        "patches_per_sample": 0,
+        "prepared_bytes_per_sample": 0
+      }
+    },
+    {
+      "adaptive": {
+        "cpu_p50_ms": 3.1059210000000004,
+        "cpu_p95_ms": 3.3169910000000002,
+        "cpu_p99_ms": 3.428331,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 160
+      },
+      "case": "caret",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "legacy_bbox": {
+        "cpu_p50_ms": 3.0276389999999997,
+        "cpu_p95_ms": 3.289298,
+        "cpu_p99_ms": 3.325672,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 160
+      }
+    },
+    {
+      "adaptive": {
+        "cpu_p50_ms": 6.029894,
+        "cpu_p95_ms": 6.5016989999999995,
+        "cpu_p99_ms": 6.641722,
+        "patches_per_sample": 2,
+        "prepared_bytes_per_sample": 28672
+      },
+      "case": "sparse_corners",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "legacy_bbox": {
+        "cpu_p50_ms": 17.917872000000003,
+        "cpu_p95_ms": 18.470261,
+        "cpu_p99_ms": 19.182339,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 33177600
+      }
+    },
+    {
+      "adaptive": {
+        "cpu_p50_ms": 5.24702,
+        "cpu_p95_ms": 5.642765,
+        "cpu_p99_ms": 5.692392,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 33177600
+      },
+      "case": "full",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "legacy_bbox": {
+        "cpu_p50_ms": 14.211853999999999,
+        "cpu_p95_ms": 14.811365,
+        "cpu_p99_ms": 14.917709,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 33177600
+      }
+    },
+    {
+      "adaptive": {
+        "cpu_p50_ms": 10.245114,
+        "cpu_p95_ms": 11.137385,
+        "cpu_p99_ms": 11.142208,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 33177600
+      },
+      "case": "alpha",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "legacy_bbox": {
+        "cpu_p50_ms": 19.036353,
+        "cpu_p95_ms": 23.803595,
+        "cpu_p99_ms": 24.206858,
+        "patches_per_sample": 1,
+        "prepared_bytes_per_sample": 33177600
+      }
+    }
+  ],
+  "debug_assertions": false,
+  "measurement": "CPU exact damage and pixel preparation; excludes Servo, IPC, GPU uploads and display",
+  "samples_per_case": 32,
+  "warmup_samples": 6,
+  "measurement_environment": {
+    "measured_at_utc": "2026-10-18T02:28:36Z",
+    "our_builds_and_other_benchmarks_running": false,
+    "host_load_before": [
+      3.90234375,
+      4.64404296875,
+      6.00927734375
+    ],
+    "host_load_after": [
+      3.830078125,
+      4.61669921875,
+      5.99267578125
+    ],
+    "test_executable_sha256": "5e238af309c7af390191f75d4fb323857616354d119a7a63e11e958f90001b45",
+    "servo_sha256": "721a147565135747c50e068187f318525d3a236b8f45813ae8e91a430ea94a64"
+  }
+}

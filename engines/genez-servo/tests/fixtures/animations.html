@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Genez visual animation fixture</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #07101c; color: #dfeafa; font: 16px sans-serif; }
+  h1 { position: absolute; left: 32px; top: 8px; margin: 0; font-size: 24px; }
+  .label { position: absolute; left: 32px; margin: 0; }
+  .track { position: absolute; left: 32px; width: 896px; height: 80px; background: #152034; overflow: hidden; }
+  button { border: 0; border-radius: 0; color: #07101c; font: bold 17px sans-serif; }
+  .moving { position: absolute; left: 0; top: 8px; width: 160px; height: 64px; }
+  #raf { background: rgb(0, 221, 255); }
+  #css { background: rgb(229, 80, 255); animation: sweep 2s linear infinite alternate; }
+  @keyframes sweep { from { transform: translateX(0); } to { transform: translateX(736px); } }
+  canvas { position: absolute; left: 32px; width: 896px; height: 80px; background: #152034; }
+  #waapi { background: rgb(100, 130, 255); }
+  #static { position: absolute; left: 32px; top: 656px; width: 160px; height: 40px; background: #75aaff; }
+</style>
+<h1>Actual pixels, native pointer clicks</h1>
+<p class="label" style="top:50px">requestAnimationFrame → DOM transform</p>
+<div class="track" style="top:80px"><button id="raf" class="moving">Native RAF click</button></div>
+<p class="label" style="top:170px">CSS transform animation</p>
+<div class="track" style="top:192px"><button id="css" class="moving">Native CSS click</button></div>
+<p class="label" style="top:282px">Canvas 2D drawn by requestAnimationFrame</p>
+<canvas id="canvas" width="896" height="80" style="top:304px"></canvas>
+<p class="label" style="top:394px">WebGL if a real context is available</p>
+<canvas id="gl" width="896" height="80" style="top:416px"></canvas>
+<p class="label" style="top:506px">Web Animations API, then listener registration</p>
+<div class="track" style="top:528px"><button id="waapi" class="moving">Native WAAPI click</button></div>
+<button id="static">Native static click</button>
+<script>
+  'use strict';
+  const mode = new URL(location.href).searchParams.get('mode') || 'combined';
+  const rafButton = document.getElementById('raf');
+  const cssButton = document.getElementById('css');
+  const canvas = document.getElementById('canvas');
+  const glCanvas = document.getElementById('gl');
+  const hits = {raf: 0, css: 0, static: 0, waapi: 0};
+  for (const name of ['raf', 'css', 'static']) {
+    document.getElementById(name).addEventListener('click', () => hits[name]++);
+  }
+  if (mode === 'raf') cssButton.style.animationPlayState = 'paused';
+  const waapiButton = document.getElementById('waapi');
+  let waapiAnimation = null;
+  let waapiError = null;
+  let waapiListenerRegistered = false;
+  try {
+    waapiAnimation = waapiButton.animate(
+      [{transform: 'translateX(0px)'}, {transform: 'translateX(736px)'}],
+      {duration: 2000, iterations: Infinity, direction: 'alternate', easing: 'linear'});
+    document.getAnimations();
+    if (mode === 'raf') waapiAnimation.pause();
+    waapiButton.addEventListener('click', () => hits.waapi++);
+    waapiListenerRegistered = true;
+  } catch (error) { waapiError = String(error); }
+  let context = null;
+  let canvasError = null;
+  try { context = canvas.getContext('2d', {alpha: false}); }
+  catch (error) { canvasError = String(error); }
+  let gl = null;
+  let glVersion = null;
+  let glError = null;
+  try {
+    for (const version of ['webgl2', 'webgl']) {
+      gl = glCanvas.getContext(version, {alpha: false, preserveDrawingBuffer: true});
+      if (gl) { glVersion = version; break; }
+    }
+  } catch (error) { glError = String(error); }
+  let start = null;
+  let rafCount = 0;
+  let timerCount = 0;
+  let lastTimestamp = null;
+  let lastNow = null;
+  let badRafTimestamps = 0;
+  let backwardsPerformanceNow = 0;
+  const rafTimestamps = [];
+  const rafIntervals = [];
+  const timestampErrors = [];
+  function draw(timestamp) {
+    if (start === null) start = timestamp;
+    const phase = ((timestamp - start) / 2000) % 2;
+    const x = (phase <= 1 ? phase : 2 - phase) * 736;
+    rafButton.style.transform = `translateX(${x}px)`;
+    if (context) {
+      context.fillStyle = '#152034';
+      context.fillRect(0, 0, 896, 80);
+      context.fillStyle = 'rgb(61, 255, 135)';
+      context.fillRect(Math.round(x), 8, 160, 64);
+    }
+    if (gl) {
+      gl.viewport(0, 0, 896, 80);
+      gl.disable(gl.SCISSOR_TEST);
+      gl.clearColor(21 / 255, 32 / 255, 52 / 255, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.enable(gl.SCISSOR_TEST);
+      gl.scissor(Math.round(x), 8, 160, 64);
+      gl.clearColor(1, .6, 45 / 255, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+    }
+  }
+  function tick(timestamp) {
+    const now = performance.now();
+    if (lastTimestamp !== null) {
+      const delta = timestamp - lastTimestamp;
+      rafIntervals.push(delta);
+      if (rafIntervals.length > 1024) rafIntervals.shift();
+      if (delta <= 0) {
+        badRafTimestamps++;
+        if (timestampErrors.length < 16) timestampErrors.push([lastTimestamp, timestamp]);
+      }
+    }
+    if (lastNow !== null && now < lastNow) backwardsPerformanceNow++;
+    lastTimestamp = timestamp;
+    lastNow = now;
+    rafCount++;
+    rafTimestamps.push(timestamp);
+    if (rafTimestamps.length > 1024) rafTimestamps.shift();
+    draw(timestamp);
+    requestAnimationFrame(tick);
+  }
+  draw(performance.now());
+  if (mode !== 'css') requestAnimationFrame(tick);
+  setInterval(() => timerCount++, 16);
+  window.__genezAnimations = {
+    mode,
+    status() {
+      return {mode, canvas2d: !!context, canvasError, webgl: glVersion, glError,
+        elementAnimateApi: typeof waapiButton.animate === 'function',
+        getAnimationsApi: typeof document.getAnimations === 'function',
+        waapiCreated: !!waapiAnimation, waapiError, waapiListenerRegistered,
+        webglLost: gl ? gl.isContextLost() : null,
+        rafCount, timerCount, badRafTimestamps, backwardsPerformanceNow,
+        rafTimestamps: rafTimestamps.slice(), rafIntervals: rafIntervals.slice(),
+        timestampErrors: timestampErrors.slice(), hits: {...hits},
+        performanceNow: performance.now(), timeOrigin: performance.timeOrigin, dateNow: Date.now(),
+        cssTransform: getComputedStyle(cssButton).transform,
+        cssPlayState: getComputedStyle(cssButton).animationPlayState,
+        rafRect: rafButton.getBoundingClientRect().toJSON(),
+        cssRect: cssButton.getBoundingClientRect().toJSON()};
+    }
+  };
+</script>
+</html>

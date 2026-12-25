@@ -1,0 +1,369 @@
+{
+  "result": "PASS",
+  "binary_sha256": "f4c7b4fee45171223bdaf316c109548504e6678ea023895bac9d641b86a6190d",
+  "fixture_sha256": "c638a27135f136d39609ab1ae28438bc53a7d43ae143d6d7a2a8621aac17c777",
+  "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+  "scope": "Native SourceBuffer cancellation/replacement and MediaSource reattachment.\n\nThe same MediaSource is attached twice. The first append is aborted immediately\nbefore a replacement is submitted, so queued callbacks from the cancelled\noperation must not finish its replacement. No DOM or media API is substituted.\n",
+  "network_allowed": false,
+  "physical_audio_verified": false,
+  "first": {
+    "errors": [],
+    "opened": 1,
+    "completed": 1,
+    "events": [
+      {
+        "attachment": 1,
+        "type": "abort",
+        "updating": true
+      },
+      {
+        "attachment": 1,
+        "type": "updateend",
+        "updating": true
+      },
+      {
+        "attachment": 1,
+        "type": "updatestart",
+        "updating": true
+      },
+      {
+        "attachment": 1,
+        "type": "update",
+        "updating": false
+      },
+      {
+        "attachment": 1,
+        "type": "updateend",
+        "updating": false
+      }
+    ],
+    "operationObservations": [
+      {
+        "attachment": 1,
+        "buffered": [
+          [
+            0,
+            5.000333333
+          ]
+        ],
+        "updating": false
+      }
+    ],
+    "openObservations": [
+      {
+        "attachment": 1,
+        "durationIsNaN": true,
+        "seekable": []
+      }
+    ],
+    "oldRejected": false,
+    "clicked": 0,
+    "playResolved": false,
+    "sourceState": "ended",
+    "sourceCount": 1,
+    "activeCount": 1,
+    "time": 0,
+    "paused": true,
+    "ready": 4,
+    "width": 160,
+    "height": 96,
+    "buffered": [
+      [
+        0,
+        5.000333333
+      ]
+    ],
+    "buffer": {
+      "updating": false,
+      "buffered": [
+        [
+          0,
+          5.000333333
+        ]
+      ]
+    }
+  },
+  "detached": {
+    "errors": [],
+    "opened": 1,
+    "completed": 1,
+    "events": [
+      {
+        "attachment": 1,
+        "type": "abort",
+        "updating": true
+      },
+      {
+        "attachment": 1,
+        "type": "updateend",
+        "updating": true
+      },
+      {
+        "attachment": 1,
+        "type": "updatestart",
+        "updating": true
+      },
+      {
+        "attachment": 1,
+        "type": "update",
+        "updating": false
+      },
+      {
+        "attachment": 1,
+        "type": "updateend",
+        "updating": false
+      }
+    ],
+    "operationObservations": [
+      {
+        "attachment": 1,
+        "buffered": [
+          [
+            0,
+            5.000333333
+          ]
+        ],
+        "updating": false
+      }
+    ],
+    "openObservations": [
+      {
+        "attachment": 1,
+        "durationIsNaN": true,
+        "seekable": []
+      }
+    ],
+    "oldRejected": false,
+    "clicked": 0,
+    "playResolved": false,
+    "sourceState": "closed",
+    "sourceCount": 0,
+    "activeCount": 0,
+    "time": 0,
+    "paused": true,
+    "ready": 0,
+    "width": 0,
+    "height": 0,
+    "buffered": [],
+    "buffer": {
+      "removed": true,
+      "updating": false,
+      "buffered": []
+    }
+  },
+  "reattached": {
+    "errors": [],
+    "opened": 2,
+    "completed": 2,
+    "events": [
+      {
+        "attachment": 1,
+        "type": "abort",
+        "updating": true
+      },
+      {
+        "attachment": 1,
+        "type": "updateend",
+        "updating": true
+      },
+      {
+        "attachment": 1,
+        "type": "updatestart",
+        "updating": true
+      },
+      {
+        "attachment": 1,
+        "type": "update",
+        "updating": false
+      },
+      {
+        "attachment": 1,
+        "type": "updateend",
+        "updating": false
+      },
+      {
+        "attachment": 2,
+        "type": "updatestart",
+        "updating": true
+      },
+      {
+        "attachment": 2,
+        "type": "update",
+        "updating": false
+      },
+      {
+        "attachment": 2,
+        "type": "updateend",
+        "updating": false
+      }
+    ],
+    "operationObservations": [
+      {
+        "attachment": 1,
+        "buffered": [
+          [
+            0,
+            5.000333333
+          ]
+        ],
+        "updating": false
+      },
+      {
+        "attachment": 2,
+        "buffered": [
+          [
+            0,
+            5.000333333
+          ]
+        ],
+        "updating": false
+      }
+    ],
+    "openObservations": [
+      {
+        "attachment": 1,
+        "durationIsNaN": true,
+        "seekable": []
+      },
+      {
+        "attachment": 2,
+        "durationIsNaN": true,
+        "seekable": []
+      }
+    ],
+    "oldRejected": true,
+    "clicked": 0,
+    "playResolved": false,
+    "sourceState": "ended",
+    "sourceCount": 1,
+    "activeCount": 1,
+    "time": 0,
+    "paused": true,
+    "ready": 4,
+    "width": 160,
+    "height": 96,
+    "buffered": [
+      [
+        0,
+        5.000333333
+      ]
+    ],
+    "buffer": {
+      "updating": false,
+      "buffered": [
+        [
+          0,
+          5.000333333
+        ]
+      ]
+    }
+  },
+  "playing": {
+    "errors": [],
+    "opened": 2,
+    "completed": 2,
+    "events": [
+      {
+        "attachment": 1,
+        "type": "abort",
+        "updating": true
+      },
+      {
+        "attachment": 1,
+        "type": "updateend",
+        "updating": true
+      },
+      {
+        "attachment": 1,
+        "type": "updatestart",
+        "updating": true
+      },
+      {
+        "attachment": 1,
+        "type": "update",
+        "updating": false
+      },
+      {
+        "attachment": 1,
+        "type": "updateend",
+        "updating": false
+      },
+      {
+        "attachment": 2,
+        "type": "updatestart",
+        "updating": true
+      },
+      {
+        "attachment": 2,
+        "type": "update",
+        "updating": false
+      },
+      {
+        "attachment": 2,
+        "type": "updateend",
+        "updating": false
+      }
+    ],
+    "operationObservations": [
+      {
+        "attachment": 1,
+        "buffered": [
+          [
+            0,
+            5.000333333
+          ]
+        ],
+        "updating": false
+      },
+      {
+        "attachment": 2,
+        "buffered": [
+          [
+            0,
+            5.000333333
+          ]
+        ],
+        "updating": false
+      }
+    ],
+    "openObservations": [
+      {
+        "attachment": 1,
+        "durationIsNaN": true,
+        "seekable": []
+      },
+      {
+        "attachment": 2,
+        "durationIsNaN": true,
+        "seekable": []
+      }
+    ],
+    "oldRejected": true,
+    "clicked": 1,
+    "playResolved": true,
+    "sourceState": "ended",
+    "sourceCount": 1,
+    "activeCount": 1,
+    "time": 0.11394114,
+    "paused": false,
+    "ready": 4,
+    "width": 160,
+    "height": 96,
+    "buffered": [
+      [
+        0,
+        5.000333333
+      ]
+    ],
+    "buffer": {
+      "updating": false,
+      "buffered": [
+        [
+          0,
+          5.000333333
+        ]
+      ]
+    }
+  },
+  "distinct_video_frames": 6
+}

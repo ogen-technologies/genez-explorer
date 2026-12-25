@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "date": "2026-10-18",
+  "status": "validated and installed",
+  "scope": "Compact startup window and accessible, centered animated pattern input",
+  "window": {
+    "previous": [
+      660,
+      760
+    ],
+    "default": [
+      363,
+      684
+    ],
+    "minimum": [
+      340,
+      560
+    ],
+    "unit": "logical display points",
+    "reduction": {
+      "width_percent": 45,
+      "height_percent": 10
+    },
+    "decorations": false,
+    "transparent_corner_radius": 18,
+    "window_controls_target": 44
+  },
+  "layout": {
+    "description": "Adaptive outer/content margins, measured secondary action widths, short-window vertical spacing; fixed reachable footers and centered pattern/status/keyboard-help group.",
+    "tested_sizes": [
+      [
+        340,
+        560
+      ],
+      [
+        363,
+        684
+      ],
+      [
+        480,
+        520
+      ],
+      [
+        660,
+        760
+      ]
+    ],
+    "legacy_size_note": "480x520 remains a direct-render regression; the native minimum is340x560.",
+    "loading": "One spinner and measured status replace the profile rows and remain centered in their reserved viewport."
+  },
+  "pattern": {
+    "grid": [
+      4,
+      4
+    ],
+    "node_core_diameter": 16,
+    "node_surface_diameter": 32,
+    "pointer_target": {
+      "minimum": 44,
+      "maximum": 52,
+      "unit": "logical display points",
+      "non_overlapping": true
+    },
+    "feedback_duration_ms": 140,
+    "line_width": 2.8,
+    "live_line_width": 2.0,
+    "geometry": "Historical22-point center inset and256-point maximum preserved. Existing LegacyPixels and NormalizedGrid input versions retain their segment recognition and canonical indices.",
+    "motion": "Finite selection feedback, pointer hover/press and focus; reduced-motion/performance settings respected; no permanent idle animation.",
+    "privacy": "The owned trace and feedback are cleared on erase, cancellation, interruption or submission. No selected trace state is stored in egui animation memory.",
+    "help": "Explicit persistent collapsing state, centered44-point action, measured animated opening/closing height; tested with pointer input before and after."
+  },
+  "checks": {
+    "desktop_tests": {
+      "passed": 175,
+      "failed": 0,
+      "ignored": 3,
+      "command": "CARGO_BUILD_JOBS=2 sh scripts/dev-local.sh test --profile browser --offline --locked -p genez-desktop --bin genez -- --test-threads=1"
+    },
+    "launcher_tests": {
+      "passed": 26,
+      "failed": 0,
+      "exports": "GENEZ_PROFILES_CAPTURE_DIR=/tmp/genez-launcher-compact",
+      "coverage": [
+        "selection/create/settings",
+        "long names and real button surfaces",
+        "centered actual spinner/status and disabled actions",
+        "mouse and keyboard canonical unlock",
+        "pattern creation/confirmation/cancellation",
+        "keyboard help opening/closing on every animation frame",
+        "native controls, drag and8 resize edges",
+        "rounded transparent corners and100/125/200% density"
+      ]
+    },
+    "format": "cargo fmt --all -- --check and git diff --check passed",
+    "build": "Optimized desktop browser profile; offline locked build; atomic installation in target/debug/genez. Servo source was not rebuilt.",
+    "capture_review": "Real egui meshes, textures and local fixture profiles; default/minimum selection and pattern views inspected. Offscreen exports and native-command assertions do not constitute an interactive Ubuntu compositor session.",
+    "runtime_smoke": {
+      "before_cleanup": "Interface Servo vérifiée : 5 vues, 29940 sommets tessellés, 2 images réelles présentées, 1264×772 pixels, deux clics DOM : compteur=2.",
+      "after_cleanup": "Interface Servo vérifiée : 5 vues, 29940 sommets tessellés, 2 images réelles présentées, 1264×772 pixels, deux clics DOM : compteur=2.",
+      "command": "GENEZ_AUDIO_SINK=fakesink GENEZ_SERVO_RENDERER=software LIBGL_ALWAYS_SOFTWARE=1 ./target/debug/genez --servo --smoke-test",
+      "limitations": "Software rendering and simulated audio output; no physical GPU/audio claim."
+    }
+  },
+  "artifacts": {
+    "desktop": {
+      "path": "target/debug/genez",
+      "sha256": "e4a0806bfedc86b841ff0b4b34ef7610ae81a7422cd30292e7179e5dcd47f37c"
+    },
+    "cli": {
+      "path": "target/debug/genez-inspect",
+      "sha256": "011f04321406b035f23ebbe1fcf08ab9c89585d36d244e882c0fe0ab801c25ad"
+    },
+    "servo": {
+      "path": ".tooling/servo-target/debug/genez-servo",
+      "sha256": "7c2ee14d07f788cd5df4e3b8a653eee84dc7f6546c320adabc248353a4a823af"
+    },
+    "mse": {
+      "path": ".tooling/servo-sysroot/usr/lib/x86_64-linux-gnu/libgstmse-genez-1.0.so.0",
+      "sha256": "5b1666a64dbbef303e9e70744e4c0f90ae00d7e474c156bfd2df98f4373be703"
+    }
+  },
+  "cleanup": {
+    "before_gib": 2.83,
+    "after_gib": 1.43,
+    "freed_gib": 1.4,
+    "method": "scripts/clean-local.sh retains installed executables and native libraries, removes build intermediates and re-applies strip --strip-unneeded to retained executables."
+  },
+  "captures": [
+    {
+      "path": "launcher-compact/launcher-363x684.png",
+      "sha256": "f46b043bc779f282f560859c6c3281e0ddd0ace49bcf533622c596cac8cf4773"
+    },
+    {
+      "path": "launcher-compact/launcher-locked-340x560.png",
+      "sha256": "f8ff24b3c68463fcec924b89e1dbd68ed0b084101f1014f82e9d2e2b7f538977"
+    },
+    {
+      "path": "launcher-compact/launcher-locked-363x684-ready.png",
+      "sha256": "2075dbcf1c9eb9b114230dfe3c49cf64be074e4ca7fe894ef029af281c531e09"
+    },
+    {
+      "path": "launcher-compact/launcher-opening-363x684.png",
+      "sha256": "421e6b7a548ef0d595a2aff7154fa1df15d84e54557a32ecc1741feec09265de"
+    },
+    {
+      "path": "launcher-compact/launcher-pattern-creation-340x560.png",
+      "sha256": "0164c20be3c16afb04452860ceff38518c8ee7f4074151dc79efcaa9393ac36a"
+    },
+    {
+      "path": "launcher-compact/launcher-profiles-363x684.png",
+      "sha256": "d9ae989a375f1ef9858eafcc4abb7f95a20cc4dd4d12253bc688f63579768809"
+    }
+  ]
+}

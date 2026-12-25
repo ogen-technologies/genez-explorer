@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-18",
+  "scope": "New supplied SVG logo integrated into the existing native branding cache",
+  "source": {
+    "path": "apps/genez-desktop/assets/brand/genez-logo.svg",
+    "original_path": "logo/logo.svg",
+    "bytes": 5118,
+    "sha256": "0b994bd29b418029523342958d76ff338a32fc5b797a54f85370521bfeb4ef77",
+    "preserved_byte_for_byte": true,
+    "root_delivery_folder_removed": true
+  },
+  "prepared_assets": [
+    {
+      "path": "genez-logo.png",
+      "width": 256,
+      "height": 256,
+      "padding_fraction_per_edge": 0.06,
+      "sha256": "13a5a7fa336328b553e77313e0d2a4a84a200893db06c1d7e6357880740ad6de",
+      "bytes": 37115
+    },
+    {
+      "path": "genez-icon.png",
+      "width": 128,
+      "height": 128,
+      "padding_fraction_per_edge": 0.08,
+      "sha256": "5e9198a3ae73131a2fc5039533822ba76c936c22e5e5deb0e196d2f46fa4529e",
+      "bytes": 14093
+    }
+  ],
+  "manifest": "apps/genez-desktop/assets/brand/manifest.json",
+  "preparation": {
+    "script": "scripts/prepare-brand-assets.py",
+    "renderer": "librsvg 2.61.3",
+    "source_or_colours_rewritten": false,
+    "framing": "Square around complete painted/logical bounds; transparent padding6% per edge in UI and8% in native icon",
+    "build_and_runtime_svg_dependencies_added": false,
+    "prepared_png_bytes": 51208,
+    "previous_embedded_png_bytes": 1213378
+  },
+  "ui": {
+    "top_bar_logo_box_points": 34,
+    "top_bar_interactive_target_points": 44,
+    "launcher_logo_box_points": 44,
+    "window_icon_pixels": 128,
+    "ui_texture_pixels": 256,
+    "layout_changed": false,
+    "cpu_cache": "OnceLock; each prepared PNG decoded once per process, no runtime resizing",
+    "gpu_cache": "One texture per egui context with linear mipmaps; reused by subsequent paints",
+    "homepage_wordmark_preserved": true
+  },
+  "checks": {
+    "rust_tests": {
+      "passed": 105,
+      "failed": 0,
+      "ignored": 14,
+      "desktop_passed": 91,
+      "ignored_breakdown": {
+        "native_browser_integrations": 11,
+        "explicit_desktop_benchmarks": 3
+      }
+    },
+    "build": {
+      "passed": true,
+      "profile": "browser",
+      "offline": true,
+      "locked": true,
+      "engine_rebuilt": false
+    },
+    "cargo_stages": [
+      {
+        "stage": "test",
+        "exit_code": 0,
+        "seconds": 270.529
+      },
+      {
+        "stage": "build",
+        "exit_code": 0,
+        "seconds": 5.561
+      }
+    ],
+    "native_assets_provenance": true,
+    "transparent_safe_margins_and_rgba": true,
+    "cached_texture_no_repeated_upload": true,
+    "proportional_painting": true,
+    "installed_smokes": {
+      "internal": {
+        "passed": true,
+        "output": "Interface native vérifiée : 5 vues rendues, 28934 sommets tessellés, 240 commandes HTML/CSS peintes."
+      },
+      "servo": {
+        "passed": true,
+        "output": "Interface Servo vérifiée : 5 vues, 28000 sommets tessellés, 2 images réelles présentées, 1264×752 pixels, deux clics DOM : compteur=2."
+      },
+      "post_cleanup_servo": {
+        "passed": true,
+        "output": "Interface Servo vérifiée : 5 vues, 28000 sommets tessellés, 2 images réelles présentées, 1264×752 pixels, deux clics DOM : compteur=2."
+      }
+    },
+    "git_diff_check": true
+  },
+  "installed_binaries": [
+    {
+      "path": "target/debug/genez",
+      "bytes": 28721984,
+      "sha256": "59edfc505a61cba1740b306000cda905bb7a8673754d0289090723fe7bb2b25e"
+    },
+    {
+      "path": "target/debug/genez-inspect",
+      "bytes": 17294520,
+      "sha256": "58e36b40292c4e5c6f593e4aa75c9f386083cd8d92137497c5d5b6b481d4e5a8"
+    },
+    {
+      "path": ".tooling/servo-target/debug/genez-servo",
+      "bytes": 125287736,
+      "sha256": "b3168432afcd8f82bf9ae578a9f793c5e1b79d64240bb0265bd345fd77558b8e"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/validation/vector-logo/launcher-small.png",
+      "sha256": "075c0b9480136d158722bda115485bc95966b987bca820d00c226a8226ca0e5a"
+    },
+    {
+      "path": "docs/validation/vector-logo/launcher.png",
+      "sha256": "bc567d4f9d79585baf77f8c34bffefed479b21342c3a7fb2f5feca7a26652ab2"
+    },
+    {
+      "path": "docs/validation/vector-logo/home.png",
+      "sha256": "dd63d85d8d2c3d9703033f3eb4383c531ffbb26228de5ee8814936485a626a15"
+    }
+  ],
+  "cleanup": {
+    "before": 2972213248,
+    "after": 1485197312,
+    "binary_hashes_unchanged": true
+  },
+  "limits": [
+    "Application screenshots are actual offscreen egui exports, not an interactive window-manager session.",
+    "Servo unchanged; smoke uses software rendering and fakesink, and does not establish physical GPU performance or audible output.",
+    "Source SVG stays vector; bundled PNG variants are prepared offline to avoid runtime SVG parsing.",
+    "No new Clippy run or full host/native suite for this artwork-only lot; prior UIX report retains its own evidence."
+  ],
+  "reproduction": {
+    "prepare": "python3 scripts/prepare-brand-assets.py",
+    "assets": "python3 scripts/verify-design-system.py",
+    "test": "CARGO_BUILD_JOBS=2 sh scripts/dev-local.sh test --profile browser --offline --locked -p genez-desktop -p genez-cli",
+    "build": "CARGO_BUILD_JOBS=2 sh scripts/dev-local.sh build --profile browser --offline --locked -p genez-desktop",
+    "launch": "./target/debug/genez",
+    "logs": ".tooling/validation/vector-logo-*.log"
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "runs": [
+    {
+      "name": "host-tests",
+      "command": [
+        "CARGO_BUILD_JOBS=2",
+        "sh",
+        "scripts/dev-local.sh",
+        "test",
+        "--profile",
+        "browser",
+        "--offline",
+        "--locked",
+        "-p",
+        "genez-infrastructure",
+        "-p",
+        "genez-desktop",
+        "-p",
+        "genez-gpu"
+      ],
+      "log": ".tooling/validation/image-motion/tests-final.log",
+      "exit_code": 0,
+      "result_lines": [
+        "    Finished `browser` profile [optimized] target(s) in 36.05s",
+        "test result: ok. 194 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 8.71s",
+        "test result: ok. 10 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.24s",
+        "test result: ok. 119 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 10.65s",
+        "test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ],
+      "warnings": null
+    },
+    {
+      "name": "desktop-cli-build",
+      "command": [
+        "CARGO_BUILD_JOBS=2",
+        "sh",
+        "scripts/dev-local.sh",
+        "build",
+        "--profile",
+        "browser",
+        "--offline",
+        "--locked",
+        "-p",
+        "genez-desktop",
+        "-p",
+        "genez-cli"
+      ],
+      "log": ".tooling/validation/image-motion/desktop-build.log",
+      "exit_code": 0,
+      "result_lines": [
+        "    Finished `browser` profile [optimized] target(s) in 8.20s"
+      ],
+      "warnings": null
+    },
+    {
+      "name": "servo-build",
+      "command": [
+        "CARGO_BUILD_JOBS=2",
+        "sh",
+        "engines/genez-servo/dev-local.sh",
+        "build",
+        "--profile",
+        "browser"
+      ],
+      "log": ".tooling/validation/image-motion/servo-build.log",
+      "exit_code": 0,
+      "result_lines": [
+        "    Finished `browser` profile [optimized] target(s) in 16m 16s"
+      ],
+      "warnings": "Pre-existing upstream Servo warnings",
+      "disposition": "Experimental build rejected, not installed in final version; original optimized worker reused without recompilation."
+    }
+  ],
+  "rust_tests": {
+    "desktop": 194,
+    "infrastructure": 119,
+    "gpu": 10,
+    "total": 323,
+    "ignored_host_tests_and_doc_tests": 8
+  },
+  "layout_helper_tests": {
+    "passed": 3,
+    "method": "rustc standalone harness, exact extracted helper/tests and compiled production dependencies; not whole servo-layout crate suite",
+    "provenance": "layout-tests-provenance.json",
+    "disposition": "Tests of the rejected experiment only; not part of the final host test count."
+  },
+  "native_patch": {
+    "command": [
+      "python3",
+      "engines/genez-servo/vendor_patch.py",
+      "--check"
+    ],
+    "exit_code": 0,
+    "elapsed_ms": 942.109,
+    "result": {
+      "result": "PASS",
+      "action": "check",
+      "authenticated_archives": 10,
+      "source_files": 2341,
+      "modified_files": 55,
+      "patch_bytes": 263389,
+      "patch_sha256": "5c8daf34e2d9bd76a396f86329a48b8e37561b6aece3573ea74342afad21d630",
+      "roundtrip": "byte-for-byte",
+      "changed": [
+        "servo-net/fetch/methods.rs",
+        "servo-net/http_loader.rs",
+        "servo-net/request_interceptor.rs",
+        "servo-config/prefs.rs",
+        "servo-script/Cargo.toml",
+        "servo-script/dom/audio/audiocontext.rs",
+        "servo-script/dom/audio/baseaudiocontext.rs",
+        "servo-script/dom/document/document.rs",
+        "servo-script/dom/document/document_event_handler.rs",
+        "servo-script/dom/element/element.rs",
+        "servo-script/dom/form/validation.rs",
+        "servo-script/dom/globalscope/globalscope.rs",
+        "servo-script/dom/html/embedded_content/htmlmediaelement.rs",
+        "servo-script/dom/html/form_controls/htmlformelement.rs",
+        "servo-script/dom/html/form_controls/htmlinputelement.rs",
+        "servo-script/dom/html/form_controls/htmltextareaelement.rs",
+        "servo-script/dom/media/mediasource.rs",
+        "servo-script/dom/media/mod.rs",
+        "servo-script/dom/media/sourcebuffer.rs",
+        "servo-script/dom/media/sourcebufferlist.rs",
+        "servo-script/dom/navigator/navigator.rs",
+        "servo-script/dom/navigator/navigatorinfo.rs",
+        "servo-script/dom/node/layout_dom.rs",
+        "servo-script/dom/performance/performance.rs",
+        "servo-script/dom/security/csp.rs",
+        "servo-script/dom/testing/servotestutils.rs",
+        "servo-script/dom/url/url.rs",
+        "servo-script/dom/window/window.rs",
+        "servo-script/dom/workers/workernavigator.rs",
+        "servo-script/event_loop/script_thread.rs",
+        "servo-script/runtime/script_runtime.rs",
+        "servo-storage/cache_storage.rs",
+        "servo-storage/client_storage.rs",
+        "servo-storage/webstorage/engines/sqlite.rs",
+        "servo-storage/webstorage/mod.rs",
+        "servo/Cargo.toml",
+        "servo/servo.rs",
+        "servo/servo_delegate.rs",
+        "servo/site_data_manager.rs",
+        "servo/webview_delegate.rs",
+        "servo-paint-api/Cargo.toml",
+        "servo-paint-api/rendering_context.rs",
+        "servo-script-bindings/codegen/Bindings.conf",
+        "servo-script-bindings/webidls/HTMLMediaElement.webidl",
+        "servo-script-bindings/webidls/MediaSource.webidl",
+        "servo-script-bindings/webidls/Navigator.webidl",
+        "servo-script-bindings/webidls/SourceBuffer.webidl",
+        "servo-script-bindings/webidls/SourceBufferList.webidl",
+        "servo-script-bindings/webidls/URL.webidl",
+        "stylo/device/servo.rs",
+        "servo-layout/layout_impl.rs",
+        "surfman/Cargo.toml",
+        "surfman/src/lib.rs",
+        "surfman/src/mesa_surfaceless/connection.rs",
+        "surfman/src/mesa_surfaceless/device.rs"
+      ]
+    }
+  },
+  "desktop_smoke_built": {
+    "passed": true,
+    "output": "Interface Servo v\u00e9rifi\u00e9e : 5 vues, 29940 sommets tessell\u00e9s, 2 images r\u00e9elles pr\u00e9sent\u00e9es, 1264\u00d7772 pixels, deux clics DOM : compteur=2.",
+    "scope": "Real native images and DOM clicks, software renderer, fakesink, no physical desktop"
+  },
+  "desktop_smoke_installed": {
+    "passed": true,
+    "output": "Interface Servo v\u00e9rifi\u00e9e : 5 vues, 29940 sommets tessell\u00e9s, 2 images r\u00e9elles pr\u00e9sent\u00e9es, 1264\u00d7772 pixels, deux clics DOM : compteur=2.",
+    "renderer": "software",
+    "audio_sink": "fakesink",
+    "worker_path": ".tooling/servo-target/debug/genez-servo",
+    "worker_sha256": "742b3831a002015792778cdf240c2a571fd72fd36ee475364b25c62d59fbd3c7"
+  }
+}

@@ -1,0 +1,1332 @@
+{
+  "date": "2026-12-14",
+  "benchmark": "genez-host-render-pipeline-v3",
+  "host": "Linux x86_64",
+  "toolchain": "Rust 1.99.1",
+  "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+  "measurement": "real Servo + binary pipe + actor + native input + egui CPU draw/tessellation + validated texture delta pixels; excludes GPU upload, window, physical display and Internet",
+  "profile": {
+    "host": "test",
+    "worker": "dev",
+    "opt_level_3": [
+      "genez-desktop",
+      "genez-application",
+      "genez-infrastructure",
+      "genez-servo"
+    ],
+    "debug_assertions": true
+  },
+  "fixture_sha256": "4534793cc73e53d4a03e8d57b5ae4c607e9675a282525ca9a0b521dabeada2d2",
+  "executables_sha256": {
+    "servo-before": "106ee257adcde8e34ab00e777b1ad225f72f4435f374070ce315744f3ac5b812",
+    "servo-after": "7966b61fd2a0616339d53a802bc5f30782d94b592cfa3760f77716a66bf08b92",
+    "host-before": "6ea1391985b149ba12c77bfea0684d305f6cc7d92fb66a7785ddcc659024962a",
+    "host-verified": "d3812077f4a8bcd4643be7b96d18325c98ce2708d524a8de4199032264380f26"
+  },
+  "parameters": {
+    "trace": false,
+    "target_seconds": 8,
+    "clicks_per_case": 40,
+    "order": "ABBA"
+  },
+  "aggregation": "Arithmetic means of the two rates or two per-run p95 values for each variant. No pooled percentile.",
+  "summary": [
+    {
+      "viewport": [
+        960,
+        640
+      ],
+      "changed_frames_per_second": {
+        "before": 60.08,
+        "after": 60.045,
+        "change_percent": -0.06
+      },
+      "click_to_marker_texture_ms_p95": {
+        "before": 39.028,
+        "after": 34.902,
+        "change_percent": -10.57
+      },
+      "texture_change_gap_ms_p95": {
+        "before": 18.882,
+        "after": 18.07,
+        "change_percent": -4.3
+      },
+      "egui_cpu_ms_p95": {
+        "before": 0.34,
+        "after": 0.287,
+        "change_percent": -15.39
+      },
+      "texture_update_bytes_per_changed_frame": {
+        "before": 79701,
+        "after": 77425,
+        "change_percent": -2.86
+      }
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "changed_frames_per_second": {
+        "before": 60.1,
+        "after": 60.057,
+        "change_percent": -0.07
+      },
+      "click_to_marker_texture_ms_p95": {
+        "before": 39.199,
+        "after": 39.354,
+        "change_percent": 0.4
+      },
+      "texture_change_gap_ms_p95": {
+        "before": 18.787,
+        "after": 18.433,
+        "change_percent": -1.89
+      },
+      "egui_cpu_ms_p95": {
+        "before": 0.339,
+        "after": 0.314,
+        "change_percent": -7.41
+      },
+      "texture_update_bytes_per_changed_frame": {
+        "before": 77271.5,
+        "after": 77276.5,
+        "change_percent": 0.01
+      }
+    },
+    {
+      "viewport": [
+        3840,
+        2160
+      ],
+      "changed_frames_per_second": {
+        "before": 39.105,
+        "after": 56.218,
+        "change_percent": 43.76
+      },
+      "click_to_marker_texture_ms_p95": {
+        "before": 93.428,
+        "after": 68.016,
+        "change_percent": -27.2
+      },
+      "texture_change_gap_ms_p95": {
+        "before": 30.086,
+        "after": 21.568,
+        "change_percent": -28.31
+      },
+      "egui_cpu_ms_p95": {
+        "before": 0.37,
+        "after": 0.349,
+        "change_percent": -5.79
+      },
+      "texture_update_bytes_per_changed_frame": {
+        "before": 160066,
+        "after": 140201.5,
+        "change_percent": -12.41
+      }
+    }
+  ],
+  "runs": [
+    {
+      "variant": "before",
+      "cases": [
+        {
+          "changed_frames": 531,
+          "changed_frames_per_second": 60.11004531419877,
+          "click_to_marker_texture_ms": {
+            "max": 38.039413,
+            "p50": 33.693334,
+            "p95": 37.558468999999995,
+            "p99": 38.039413,
+            "samples": 40
+          },
+          "clicks_sent": 40,
+          "clicks_validated_in_texture": 40,
+          "egui_cpu_ms": {
+            "max": 0.424186,
+            "p50": 0.162495,
+            "p95": 0.277816,
+            "p99": 0.333892,
+            "samples": 1100
+          },
+          "physical_gpu_upload_measured": false,
+          "received_damage_frames": 530,
+          "received_frames": 530,
+          "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+          "seconds": 8.833798032,
+          "texture_change_gap_ms": {
+            "max": 20.585228,
+            "p50": 16.670544999999997,
+            "p95": 18.342560000000002,
+            "p99": 19.580899,
+            "samples": 530
+          },
+          "texture_delta_bytes": 41223504,
+          "texture_deltas": 1559,
+          "texture_update_bytes_per_changed_frame": 77633,
+          "texture_update_bytes_per_second": 4666566.277683718,
+          "verified_damage_frames": 531,
+          "viewport": [
+            960,
+            640
+          ]
+        },
+        {
+          "changed_frames": 549,
+          "changed_frames_per_second": 60.11555808746956,
+          "click_to_marker_texture_ms": {
+            "max": 40.339643,
+            "p50": 36.319365,
+            "p95": 39.430336000000004,
+            "p99": 40.339643,
+            "samples": 40
+          },
+          "clicks_sent": 40,
+          "clicks_validated_in_texture": 40,
+          "egui_cpu_ms": {
+            "max": 0.460988,
+            "p50": 0.205076,
+            "p95": 0.309149,
+            "p99": 0.363524,
+            "samples": 1136
+          },
+          "physical_gpu_upload_measured": false,
+          "received_damage_frames": 548,
+          "received_frames": 548,
+          "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+          "seconds": 9.132411267,
+          "texture_change_gap_ms": {
+            "max": 21.462329,
+            "p50": 16.731328,
+            "p95": 18.756881,
+            "p99": 20.170725,
+            "samples": 548
+          },
+          "texture_delta_bytes": 42334032,
+          "texture_deltas": 1589,
+          "texture_update_bytes_per_changed_frame": 77111,
+          "texture_update_bytes_per_second": 4635580.983192706,
+          "verified_damage_frames": 549,
+          "viewport": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "changed_frames": 435,
+          "changed_frames_per_second": 42.907837410199726,
+          "click_to_marker_texture_ms": {
+            "max": 82.325993,
+            "p50": 58.817525,
+            "p95": 74.835131,
+            "p99": 82.325993,
+            "samples": 40
+          },
+          "clicks_sent": 40,
+          "clicks_validated_in_texture": 40,
+          "egui_cpu_ms": {
+            "max": 0.64237,
+            "p50": 0.17631100000000002,
+            "p95": 0.33017799999999997,
+            "p99": 0.415189,
+            "samples": 1059
+          },
+          "physical_gpu_upload_measured": false,
+          "received_damage_frames": 434,
+          "received_frames": 435,
+          "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+          "seconds": 10.138008025,
+          "texture_change_gap_ms": {
+            "max": 36.5036,
+            "p50": 23.105226,
+            "p95": 25.497628000000002,
+            "p99": 33.488357,
+            "samples": 434
+          },
+          "texture_delta_bytes": 67225568,
+          "texture_deltas": 1266,
+          "texture_update_bytes_per_changed_frame": 154541,
+          "texture_update_bytes_per_second": 6631043.084028334,
+          "verified_damage_frames": 434,
+          "viewport": [
+            3840,
+            2160
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "after",
+      "cases": [
+        {
+          "changed_frames": 522,
+          "changed_frames_per_second": 60.060474684855095,
+          "click_to_marker_texture_ms": {
+            "max": 36.345127999999995,
+            "p50": 21.453806999999998,
+            "p95": 35.242501000000004,
+            "p99": 36.345127999999995,
+            "samples": 40
+          },
+          "clicks_sent": 40,
+          "clicks_validated_in_texture": 40,
+          "egui_cpu_ms": {
+            "max": 0.39287099999999997,
+            "p50": 0.16940799999999998,
+            "p95": 0.281141,
+            "p99": 0.328681,
+            "samples": 1083
+          },
+          "physical_gpu_upload_measured": false,
+          "received_damage_frames": 522,
+          "received_frames": 522,
+          "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+          "seconds": 8.69124,
+          "texture_change_gap_ms": {
+            "max": 21.840477,
+            "p50": 16.680069,
+            "p95": 18.217294,
+            "p99": 20.014286,
+            "samples": 521
+          },
+          "texture_delta_bytes": 40457600,
+          "texture_deltas": 1532,
+          "texture_update_bytes_per_changed_frame": 77504,
+          "texture_update_bytes_per_second": 4654985.939865888,
+          "tile_base_bytes_copied": 294223872,
+          "verified_damage_frames": 522,
+          "viewport": [
+            960,
+            640
+          ]
+        },
+        {
+          "changed_frames": 548,
+          "changed_frames_per_second": 60.06829513483829,
+          "click_to_marker_texture_ms": {
+            "max": 39.184062999999995,
+            "p50": 37.255707,
+            "p95": 38.808315,
+            "p99": 39.184062999999995,
+            "samples": 40
+          },
+          "clicks_sent": 40,
+          "clicks_validated_in_texture": 40,
+          "egui_cpu_ms": {
+            "max": 0.449909,
+            "p50": 0.20988199999999999,
+            "p95": 0.316398,
+            "p99": 0.36947199999999997,
+            "samples": 1131
+          },
+          "physical_gpu_upload_measured": false,
+          "received_damage_frames": 548,
+          "received_frames": 548,
+          "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+          "seconds": 9.122949116,
+          "texture_change_gap_ms": {
+            "max": 33.134859000000006,
+            "p50": 16.738258,
+            "p95": 18.181248,
+            "p99": 19.983958,
+            "samples": 547
+          },
+          "texture_delta_bytes": 42438992,
+          "texture_deltas": 1592,
+          "texture_update_bytes_per_changed_frame": 77443,
+          "texture_update_bytes_per_second": 4651893.972045695,
+          "tile_base_bytes_copied": 330727424,
+          "verified_damage_frames": 548,
+          "viewport": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "changed_frames": 539,
+          "changed_frames_per_second": 57.572019650155326,
+          "click_to_marker_texture_ms": {
+            "max": 119.754029,
+            "p50": 37.277677000000004,
+            "p95": 68.237787,
+            "p99": 119.754029,
+            "samples": 40
+          },
+          "clicks_sent": 40,
+          "clicks_validated_in_texture": 40,
+          "egui_cpu_ms": {
+            "max": 0.524176,
+            "p50": 0.19050999999999998,
+            "p95": 0.327052,
+            "p99": 0.383368,
+            "samples": 1169
+          },
+          "physical_gpu_upload_measured": false,
+          "received_damage_frames": 538,
+          "received_frames": 538,
+          "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+          "seconds": 9.362186758,
+          "texture_change_gap_ms": {
+            "max": 100.513402,
+            "p50": 16.681037,
+            "p95": 18.990287000000002,
+            "p99": 34.494663,
+            "samples": 538
+          },
+          "texture_delta_bytes": 74703584,
+          "texture_deltas": 1557,
+          "texture_update_bytes_per_changed_frame": 138596,
+          "texture_update_bytes_per_second": 7979287.951734748,
+          "tile_base_bytes_copied": 304513024,
+          "verified_damage_frames": 538,
+          "viewport": [
+            3840,
+            2160
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "after",
+      "cases": [
+        {
+          "changed_frames": 521,
+          "changed_frames_per_second": 60.03033108639462,
+          "click_to_marker_texture_ms": {
+            "max": 36.202536,
+            "p50": 21.547383,
+            "p95": 34.561336,
+            "p99": 36.202536,
+            "samples": 40
+          },
+          "clicks_sent": 40,
+          "clicks_validated_in_texture": 40,
+          "egui_cpu_ms": {
+            "max": 0.400874,
+            "p50": 0.166297,
+            "p95": 0.293583,
+            "p99": 0.325349,
+            "samples": 1083
+          },
+          "physical_gpu_upload_measured": false,
+          "received_damage_frames": 521,
+          "received_frames": 521,
+          "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+          "seconds": 8.678945969,
+          "texture_change_gap_ms": {
+            "max": 20.85836,
+            "p50": 16.684241,
+            "p95": 17.923257000000003,
+            "p99": 19.182384,
+            "samples": 520
+          },
+          "texture_delta_bytes": 40297696,
+          "texture_deltas": 1526,
+          "texture_update_bytes_per_changed_frame": 77346,
+          "texture_update_bytes_per_second": 4643155.533395163,
+          "tile_base_bytes_copied": 292847616,
+          "verified_damage_frames": 521,
+          "viewport": [
+            960,
+            640
+          ]
+        },
+        {
+          "changed_frames": 549,
+          "changed_frames_per_second": 60.04543283536164,
+          "click_to_marker_texture_ms": {
+            "max": 51.731975,
+            "p50": 37.174088,
+            "p95": 39.900341999999995,
+            "p99": 51.731975,
+            "samples": 40
+          },
+          "clicks_sent": 40,
+          "clicks_validated_in_texture": 40,
+          "egui_cpu_ms": {
+            "max": 0.38931099999999996,
+            "p50": 0.193172,
+            "p95": 0.31070400000000004,
+            "p99": 0.34578099999999995,
+            "samples": 1133
+          },
+          "physical_gpu_upload_measured": false,
+          "received_damage_frames": 549,
+          "received_frames": 549,
+          "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+          "seconds": 9.143076735,
+          "texture_change_gap_ms": {
+            "max": 34.957346,
+            "p50": 16.653399999999998,
+            "p95": 18.684401,
+            "p99": 20.375642,
+            "samples": 548
+          },
+          "texture_delta_bytes": 42333520,
+          "texture_deltas": 1589,
+          "texture_update_bytes_per_changed_frame": 77110,
+          "texture_update_bytes_per_second": 4630117.54434324,
+          "tile_base_bytes_copied": 330371072,
+          "verified_damage_frames": 549,
+          "viewport": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "changed_frames": 517,
+          "changed_frames_per_second": 54.8634439075759,
+          "click_to_marker_texture_ms": {
+            "max": 103.80175799999999,
+            "p50": 39.605596,
+            "p95": 67.79368199999999,
+            "p99": 103.80175799999999,
+            "samples": 40
+          },
+          "clicks_sent": 40,
+          "clicks_validated_in_texture": 40,
+          "egui_cpu_ms": {
+            "max": 2.842591,
+            "p50": 0.14371899999999999,
+            "p95": 0.370253,
+            "p99": 0.465117,
+            "samples": 1266
+          },
+          "physical_gpu_upload_measured": false,
+          "received_damage_frames": 516,
+          "received_frames": 517,
+          "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+          "seconds": 9.423396768,
+          "texture_change_gap_ms": {
+            "max": 117.677087,
+            "p50": 17.010369,
+            "p95": 24.145903999999998,
+            "p99": 32.594525,
+            "samples": 516
+          },
+          "texture_delta_bytes": 73314272,
+          "texture_deltas": 1497,
+          "texture_update_bytes_per_changed_frame": 141807,
+          "texture_update_bytes_per_second": 7780026.014500507,
+          "tile_base_bytes_copied": 291635200,
+          "verified_damage_frames": 516,
+          "viewport": [
+            3840,
+            2160
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "before",
+      "cases": [
+        {
+          "changed_frames": 545,
+          "changed_frames_per_second": 60.049832963197495,
+          "click_to_marker_texture_ms": {
+            "max": 47.811261,
+            "p50": 35.560784,
+            "p95": 40.497107,
+            "p99": 47.811261,
+            "samples": 40
+          },
+          "clicks_sent": 40,
+          "clicks_validated_in_texture": 40,
+          "egui_cpu_ms": {
+            "max": 0.693045,
+            "p50": 0.152816,
+            "p95": 0.401422,
+            "p99": 0.496872,
+            "samples": 1184
+          },
+          "physical_gpu_upload_measured": false,
+          "received_damage_frames": 544,
+          "received_frames": 545,
+          "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+          "seconds": 9.075795437,
+          "texture_change_gap_ms": {
+            "max": 36.179898,
+            "p50": 16.676371,
+            "p95": 19.4208,
+            "p99": 22.159644,
+            "samples": 544
+          },
+          "texture_delta_bytes": 44564288,
+          "texture_deltas": 1582,
+          "texture_update_bytes_per_changed_frame": 81769,
+          "texture_update_bytes_per_second": 4910234.95508959,
+          "verified_damage_frames": 544,
+          "viewport": [
+            960,
+            640
+          ]
+        },
+        {
+          "changed_frames": 549,
+          "changed_frames_per_second": 60.08490704594499,
+          "click_to_marker_texture_ms": {
+            "max": 42.180305000000004,
+            "p50": 35.867542,
+            "p95": 38.96701,
+            "p99": 42.180305000000004,
+            "samples": 40
+          },
+          "clicks_sent": 40,
+          "clicks_validated_in_texture": 40,
+          "egui_cpu_ms": {
+            "max": 0.704813,
+            "p50": 0.228228,
+            "p95": 0.368122,
+            "p99": 0.432834,
+            "samples": 1134
+          },
+          "physical_gpu_upload_measured": false,
+          "received_damage_frames": 549,
+          "received_frames": 549,
+          "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+          "seconds": 9.137069973,
+          "texture_change_gap_ms": {
+            "max": 22.455099,
+            "p50": 16.629196999999998,
+            "p95": 18.81786,
+            "p99": 20.280863,
+            "samples": 548
+          },
+          "texture_delta_bytes": 42510240,
+          "texture_deltas": 1595,
+          "texture_update_bytes_per_changed_frame": 77432,
+          "texture_update_bytes_per_second": 4652502.402369421,
+          "verified_damage_frames": 549,
+          "viewport": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "changed_frames": 382,
+          "changed_frames_per_second": 35.30264953312198,
+          "click_to_marker_texture_ms": {
+            "max": 242.28338399999998,
+            "p50": 71.349074,
+            "p95": 112.020001,
+            "p99": 242.28338399999998,
+            "samples": 40
+          },
+          "clicks_sent": 40,
+          "clicks_validated_in_texture": 40,
+          "egui_cpu_ms": {
+            "max": 1.7480600000000002,
+            "p50": 0.17673,
+            "p95": 0.410004,
+            "p99": 0.596974,
+            "samples": 961
+          },
+          "physical_gpu_upload_measured": false,
+          "received_damage_frames": 381,
+          "received_frames": 382,
+          "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+          "seconds": 10.820717568,
+          "texture_change_gap_ms": {
+            "max": 48.711329,
+            "p50": 27.146732999999998,
+            "p95": 34.675319,
+            "p99": 42.413536,
+            "samples": 381
+          },
+          "texture_delta_bytes": 63256080,
+          "texture_deltas": 1120,
+          "texture_update_bytes_per_changed_frame": 165591,
+          "texture_update_bytes_per_second": 5845830.426908709,
+          "verified_damage_frames": 381,
+          "viewport": [
+            3840,
+            2160
+          ]
+        }
+      ]
+    }
+  ],
+  "retained_paint": {
+    "readback_bytes": [
+      [
+        1152,
+        1152,
+        1152
+      ],
+      [
+        4096000,
+        4096000,
+        4096000
+      ],
+      [
+        4096000,
+        4096000,
+        4096000
+      ],
+      [
+        4096000,
+        4096000,
+        4096000
+      ]
+    ],
+    "wheel": {
+      "events": [
+        [
+          0,
+          96.5,
+          0
+        ],
+        [
+          0,
+          96.5,
+          0
+        ]
+      ],
+      "y": 96
+    },
+    "bands": [
+      96,
+      96,
+      -96,
+      -96
+    ],
+    "exact": true
+  },
+  "delta": {
+    "benchmark": "genez-exact-delta-native-v1",
+    "binary_sha256": "7966b61fd2a0616339d53a802bc5f30782d94b592cfa3760f77716a66bf08b92",
+    "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+    "scope": "Compare reconstructed delta frames to native full RGBA, pixel for pixel.\n\nThe page has no animation or network. Mutations settle through native paint\nbefore comparison. This checks the actual binary pipe, not a mocked codec.\n",
+    "cases": [
+      {
+        "case": "initial",
+        "exact": true,
+        "width": 960,
+        "height": 768,
+        "full": true,
+        "rectangles": 1,
+        "payload_bytes": 2949120,
+        "wire_bytes": 2949330,
+        "raw_bytes": 2949120,
+        "capture_ms": 10.115,
+        "rgba_sha256": "9e8626d860715ab22e1e8c695e4ed89bf0d76e69734307342a26d7a6c00ea575"
+      },
+      {
+        "case": "unchanged",
+        "exact": true,
+        "width": 960,
+        "height": 768,
+        "full": false,
+        "rectangles": 0,
+        "payload_bytes": 0,
+        "wire_bytes": 165,
+        "raw_bytes": 2949120,
+        "capture_ms": 8.713,
+        "rgba_sha256": "9e8626d860715ab22e1e8c695e4ed89bf0d76e69734307342a26d7a6c00ea575"
+      },
+      {
+        "case": "mutation-0",
+        "exact": true,
+        "width": 960,
+        "height": 768,
+        "full": false,
+        "rectangles": 2,
+        "payload_bytes": 1152,
+        "wire_bytes": 1397,
+        "raw_bytes": 2949120,
+        "capture_ms": 2.369,
+        "rgba_sha256": "eb901bac5fc61f020ce97db3f428095d52c83b25fd1892fc1a390b768ab9d9bd"
+      },
+      {
+        "case": "mutation-1",
+        "exact": true,
+        "width": 960,
+        "height": 768,
+        "full": false,
+        "rectangles": 2,
+        "payload_bytes": 7996,
+        "wire_bytes": 8242,
+        "raw_bytes": 2949120,
+        "capture_ms": 2.34,
+        "rgba_sha256": "342765e11078e829256652668930ad5d752d69dea470c3b1380d872b2fba12ca"
+      },
+      {
+        "case": "mutation-2",
+        "exact": true,
+        "width": 960,
+        "height": 768,
+        "full": true,
+        "rectangles": 1,
+        "payload_bytes": 2949120,
+        "wire_bytes": 2949331,
+        "raw_bytes": 2949120,
+        "capture_ms": 3.204,
+        "rgba_sha256": "046fd11a7b681d01545b3f15167fb4a9097a357daccf18de8b8a5238c8021857"
+      },
+      {
+        "case": "mutation-3",
+        "exact": true,
+        "width": 960,
+        "height": 768,
+        "full": true,
+        "rectangles": 1,
+        "payload_bytes": 2949120,
+        "wire_bytes": 2949331,
+        "raw_bytes": 2949120,
+        "capture_ms": 3.483,
+        "rgba_sha256": "f946557f4a13ef996df671647b11950bf5d6614f0d2e26a929ad41d6268756f5"
+      },
+      {
+        "case": "stale-base",
+        "exact": true,
+        "width": 960,
+        "height": 768,
+        "full": true,
+        "rectangles": 1,
+        "payload_bytes": 2949120,
+        "wire_bytes": 2949331,
+        "raw_bytes": 2949120,
+        "capture_ms": 3.413,
+        "rgba_sha256": "f946557f4a13ef996df671647b11950bf5d6614f0d2e26a929ad41d6268756f5"
+      },
+      {
+        "case": "resize",
+        "exact": true,
+        "width": 1024,
+        "height": 800,
+        "full": true,
+        "rectangles": 1,
+        "payload_bytes": 3276800,
+        "wire_bytes": 3277013,
+        "raw_bytes": 3276800,
+        "capture_ms": 6.438,
+        "rgba_sha256": "ac2e458819733fdd768287adc87dc816375b8204549671bf527dfae770ea431b"
+      },
+      {
+        "case": "visibility",
+        "exact": true,
+        "width": 1024,
+        "height": 800,
+        "full": true,
+        "rectangles": 1,
+        "payload_bytes": 3276800,
+        "wire_bytes": 3277013,
+        "raw_bytes": 3276800,
+        "capture_ms": 10.689,
+        "rgba_sha256": "ac2e458819733fdd768287adc87dc816375b8204549671bf527dfae770ea431b"
+      },
+      {
+        "case": "navigation",
+        "exact": true,
+        "width": 1024,
+        "height": 800,
+        "full": true,
+        "rectangles": 1,
+        "payload_bytes": 3276800,
+        "wire_bytes": 3277013,
+        "raw_bytes": 3276800,
+        "capture_ms": 3.448,
+        "rgba_sha256": "c4e2bbece6eec21e6e9b571aaa2f3f764e669e33c3580680e2014dda58a15f5a"
+      }
+    ],
+    "passed": true
+  },
+  "transforms": {
+    "schema": 1,
+    "scope": "Functional exact native RGBA and DOM regression, no performance measurement.",
+    "baseline_binary_sha256": "106ee257adcde8e34ab00e777b1ad225f72f4435f374070ce315744f3ac5b812",
+    "fixture_sha256": "240b25aa14dfe37a20b462648e037013e16b6b01c6fbf310966ec48dc4f1b6c8",
+    "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+    "after_binary_sha256": "7966b61fd2a0616339d53a802bc5f30782d94b592cfa3760f77716a66bf08b92",
+    "comparison": {
+      "passed": true,
+      "failures": [],
+      "stages": [
+        {
+          "name": "initial",
+          "pixels_equal": true,
+          "dom_equal": true
+        },
+        {
+          "name": "nested-47",
+          "pixels_equal": true,
+          "dom_equal": true
+        },
+        {
+          "name": "nested-130",
+          "pixels_equal": true,
+          "dom_equal": true
+        },
+        {
+          "name": "outer-151",
+          "pixels_equal": true,
+          "dom_equal": true
+        },
+        {
+          "name": "outer-593",
+          "pixels_equal": true,
+          "dom_equal": true
+        },
+        {
+          "name": "outer-bottom",
+          "pixels_equal": true,
+          "dom_equal": true
+        },
+        {
+          "name": "outer-top",
+          "pixels_equal": true,
+          "dom_equal": true
+        },
+        {
+          "name": "nested-top",
+          "pixels_equal": true,
+          "dom_equal": true
+        }
+      ]
+    },
+    "passed": true
+  },
+  "vendor_verification": {
+    "result": "PASS",
+    "action": "check",
+    "authenticated_archives": 11,
+    "source_files": 2359,
+    "modified_files": 64,
+    "patch_bytes": 304641,
+    "patch_sha256": "6383171a9c0267f9f7f50ab6ade87ebf384efa4a875c3910efcf90a56e189255",
+    "roundtrip": "byte-for-byte"
+  },
+  "diagnostics_separate_run": [
+    {
+      "viewport": [
+        960,
+        640
+      ],
+      "lost": 0,
+      "stages": {
+        "Animation": {
+          "bytes": 0,
+          "max_us": 23,
+          "n": 340,
+          "p50_us": 5,
+          "p95_us": 7,
+          "p99_us": 8,
+          "peak_bytes": 0
+        },
+        "CaptureRoundTrip": {
+          "bytes": 31007584,
+          "max_us": 643522,
+          "n": 340,
+          "p50_us": 2620,
+          "p95_us": 3777,
+          "p99_us": 6154,
+          "peak_bytes": 2457600
+        },
+        "CpuPool": {
+          "bytes": 9830400,
+          "max_us": 0,
+          "n": 2,
+          "p50_us": 0,
+          "p95_us": 0,
+          "p99_us": 0,
+          "peak_bytes": 4915200
+        },
+        "Encode": {
+          "bytes": 0,
+          "max_us": 937,
+          "n": 340,
+          "p50_us": 356,
+          "p95_us": 517,
+          "p99_us": 678,
+          "peak_bytes": 0
+        },
+        "GpuPool": {
+          "bytes": 0,
+          "max_us": 0,
+          "n": 2,
+          "p50_us": 0,
+          "p95_us": 0,
+          "p99_us": 0,
+          "peak_bytes": 0
+        },
+        "HostPss": {
+          "bytes": 49670144,
+          "max_us": 0,
+          "n": 2,
+          "p50_us": 0,
+          "p95_us": 0,
+          "p99_us": 0,
+          "peak_bytes": 25082880
+        },
+        "HostRss": {
+          "bytes": 55332864,
+          "max_us": 0,
+          "n": 2,
+          "p50_us": 0,
+          "p95_us": 0,
+          "p99_us": 0,
+          "peak_bytes": 27914240
+        },
+        "Input": {
+          "bytes": 0,
+          "max_us": 0,
+          "n": 72,
+          "p50_us": 0,
+          "p95_us": 0,
+          "p99_us": 0,
+          "peak_bytes": 0
+        },
+        "IpcAndQueue": {
+          "bytes": 31007584,
+          "max_us": 3346,
+          "n": 340,
+          "p50_us": 265,
+          "p95_us": 402,
+          "p99_us": 590,
+          "peak_bytes": 2457600
+        },
+        "Paint": {
+          "bytes": 0,
+          "max_us": 634610,
+          "n": 340,
+          "p50_us": 1793,
+          "p95_us": 2772,
+          "p99_us": 4136,
+          "peak_bytes": 0
+        },
+        "Prepare": {
+          "bytes": 31007584,
+          "max_us": 1009,
+          "n": 339,
+          "p50_us": 23,
+          "p95_us": 41,
+          "p99_us": 90,
+          "peak_bytes": 2457600
+        },
+        "Readback": {
+          "bytes": 833126400,
+          "max_us": 7544,
+          "n": 340,
+          "p50_us": 179,
+          "p95_us": 325,
+          "p99_us": 1120,
+          "peak_bytes": 2457600
+        },
+        "Reconstruct": {
+          "bytes": 189071360,
+          "max_us": 552,
+          "n": 339,
+          "p50_us": 58,
+          "p95_us": 101,
+          "p99_us": 152,
+          "peak_bytes": 1015808
+        },
+        "WorkerPss": {
+          "bytes": 624998400,
+          "max_us": 0,
+          "n": 2,
+          "p50_us": 0,
+          "p95_us": 0,
+          "p99_us": 0,
+          "peak_bytes": 312554496
+        },
+        "WorkerRss": {
+          "bytes": 776138752,
+          "max_us": 0,
+          "n": 2,
+          "p50_us": 0,
+          "p95_us": 0,
+          "p99_us": 0,
+          "peak_bytes": 388124672
+        }
+      }
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "lost": 0,
+      "stages": {
+        "Animation": {
+          "bytes": 0,
+          "max_us": 26,
+          "n": 333,
+          "p50_us": 3,
+          "p95_us": 7,
+          "p99_us": 19,
+          "peak_bytes": 0
+        },
+        "CaptureRoundTrip": {
+          "bytes": 42094640,
+          "max_us": 730014,
+          "n": 333,
+          "p50_us": 5627,
+          "p95_us": 7408,
+          "p99_us": 11699,
+          "peak_bytes": 8294400
+        },
+        "CpuPool": {
+          "bytes": 33177600,
+          "max_us": 0,
+          "n": 2,
+          "p50_us": 0,
+          "p95_us": 0,
+          "p99_us": 0,
+          "peak_bytes": 16588800
+        },
+        "Encode": {
+          "bytes": 0,
+          "max_us": 2087,
+          "n": 333,
+          "p50_us": 992,
+          "p95_us": 1261,
+          "p99_us": 1529,
+          "peak_bytes": 0
+        },
+        "GpuPool": {
+          "bytes": 0,
+          "max_us": 0,
+          "n": 2,
+          "p50_us": 0,
+          "p95_us": 0,
+          "p99_us": 0,
+          "peak_bytes": 0
+        },
+        "HostPss": {
+          "bytes": 91916288,
+          "max_us": 0,
+          "n": 2,
+          "p50_us": 0,
+          "p95_us": 0,
+          "p99_us": 0,
+          "peak_bytes": 46214144
+        },
+        "HostRss": {
+          "bytes": 97579008,
+          "max_us": 0,
+          "n": 2,
+          "p50_us": 0,
+          "p95_us": 0,
+          "p99_us": 0,
+          "peak_bytes": 49045504
+        },
+        "Input": {
+          "bytes": 0,
+          "max_us": 0,
+          "n": 72,
+          "p50_us": 0,
+          "p95_us": 0,
+          "p99_us": 0,
+          "peak_bytes": 0
+        },
+        "IpcAndQueue": {
+          "bytes": 42094640,
+          "max_us": 6650,
+          "n": 333,
+          "p50_us": 384,
+          "p95_us": 542,
+          "p99_us": 5305,
+          "peak_bytes": 8294400
+        },
+        "Paint": {
+          "bytes": 0,
+          "max_us": 699839,
+          "n": 333,
+          "p50_us": 3392,
+          "p95_us": 4970,
+          "p99_us": 5842,
+          "peak_bytes": 0
+        },
+        "Prepare": {
+          "bytes": 42094640,
+          "max_us": 3534,
+          "n": 333,
+          "p50_us": 25,
+          "p95_us": 49,
+          "p99_us": 96,
+          "peak_bytes": 8294400
+        },
+        "Readback": {
+          "bytes": 2600906752,
+          "max_us": 25276,
+          "n": 333,
+          "p50_us": 639,
+          "p95_us": 1499,
+          "p99_us": 5018,
+          "peak_bytes": 8294400
+        },
+        "Reconstruct": {
+          "bytes": 198549504,
+          "max_us": 336,
+          "n": 333,
+          "p50_us": 63,
+          "p95_us": 100,
+          "p99_us": 164,
+          "peak_bytes": 1105920
+        },
+        "WorkerPss": {
+          "bytes": 680417280,
+          "max_us": 0,
+          "n": 2,
+          "p50_us": 0,
+          "p95_us": 0,
+          "p99_us": 0,
+          "peak_bytes": 340431872
+        },
+        "WorkerRss": {
+          "bytes": 831229952,
+          "max_us": 0,
+          "n": 2,
+          "p50_us": 0,
+          "p95_us": 0,
+          "p99_us": 0,
+          "peak_bytes": 415838208
+        }
+      }
+    },
+    {
+      "viewport": [
+        3840,
+        2160
+      ],
+      "lost": 0,
+      "stages": {
+        "Animation": {
+          "bytes": 0,
+          "max_us": 23,
+          "n": 338,
+          "p50_us": 4,
+          "p95_us": 13,
+          "p99_us": 21,
+          "peak_bytes": 0
+        },
+        "CaptureRoundTrip": {
+          "bytes": 92189296,
+          "max_us": 798233,
+          "n": 338,
+          "p50_us": 14804,
+          "p95_us": 17279,
+          "p99_us": 26472,
+          "peak_bytes": 33177600
+        },
+        "CpuPool": {
+          "bytes": 132710400,
+          "max_us": 0,
+          "n": 2,
+          "p50_us": 0,
+          "p95_us": 0,
+          "p99_us": 0,
+          "peak_bytes": 66355200
+        },
+        "Encode": {
+          "bytes": 0,
+          "max_us": 5247,
+          "n": 338,
+          "p50_us": 3410,
+          "p95_us": 4136,
+          "p99_us": 4504,
+          "peak_bytes": 0
+        },
+        "GpuPool": {
+          "bytes": 0,
+          "max_us": 0,
+          "n": 2,
+          "p50_us": 0,
+          "p95_us": 0,
+          "p99_us": 0,
+          "peak_bytes": 0
+        },
+        "HostPss": {
+          "bytes": 245848064,
+          "max_us": 0,
+          "n": 2,
+          "p50_us": 0,
+          "p95_us": 0,
+          "p99_us": 0,
+          "peak_bytes": 123087872
+        },
+        "HostRss": {
+          "bytes": 251510784,
+          "max_us": 0,
+          "n": 2,
+          "p50_us": 0,
+          "p95_us": 0,
+          "p99_us": 0,
+          "peak_bytes": 125919232
+        },
+        "Input": {
+          "bytes": 0,
+          "max_us": 0,
+          "n": 72,
+          "p50_us": 0,
+          "p95_us": 0,
+          "p99_us": 0,
+          "peak_bytes": 0
+        },
+        "IpcAndQueue": {
+          "bytes": 92189296,
+          "max_us": 27582,
+          "n": 338,
+          "p50_us": 556,
+          "p95_us": 762,
+          "p99_us": 4080,
+          "peak_bytes": 33177600
+        },
+        "Paint": {
+          "bytes": 0,
+          "max_us": 674736,
+          "n": 338,
+          "p50_us": 6305,
+          "p95_us": 8177,
+          "p99_us": 9593,
+          "peak_bytes": 0
+        },
+        "Prepare": {
+          "bytes": 92189296,
+          "max_us": 13425,
+          "n": 337,
+          "p50_us": 22,
+          "p95_us": 42,
+          "p99_us": 65,
+          "peak_bytes": 33177600
+        },
+        "Readback": {
+          "bytes": 11182948352,
+          "max_us": 99854,
+          "n": 338,
+          "p50_us": 4206,
+          "p95_us": 5495,
+          "p99_us": 8464,
+          "peak_bytes": 33177600
+        },
+        "Reconstruct": {
+          "bytes": 187334656,
+          "max_us": 364,
+          "n": 337,
+          "p50_us": 60,
+          "p95_us": 100,
+          "p99_us": 178,
+          "peak_bytes": 1032192
+        },
+        "WorkerPss": {
+          "bytes": 877391872,
+          "max_us": 0,
+          "n": 2,
+          "p50_us": 0,
+          "p95_us": 0,
+          "p99_us": 0,
+          "peak_bytes": 438827008
+        },
+        "WorkerRss": {
+          "bytes": 1028292608,
+          "max_us": 0,
+          "n": 2,
+          "p50_us": 0,
+          "p95_us": 0,
+          "p99_us": 0,
+          "peak_bytes": 514277376
+        }
+      }
+    }
+  ]
+}

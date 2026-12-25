@@ -1,0 +1,90 @@
+{
+  "result": "FAIL",
+  "binary_sha256": "90574414945ec65180189757abadb296b8fddc32d507370a66d9a12abe011a87",
+  "fixture_sha256": "3cf7c3a8a43f0182e9825d117d19249c20daf81161b0ba4e68aacd019afcaf85",
+  "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+  "scope": "Native SourceBuffer cancellation/replacement and MediaSource reattachment.\n\nThe same MediaSource is attached twice. The first append is aborted immediately\nbefore a replacement is submitted, so queued callbacks from the cancelled\noperation must not finish its replacement. No DOM or media API is substituted.\n",
+  "network_allowed": false,
+  "physical_audio_verified": false,
+  "error": "{'errors': ['Error: Reattached MediaSource retained its previous duration'], 'opened': 2, 'completed': 1, 'events': [{'attachment': 1, 'type': 'abort', 'updating': True}, {'attachment': 1, 'type': 'updateend', 'updating': True}, {'attachment': 1, 'type': 'updatestart', 'updating': True}, {'attachment': 1, 'type': 'update', 'updating': False}, {'attachment': 1, 'type': 'updateend', 'updating': False}], 'operationObservations': [{'attachment': 1, 'buffered': [[0, 5.000333333]], 'updating': False}], 'openObservations': [{'attachment': 1, 'durationIsNaN': True, 'seekable': []}, {'attachment': 2, 'durationIsNaN': False, 'seekable': [[0, 5]]}], 'oldRejected': True, 'clicked': 0, 'playResolved': False, 'sourceState': 'open', 'sourceCount': 0, 'activeCount': 0, 'time': 0, 'paused': True, 'ready': 0, 'width': 0, 'height': 0, 'buffered': [], 'buffer': {'removed': True, 'updating': False, 'buffered': []}}",
+  "last_state": {
+    "errors": [
+      "Error: Reattached MediaSource retained its previous duration"
+    ],
+    "opened": 2,
+    "completed": 1,
+    "events": [
+      {
+        "attachment": 1,
+        "type": "abort",
+        "updating": true
+      },
+      {
+        "attachment": 1,
+        "type": "updateend",
+        "updating": true
+      },
+      {
+        "attachment": 1,
+        "type": "updatestart",
+        "updating": true
+      },
+      {
+        "attachment": 1,
+        "type": "update",
+        "updating": false
+      },
+      {
+        "attachment": 1,
+        "type": "updateend",
+        "updating": false
+      }
+    ],
+    "operationObservations": [
+      {
+        "attachment": 1,
+        "buffered": [
+          [
+            0,
+            5.000333333
+          ]
+        ],
+        "updating": false
+      }
+    ],
+    "openObservations": [
+      {
+        "attachment": 1,
+        "durationIsNaN": true,
+        "seekable": []
+      },
+      {
+        "attachment": 2,
+        "durationIsNaN": false,
+        "seekable": [
+          [
+            0,
+            5
+          ]
+        ]
+      }
+    ],
+    "oldRejected": true,
+    "clicked": 0,
+    "playResolved": false,
+    "sourceState": "open",
+    "sourceCount": 0,
+    "activeCount": 0,
+    "time": 0,
+    "paused": true,
+    "ready": 0,
+    "width": 0,
+    "height": 0,
+    "buffered": [],
+    "buffer": {
+      "removed": true,
+      "updating": false,
+      "buffered": []
+    }
+  }
+}

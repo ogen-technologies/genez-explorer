@@ -1,0 +1,23 @@
+{
+  "limits": "External Servo pixels; no Internet or interactive desktop validation",
+  "page_frame_source": "docs/validation/minimal/source",
+  "page_pixels_resized_or_restyled": false,
+  "renderer": "real egui shell and CPU mesh export",
+  "uniform_test_fixtures_exported_as_sites": false,
+  "visible_site_pixels_compared": 12272403,
+  "visible_site_pixels_identical": true,
+  "captures_generated_count": 16,
+  "retained_captures": [
+    {
+      "path": "minimal-navigation-1519x902.png",
+      "sha256": "24e4c8aa27e6725bb65f4ac0a4296e8fae8f242cb0923e28f9e5edfa05a26603"
+    },
+    {
+      "path": "minimal-drawer-1519x902.png",
+      "sha256": "cf7e9dae749a0c916f386a0e0a1aaf7dad11e3b65a8c292d7822563fbb578ea6"
+    }
+  ],
+  "logo_png_sha256": "c3e7cb741336643e57ad3da6508713e09d7702cac26717a05f77a98f3f1707d9",
+  "native_source_manifest": "../minimal/servo-source.json",
+  "logo_minification": "CPU export uses bilinear sampling; the native Glow backend additionally uses linear mipmaps"
+}

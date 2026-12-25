@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "date": "2026-10-18",
+  "scope": "Visible native profile-pattern entry, responsive authentication workflow and backward-compatible input mapping",
+  "status": "validated and installed",
+  "ui": {
+    "grid": [
+      4,
+      4
+    ],
+    "minimum_target_points": 44,
+    "minimum_distinct_nodes": 6,
+    "maximum_distinct_nodes": 16,
+    "paint": [
+      "Selected nodes and distinct endpoint",
+      "Ordered connections with directional chevrons",
+      "Live pointer tail limited to the visible grid",
+      "Count until minimum, then validation-ready status"
+    ],
+    "pointer_release": "Retains visible trace until explicit validation, erasure, new gesture or departure",
+    "setup": "Dedicated two-entry flow with fixed clear/cancel/continue-confirm actions",
+    "locked_launcher": "Entire grid and status initially visible at 480x520 and660x760, without scrolling to the gesture",
+    "actions": "Primary52 points, secondary44; horizontal unlock footer at widths>=320, stacked below",
+    "keyboard": "Tab/Shift+Tab and Enter/Space, selected state and order exposed to accessibility",
+    "motion": "Hover at most120ms, removed in reduced-motion/performance modes; no idle animation"
+  },
+  "transient_input": {
+    "selection_animation_cache": false,
+    "outgoing_profile_input_snapshot": false,
+    "snapshot_gate": "Sample authentication-view sensitivity before and after render so same-frame submit/clear never caches a trace",
+    "clear_on": [
+      "Explicit erase or cancel",
+      "Profile selection",
+      "Departure from Profiles to Appearance",
+      "Module close or replacement",
+      "Focus loss, PointerGone, Escape or foreign layer",
+      "Ownership transfer to worker"
+    ],
+    "screen_capture_prevention_claimed": false
+  },
+  "compatibility": {
+    "field": "pattern_input",
+    "legacy": "Missing authenticated field defaults to legacy_pixels in both stored entry and document; locked placeholder passes the historical16px recognition to the UI",
+    "new_patterns": "normalized_grid recognition, stable across176/200/256 point grids",
+    "binding": "Authenticated catalog entry must match encrypted profile document; unknown or inconsistent modes fail without overwriting",
+    "ordinary_save_can_change_mode": false,
+    "protection_change": "Explicitly defining/replacing a schema commits the new mode and encrypted document together",
+    "key_derivation_changed": false,
+    "xgen_wrapper_changed": false,
+    "automatic_kdf_retries_added": false,
+    "legacy_read_rewrites_data": false
+  },
+  "checks": {
+    "tests": {
+      "passed": 294,
+      "application": 48,
+      "infrastructure": 90,
+      "desktop": 156,
+      "ignored": 6,
+      "counting": "Latest successful package results; desktop rerun is not counted twice"
+    },
+    "clippy": "Three packages, all-targets --no-deps, warnings denied; passed",
+    "build": "Optimized browser profile, offline/locked; installed atomically",
+    "assets": "Design-system and brand provenance verification passed",
+    "installed_internal_smoke": "Interface native vérifiée : 5 vues rendues, 29790 sommets tessellés, 240 commandes HTML/CSS peintes.",
+    "installed_servo_smoke": "Interface Servo vérifiée : 5 vues, 29956 sommets tessellés, 2 images réelles présentées, 1264×772 pixels, deux clics DOM : compteur=2.",
+    "post_cleanup_servo_smoke": "Interface Servo vérifiée : 5 vues, 29940 sommets tessellés, 2 images réelles présentées, 1264×772 pixels, deux clics DOM : compteur=2."
+  },
+  "captures": [
+    {
+      "path": "pattern-ui/unlock-480x520.png",
+      "size": [
+        480,
+        520
+      ],
+      "sha256": "3e1f03c65c8020f23b133ffa92aacdcee74e160d97c5052735855caa87458945",
+      "scope": "Actual production launcher with temporary locked-profile fixture; full grid/status visible initially",
+      "source": "/tmp/genez-pattern-captures/launcher-locked-480x520.png",
+      "bytes_modified": false
+    },
+    {
+      "path": "pattern-ui/unlock-ready-480x520.png",
+      "size": [
+        480,
+        520
+      ],
+      "sha256": "3f278526df3d975db08eb39e1d13bf6bd2329f173efe74f8e01e5f9eeb2c8958",
+      "scope": "Actual production launcher after a complete real pointer gesture and release",
+      "source": "/tmp/genez-pattern-captures/launcher-locked-480x520-ready.png",
+      "bytes_modified": false
+    },
+    {
+      "path": "pattern-ui/unlock-ready-660x760.png",
+      "size": [
+        660,
+        760
+      ],
+      "sha256": "2dc872adc26468e88ced65e72bfc3790ca674f9a89b917328906a7f66a1b7cd6",
+      "scope": "Actual production launcher after a complete real pointer gesture and release",
+      "source": "/tmp/genez-pattern-captures/launcher-locked-660x760-ready.png",
+      "bytes_modified": false
+    },
+    {
+      "path": "pattern-ui/setup-drawing-660x760.png",
+      "size": [
+        660,
+        760
+      ],
+      "sha256": "a22043c69ac2a40a8a41240bac33005d469f73ac928fcc9aed7cc839eab11469",
+      "scope": "Production profile editor component during an incomplete held pointer gesture; no launcher header claimed",
+      "source": "/tmp/genez-pattern-captures/pattern-setup-drawing-660x760.png",
+      "bytes_modified": false
+    },
+    {
+      "path": "pattern-ui/setup-ready-480x520.png",
+      "size": [
+        480,
+        520
+      ],
+      "sha256": "14326bacc0fae4b70bd6aaf2484551fec9f46dae5dfca90785c60c248f9dd5c5",
+      "scope": "Production profile editor component after pointer release; complete glyphs and actions visible",
+      "source": "/tmp/genez-pattern-captures/pattern-setup-ready-480x520.png",
+      "bytes_modified": false
+    },
+    {
+      "path": "pattern-ui/setup-confirmation-480x520.png",
+      "size": [
+        480,
+        520
+      ],
+      "sha256": "e05ad75b1da59d8db914e115c773d680b899b4ef2b0019f4e26850dbfdc6e33a",
+      "scope": "Production profile editor component in confirmation step; first gesture transferred and second grid empty",
+      "source": "/tmp/genez-pattern-captures/pattern-setup-confirmation-480x520.png",
+      "bytes_modified": false
+    }
+  ],
+  "logs": [
+    {
+      "path": ".tooling/validation/pattern-scoped-tests.log",
+      "sha256": "7e0ea579c4df7f5f2a14716703bd946812a94ea1c6f0488e241ec9938e54ff57"
+    },
+    {
+      "path": ".tooling/validation/pattern-desktop-tests.log",
+      "sha256": "35dd0bcaf7fb5bdbd99e658cea4e022ef8851a47b65060e49b62153a307dfd6a"
+    },
+    {
+      "path": ".tooling/validation/pattern-infrastructure-tests.log",
+      "sha256": "4e72047ef9c17e24c06c6ee92cef4db0346c95cea2d220a899470a7528328500"
+    },
+    {
+      "path": ".tooling/validation/pattern-clippy.log",
+      "sha256": "269a746dfeea467c7fd939b1afc3f68ee90d26c1aa488339e7bc241c05e26156"
+    },
+    {
+      "path": ".tooling/validation/pattern-build.log",
+      "sha256": "fb311a9fd9fde4975abaec95b96240ea37580b1aab5ca11ca2157344655ab919"
+    },
+    {
+      "path": ".tooling/validation/pattern-internal.log",
+      "sha256": "b430dfebfb2e10c3c02433ed95afa0e8f4ae229eb85aa1f83d66efad74efdd97"
+    },
+    {
+      "path": ".tooling/validation/pattern-servo.log",
+      "sha256": "68c219db5e51b84a339b979806093d72d10599445ba4072027fde194d6a4c2a4"
+    },
+    {
+      "path": ".tooling/validation/pattern-post-clean.log",
+      "sha256": "10f744ed04010366dc726066421ca5d79032c5351eed493ee26c11fa2dcd8928"
+    },
+    {
+      "path": ".tooling/validation/pattern-assets.log",
+      "sha256": "f9169ea7b07ed5e3901f60d9c2ced02bdae0476eca3f1acddc328586b6077590"
+    },
+    {
+      "path": ".tooling/validation/pattern-cleanup.log",
+      "sha256": "3f63e64d395a7250a5106dd49ffd8dd198c3d697414a17e08feb9b1da2890624"
+    }
+  ],
+  "binaries": {
+    "target/debug/genez": {
+      "bytes": 29424832,
+      "sha256": "c19e5eff898271886f59e72349afb5b6d11e97ddf942cbcccef69f33209b3698"
+    },
+    "target/debug/genez-inspect": {
+      "bytes": 17283896,
+      "sha256": "fe7565847ef17e1e538a5118e50d7adaf8830adc42a4c44e78c42111c1a3a7de"
+    },
+    ".tooling/servo-target/debug/genez-servo": {
+      "bytes": 125287736,
+      "sha256": "b3168432afcd8f82bf9ae578a9f793c5e1b79d64240bb0265bd345fd77558b8e"
+    }
+  },
+  "cleanup": {
+    "before_gib": 3.48,
+    "after_gib": 1.4,
+    "freed_gib": 2.08,
+    "binaries_retained": true
+  },
+  "limits": [
+    "UI fixtures and real egui mesh exports; no user profile data used by tests",
+    "No interactive Ubuntu window-manager session or Internet compatibility test claimed",
+    "Servo smoke uses software rendering and an audio fakesink; no physical GPU/audio validation",
+    "CLI and Servo executable bytes retained unchanged",
+    "Only the named application/infrastructure/desktop suites were run; no full Servo engine suite or independent cipher audit"
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "result": "PASS",
+  "scope": "Observe real decoded PCM and video from separate native MSE SourceBuffers.\n\nThis isolated GStreamer/GI probe exercises the same patched source, decodebin3,\nshared clock and bounded appsinks as the Rust backend. PCM is observed only in\nthis test process; no sample data is added to the browser or page protocol.\nIt establishes decoding and synchronized clock progression, not audibility.\n",
+  "gstreamer": "GStreamer 1.28.2",
+  "library_abi": 1,
+  "library": {
+    "path": ".tooling/servo-sysroot/usr/lib/x86_64-linux-gnu/libgstmse-genez-1.0.so.0",
+    "bytes": 199032,
+    "sha256": "87f160841b9ab6a0412bacbcb2d806037460fc2f64f245ef3621bc28f0c5789a",
+    "identification": "Address of verified marker inside /proc/self/maps; matching file inode"
+  },
+  "network_allowed": false,
+  "physical_audibility_verified": false,
+  "audio_sink": "fakesink",
+  "seek_eos_timeline": [
+    {
+      "wall": 0.0,
+      "position": 0.000415021,
+      "source_position": 1.583333333,
+      "ready": 1,
+      "eos": false,
+      "seeked": false
+    },
+    {
+      "wall": 0.103,
+      "position": 0.103110147,
+      "source_position": 1.666333333,
+      "ready": 1,
+      "eos": false,
+      "seeked": false
+    },
+    {
+      "wall": 0.206,
+      "position": 0.206351265,
+      "source_position": 1.750333333,
+      "ready": 1,
+      "eos": false,
+      "seeked": false
+    },
+    {
+      "wall": 0.309,
+      "position": 0.309155123,
+      "source_position": 1.833333333,
+      "ready": 1,
+      "eos": false,
+      "seeked": false
+    },
+    {
+      "wall": 0.412,
+      "position": 0.41176051,
+      "source_position": 1.916333333,
+      "ready": 1,
+      "eos": false,
+      "seeked": false
+    },
+    {
+      "wall": 0.514,
+      "position": 0.51457695,
+      "source_position": 2.083333333,
+      "ready": 1,
+      "eos": false,
+      "seeked": false
+    },
+    {
+      "wall": 0.617,
+      "position": 0.617090501,
+      "source_position": 2.166333333,
+      "ready": 1,
+      "eos": false,
+      "seeked": false
+    },
+    {
+      "wall": 0.722,
+      "position": 3.01037052,
+      "source_position": 4.583333333,
+      "ready": 1,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 0.824,
+      "position": 3.112737982,
+      "source_position": 4.666333333,
+      "ready": 1,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 0.926,
+      "position": 3.214935774,
+      "source_position": 4.750333333,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 1.029,
+      "position": 3.317499532,
+      "source_position": 4.833333333,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 1.131,
+      "position": 3.420083386,
+      "source_position": 5.000333333,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 1.235,
+      "position": 3.5235496,
+      "source_position": 5.000333333,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 1.338,
+      "position": 3.626562243,
+      "source_position": 5.000333333,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 1.441,
+      "position": 3.729500611,
+      "source_position": 5.000333333,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 1.544,
+      "position": 3.833091737,
+      "source_position": 5.000333333,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 1.648,
+      "position": 3.936548813,
+      "source_position": 5.000333333,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 1.751,
+      "position": 4.039637752,
+      "source_position": 5.000333333,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 1.854,
+      "position": 4.142566382,
+      "source_position": 5.000333333,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 1.957,
+      "position": 4.245884845,
+      "source_position": 5.000333333,
+      "ready": 1,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 2.061,
+      "position": 4.349768393,
+      "source_position": 5.000333333,
+      "ready": 1,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 2.166,
+      "position": 4.454367162,
+      "source_position": 5.000333333,
+      "ready": 1,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 2.268,
+      "position": 4.557060206,
+      "source_position": 5.000333333,
+      "ready": 1,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 2.371,
+      "position": 4.659466814,
+      "source_position": 5.000333333,
+      "ready": 1,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 2.473,
+      "position": 4.76203361,
+      "source_position": 5.000333333,
+      "ready": 1,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 2.577,
+      "position": 4.865547304,
+      "source_position": 5.000333333,
+      "ready": 1,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 2.68,
+      "position": 4.968995267,
+      "source_position": 5.000333333,
+      "ready": 1,
+      "eos": false,
+      "seeked": true
+    }
+  ],
+  "eos_after_seek": true,
+  "links": [
+    {
+      "source": "src_0",
+      "target": "sink",
+      "result": "0",
+      "ok": true
+    },
+    {
+      "source": "src_1",
+      "target": "sink_0",
+      "result": "0",
+      "ok": true
+    }
+  ],
+  "tracks": {
+    "audio": 1,
+    "video": 1
+  },
+  "media_ready_state": 1,
+  "pcm": {
+    "samples": 130248,
+    "peak": 0.020660400390625,
+    "rms": 0.014127608328639346,
+    "channels": [
+      1
+    ],
+    "sample_rates": [
+      48000
+    ]
+  },
+  "distinct_video_frames": 34,
+  "clock_start": 0.001173727,
+  "clock_end": 4.999805289,
+  "fixtures": {
+    "video": {
+      "bytes": 16439,
+      "sha256": "2b04fcf3f20ba4c57d1ae203b7f7df76dac019ac1230c7b89e5da6071c94405d"
+    },
+    "audio": {
+      "bytes": 42887,
+      "sha256": "49a26b68dc690048f6f06498e7e1e70152080b97ff10dd04f0cfa84027e6f841"
+    }
+  },
+  "teardown_seconds": 0.19943,
+  "clean_teardown": true,
+  "presentation_clock_regression": {
+    "result": "REPRODUCED_PREMATURE_STARVATION",
+    "native_eos_received": true,
+    "ready_states_between_4_and_4_95_seconds": [
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "max_source_minus_presentation_seconds": 1.5829183119999999,
+    "interpretation": "Uncontrolled native playback reaches EOS in both probes. The defect is the premature native ready=1 despite complete buffered media; browser buffering logic pauses playback on that false starvation."
+  }
+}

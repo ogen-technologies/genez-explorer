@@ -1,0 +1,17 @@
+[package]
+name = "genez-engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+scraper.workspace = true
+url.workspace = true
+genez-dom.workspace = true
+genez-css.workspace = true
+genez-layout.workspace = true
+serde.workspace = true
+
+[lints]
+workspace = true

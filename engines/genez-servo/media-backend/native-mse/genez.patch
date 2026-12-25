@@ -1,0 +1,907 @@
+--- a/gst/mse/gstappendpipeline-private.h
++++ b/gst/mse/gstappendpipeline-private.h
+@@ -52,6 +52,8 @@
+                                  gpointer              user_data);
+   void (*error)                 (GstAppendPipeline   * self,
+                                  gpointer              user_data);
++  void (*append_done)           (GstAppendPipeline   * self,
++                                 gpointer              user_data);
+ } GstAppendPipelineCallbacks;
+ 
+ GST_MSE_PRIVATE
+--- a/gst/mse/gstappendpipeline.c
++++ b/gst/mse/gstappendpipeline.c
+@@ -332,6 +332,9 @@
+       if (gst_message_has_name (message, END_OF_APPEND)) {
+         GST_TRACE_OBJECT (self, "end of append");
+         consume_all_samples (self);
++        if (self->callbacks.callbacks.append_done)
++          self->callbacks.callbacks.append_done (self,
++              self->callbacks.user_data);
+         goto done;
+       }
+       if (gst_message_has_name (message, SHUTDOWN)) {
+@@ -875,6 +878,13 @@
+ 
+   background_task_stop (self->task);
+ 
++  // READY removes parsebin's dynamic pads, but appsinks are direct children of
++  // our pipeline. Remove them too before reusing their per-track names.
++  for (guint i = 0; i < n_tracks (self); i++) {
++    Track *track = index_track (self, i);
++    gst_element_set_state (GST_ELEMENT (track->sink), GST_STATE_NULL);
++    gst_bin_remove (GST_BIN (self->pipeline), GST_ELEMENT (track->sink));
++  }
+   init_segment_finalize (&self->init_segment);
+   gst_clear_object (&self->streams);
+   g_array_free (self->tracks, TRUE);
+--- a/gst/mse/gstmediasource.c
++++ b/gst/mse/gstmediasource.c
+@@ -800,7 +800,6 @@
+       gst_source_buffer_list_append (self->active_buffers, buf);
+       added |= !g_hash_table_contains (previously_active, buf);
+     } else {
+-      gst_source_buffer_list_append (self->active_buffers, buf);
+       removed |= g_hash_table_contains (previously_active, buf);
+     }
+     gst_object_unref (buf);
+@@ -959,7 +958,7 @@
+       return;
+     }
+     GST_LOG_OBJECT (self, "shutting down %" GST_PTR_FORMAT, buf);
+-    gst_source_buffer_abort (buf, NULL);
++    gst_source_buffer_end_of_stream (buf);
+     gst_object_unref (buf);
+   }
+ }
+--- a/gst/mse/gstmediasourcesamplemap.c
++++ b/gst/mse/gstmediasourcesamplemap.c
+@@ -258,112 +258,52 @@
+   return it;
+ }
+ 
+-static GSequenceIter *
+-find_start_point (GstMediaSourceSampleMap * self, GSequenceIter * it,
+-    GList ** to_remove, GstClockTime earliest, GstClockTime latest)
+-{
+-  while (TRUE) {
+-    GValue value = G_VALUE_INIT;
+-    g_value_init (&value, GST_TYPE_MEDIA_SOURCE_CODED_FRAME_GROUP);
+-    it = next_coded_frame_group (it, &value);
+-    GstMediaSourceCodedFrameGroup *group =
+-        gst_value_get_media_source_coded_frame_group (&value);
+-    if (group == NULL) {
+-      GST_TRACE_OBJECT (self,
+-          "reached end of coded frames before finding start point");
+-      goto done;
+-    }
+-
+-    if (group->start >= earliest && group->end <= latest) {
+-      GST_TRACE_OBJECT (self, "found start point for %" GST_TIMEP_FORMAT ": "
+-          TIME_RANGE_FORMAT, &earliest, CODED_FRAME_GROUP_ARGS (group));
+-      *to_remove = g_list_prepend (*to_remove,
+-          gst_media_source_coded_frame_group_copy (group));
+-      goto done;
+-    }
+-
+-    g_value_unset (&value);
+-    continue;
+-  done:
+-    g_value_unset (&value);
+-    return it;
+-  }
+-  return it;
+-}
+-
+-static GSequenceIter *
+-find_end_point (GstMediaSourceSampleMap * self, GSequenceIter * it, GList **
+-    to_remove, GstClockTime latest)
+-{
+-  while (TRUE) {
+-    GValue value = G_VALUE_INIT;
+-    g_value_init (&value, GST_TYPE_MEDIA_SOURCE_CODED_FRAME_GROUP);
+-    it = next_coded_frame_group (it, &value);
+-    GstMediaSourceCodedFrameGroup *group =
+-        gst_value_get_media_source_coded_frame_group (&value);
+-    if (group == NULL) {
+-      GST_TRACE_OBJECT (self,
+-          "reached end of coded frames before finding end point");
+-      goto done;
+-    }
+-    if (group->end >= latest) {
+-      GST_TRACE_OBJECT (self, "found end point for %" GST_TIMEP_FORMAT ": "
+-          TIME_RANGE_FORMAT, &latest, CODED_FRAME_GROUP_ARGS (group));
+-      goto done;
+-    }
+-    *to_remove = g_list_prepend (*to_remove,
+-        gst_media_source_coded_frame_group_copy (group));
+-    g_value_unset (&value);
+-    continue;
+-
+-  done:
+-    g_value_unset (&value);
+-    return it;
+-  }
+-  return it;
+-}
+-
++/* GENEZ: coded frame removal follows presentation timestamps and extends to
++ * the next random access point. Removing only whole GOPs contained in the
++ * requested range silently left short remove() intervals unchanged upstream.
++ * Retain references until traversal ends; map mutation invalidates iterators.
++ */
+ gsize
+ gst_media_source_sample_map_remove_range (GstMediaSourceSampleMap * self,
+     GstClockTime earliest, GstClockTime latest)
+ {
+   g_return_val_if_fail (GST_IS_MEDIA_SOURCE_SAMPLE_MAP (self), 0);
+   g_return_val_if_fail (earliest <= latest, 0);
+-
+-  GST_TRACE_OBJECT (self, "request remove range " TIME_RANGE_FORMAT,
+-      TIME_RANGE_ARGS (earliest, latest));
+-
+-  GSequenceIter *it = g_sequence_get_begin_iter (self->samples_by_dts);
++  if (earliest == latest)
++    return 0;
++
++  GstClockTime remove_end = GST_CLOCK_TIME_NONE;
++  for (GSequenceIter *it = g_sequence_get_begin_iter (self->samples_by_pts);
++      !g_sequence_iter_is_end (it); it = g_sequence_iter_next (it)) {
++    GstSample *sample = g_sequence_get (it);
++    if (sample_pts (sample) >= latest && sample_is_key_unit (sample)) {
++      remove_end = sample_pts (sample);
++      break;
++    }
++  }
+ 
+   GList *to_remove = NULL;
+-
+-  it = find_start_point (self, it, &to_remove, earliest, latest);
+-
+-  if (to_remove == NULL) {
+-    return 0;
+-  }
+-
+-  it = find_end_point (self, it, &to_remove, latest);
+-
+-  to_remove = g_list_reverse (to_remove);
++  gboolean remove_dependencies = FALSE;
++  for (GSequenceIter *it = g_sequence_get_begin_iter (self->samples_by_dts);
++      !g_sequence_iter_is_end (it); it = g_sequence_iter_next (it)) {
++    GstSample *sample = g_sequence_get (it);
++    gboolean selected = sample_pts (sample) >= earliest &&
++        sample_pts (sample) < remove_end;
++    if (sample_is_key_unit (sample))
++      remove_dependencies = FALSE;
++    if (selected || remove_dependencies) {
++      to_remove = g_list_prepend (to_remove, gst_sample_ref (sample));
++      remove_dependencies = TRUE;
++    }
++  }
+ 
+   gsize bytes_removed = 0;
+-  for (GList * group_iter = to_remove; group_iter != NULL;
+-      group_iter = g_list_next (group_iter)) {
+-    GstMediaSourceCodedFrameGroup *group = group_iter->data;
+-    for (GList * sample_iter = group->samples; sample_iter != NULL;
+-        sample_iter = g_list_next (sample_iter)) {
+-      GstSample *sample = sample_iter->data;
+-      bytes_removed += sample_buffer_size (sample);
+-      gst_media_source_sample_map_remove (self, sample);
+-    }
+-  }
+-
+-  g_list_free_full (to_remove,
+-      (GDestroyNotify) gst_media_source_coded_frame_group_free);
+-
+-  GST_TRACE_OBJECT (self, "removed=%" G_GSIZE_FORMAT "B, latest=%"
+-      GST_TIMEP_FORMAT, bytes_removed, &latest);
++  for (GList *it = to_remove; it != NULL; it = it->next) {
++    GstSample *sample = it->data;
++    bytes_removed += sample_buffer_size (sample);
++    gst_media_source_sample_map_remove (self, sample);
++  }
++  g_list_free_full (to_remove, (GDestroyNotify) gst_sample_unref);
+   return bytes_removed;
+ }
+ 
+--- a/gst/mse/gstmediasourcetrackbuffer.c
++++ b/gst/mse/gstmediasourcetrackbuffer.c
+@@ -121,6 +121,7 @@
+   NEW_DATA_LOCK (self);
+ 
+   timestamps_init (&self->timestamps, sequence_mode);
++  g_atomic_int_set (&self->eos, FALSE);
+ 
+   NEW_DATA_UNLOCK (self);
+ }
+--- a/gst/mse/gstmsesrc.c
++++ b/gst/mse/gstmsesrc.c
+@@ -147,8 +147,7 @@
+ static gboolean pad_activate_mode (GstMseSrcPad * pad, GstObject * parent,
+     GstPadMode mode, gboolean active);
+ 
+-static GstPadLinkReturn pad_linked (GstMseSrcPad * pad, GstMseSrc * parent,
+-    GstPad * sink);
++static void pad_linked (GstMseSrcPad * pad, GstPad * sink, gpointer user_data);
+ static gboolean pad_event (GstMseSrcPad * pad, GstMseSrc * parent,
+     GstEvent * event);
+ static gboolean pad_query (GstMseSrcPad * pad, GstObject * parent,
+@@ -198,7 +197,9 @@
+ 
+   gst_pad_set_activatemode_function (GST_PAD (self),
+       (GstPadActivateModeFunction) pad_activate_mode);
+-  gst_pad_set_link_function (GST_PAD (self), (GstPadLinkFunction) pad_linked);
++  // A source link function suppresses the sink's own link negotiation.
++  // Observe the completed link so decodebin3 can register its main input first.
++  g_signal_connect (self, "linked", G_CALLBACK (pad_linked), NULL);
+   gst_pad_set_event_function (GST_PAD (self), (GstPadEventFunction) pad_event);
+   gst_pad_set_query_function (GST_PAD (self), (GstPadQueryFunction) pad_query);
+ }
+@@ -581,8 +582,18 @@
+ {
+   g_return_val_if_fail (GST_IS_MSE_SRC (self), GST_CLOCK_TIME_NONE);
+   gint64 position;
+-  gboolean success = gst_element_query_position (GST_ELEMENT (self),
+-      GST_FORMAT_TIME, &position);
++  // A query on this source returns the timestamps already pushed downstream,
++  // which can be seconds ahead of actual presentation in bounded decoder/sink
++  // queues. Readiness must follow the parent pipeline's sink clock instead;
++  // otherwise fully buffered media spuriously starves just before EOS.
++  GstObject *parent = gst_object_get_parent (GST_OBJECT (self));
++  gboolean success = GST_IS_ELEMENT (parent) &&
++      gst_element_query_position (GST_ELEMENT (parent), GST_FORMAT_TIME,
++          &position);
++  gst_clear_object (&parent);
++  if (!success)
++    success = gst_element_query_position (GST_ELEMENT (self),
++        GST_FORMAT_TIME, &position);
+   if (success)
+     return (GstClockTime) position;
+   else
+@@ -967,6 +978,7 @@
+ pad_task (GstMseSrcPad * pad)
+ {
+   GstMseSrc *self = NULL;
++  GstMiniObject *object = NULL;
+   gboolean flushing = await_pad_linked_or_flushing (pad);
+   if (flushing) {
+     GST_TRACE_OBJECT (pad, "pad is flushing");
+@@ -977,7 +989,7 @@
+ 
+   GstMediaSourceTrack *track = pad->track;
+ 
+-  GstMiniObject *object = gst_media_source_track_pop (track);
++  object = gst_media_source_track_pop (track);
+ 
+   if (object == NULL) {
+     GST_DEBUG_OBJECT (pad, "nothing was popped from track, must be flushing");
+@@ -990,12 +1002,27 @@
+     GstEvent *event = gst_event_new_stream_start (track_id);
+     gst_event_set_group_id (event, self->group_id);
+     gst_event_set_stream (event, pad->stream);
++    // The append pipeline has already demuxed/parsed this elementary stream.
++    // This GStreamer convention makes decodebin3 wait for its collection and
++    // reuse these GstStream identities instead of parsing a second time.
++    gst_structure_set (gst_event_writable_structure (event),
++        "urisourcebin-parsed-data", G_TYPE_BOOLEAN, TRUE, NULL);
+     if (!gst_pad_push_event (GST_PAD (pad), event)) {
+       GST_ERROR_OBJECT (pad, "failed to push stream start");
+       goto pause;
+     }
+     GST_TRACE_OBJECT (pad, "stream start");
+     g_atomic_int_set (&pad->sent_stream_start, TRUE);
++  }
++
++  if (!g_atomic_int_get (&pad->sent_stream_collection)) {
++    GstEvent *event = gst_event_new_stream_collection (self->collection);
++    if (!gst_pad_push_event (GST_PAD (pad), event)) {
++      GST_ERROR_OBJECT (pad, "failed to push stream collection");
++      goto pause;
++    }
++    GST_TRACE_OBJECT (pad, "stream collection");
++    g_atomic_int_set (&pad->sent_stream_collection, TRUE);
+   }
+ 
+   GstCaps *caps = gst_media_source_track_get_initial_caps (track);
+@@ -1021,16 +1048,6 @@
+     }
+     GST_TRACE_OBJECT (pad, "segment");
+     g_atomic_int_set (&pad->does_need_segment, FALSE);
+-  }
+-
+-  if (!g_atomic_int_get (&pad->sent_stream_collection)) {
+-    GstEvent *event = gst_event_new_stream_collection (self->collection);
+-    if (!gst_pad_push_event (GST_PAD (pad), event)) {
+-      GST_ERROR_OBJECT (pad, "failed to push stream collection");
+-      goto pause;
+-    }
+-    GST_TRACE_OBJECT (pad, "stream collection");
+-    g_atomic_int_set (&pad->sent_stream_collection, TRUE);
+   }
+ 
+   if (GST_IS_SAMPLE (object)) {
+@@ -1091,10 +1108,12 @@
+     g_assert_not_reached ();
+   }
+ 
++  gst_clear_mini_object (&object);
+   gst_clear_object (&self);
+   return;
+ 
+ pause:
++  gst_clear_mini_object (&object);
+   if (!g_atomic_int_get (&pad->flushing)) {
+     gst_pad_pause_task (GST_PAD (pad));
+   }
+@@ -1122,15 +1141,14 @@
+   return TRUE;
+ }
+ 
+-static GstPadLinkReturn
+-pad_linked (GstMseSrcPad * pad, GstMseSrc * parent, GstPad * sink)
++static void
++pad_linked (GstMseSrcPad * pad, GstPad * sink, gpointer user_data)
+ {
+   GST_DEBUG_OBJECT (pad, "pad is linked to %" GST_PTR_FORMAT ", resuming task",
+       sink);
+   LINKED_OR_FLUSHING_LOCK (pad);
+   LINKED_OR_FLUSHING_SIGNAL (pad);
+   LINKED_OR_FLUSHING_UNLOCK (pad);
+-  return GST_PAD_LINK_OK;
+ }
+ 
+ static gboolean
+@@ -1359,9 +1377,9 @@
+     all_received_init_segment &= gst_source_buffer_has_init_segment (buf);
+     gst_object_unref (buf);
+   }
+-  if (!all_received_init_segment) {
+-    return;
+-  }
++  gst_object_unref (buffers);
++  if (!all_received_init_segment)
++    goto done;
+   set_ready_state (self, MAX (self->ready_state,
+           GST_MSE_SRC_READY_STATE_HAVE_METADATA));
+ 
+--- a/gst/mse/gstsourcebuffer-private.h
++++ b/gst/mse/gstsourcebuffer-private.h
+@@ -26,6 +26,9 @@
+ #include "gstsourcebuffer.h"
+ 
+ G_BEGIN_DECLS
++
++GST_MSE_PRIVATE
++void gst_source_buffer_end_of_stream (GstSourceBuffer * self);
+ 
+ typedef struct
+ {
+--- a/gst/mse/gstsourcebuffer.c
++++ b/gst/mse/gstsourcebuffer.c
+@@ -133,6 +133,7 @@
+   const GstClockTime end;
+   gboolean start_buffered;
+   gboolean end_buffered;
++  GstClockTime contiguous_end;
+ } IsRangeBufferedAccumulator;
+ 
+ /**
+@@ -154,6 +155,12 @@
+   gsize size_limit;
+   gsize size;
+   GstBuffer *pending_data;
++  gboolean pending_remove;
++  gboolean pending_abort;
++  gboolean pending_error;
++  GstClockTime remove_start;
++  GstClockTime remove_end;
++  gsize unproductive_input;
+   GCond pending_data_cond;
+   AppendToBufferTask *append_to_buffer_task;
+   GstAppendPipeline *append_pipeline;
+@@ -164,6 +171,7 @@
+   gboolean processed_init_segment;
+   GHashTable *track_buffers;
+   GHashTable *track_feeds;
++  GHashTable *needs_random_access;
+ 
+   Callbacks callbacks;
+ };
+@@ -214,8 +222,11 @@
+ 
+ static GArray *get_buffered_unlocked (GstSourceBuffer * self);
+ static inline gboolean is_removed_unlocked (GstSourceBuffer * self);
++static inline gboolean is_updating (GstSourceBuffer * self);
+ static void reset_parser_state_unlocked (GstSourceBuffer * self);
+ static void append_error_unlocked (GstSourceBuffer * self);
++static void append_successful_unlocked (GstSourceBuffer * self, gboolean ended);
++static gsize compute_total_size_unlocked (GstSourceBuffer * self);
+ 
+ static void seek_track_buffer_unlocked (GstMediaSourceTrack * track,
+     GstMediaSourceTrackBuffer * buffer, GstSourceBuffer * self);
+@@ -247,6 +258,7 @@
+ static void on_eos (GstAppendPipeline * pipeline, GstMediaSourceTrack * track,
+     gpointer user_data);
+ static void on_error (GstAppendPipeline * pipeline, gpointer user_data);
++static void on_append_done (GstAppendPipeline * pipeline, gpointer user_data);
+ static void on_new_sample (GstAppendPipeline * pipeline,
+     GstMediaSourceTrack * track, GstSample * sample, gpointer user_data);
+ static void on_received_init_segment (GstAppendPipeline * pipeline,
+@@ -323,6 +335,7 @@
+     .error = on_error,
+     .new_sample = on_new_sample,
+     .received_init_segment = on_received_init_segment,
++    .append_done = on_append_done,
+   };
+   GError *append_pipeline_error = NULL;
+   self->append_pipeline =
+@@ -401,6 +414,7 @@
+ 
+   g_hash_table_unref (self->track_buffers);
+   g_hash_table_unref (self->track_feeds);
++  g_hash_table_unref (self->needs_random_access);
+   g_mutex_clear (&self->tracks_lock);
+ 
+   G_OBJECT_CLASS (gst_source_buffer_parent_class)->finalize (object);
+@@ -697,6 +711,17 @@
+ }
+ 
+ static void
++on_append_done (GstAppendPipeline * pipeline, gpointer user_data)
++{
++  GstSourceBuffer *self = GST_SOURCE_BUFFER (user_data);
++  GST_OBJECT_LOCK (self);
++  if (is_updating (self) && !self->pending_remove && !self->pending_abort && !self->pending_error
++      && !is_removed_unlocked (self))
++    append_successful_unlocked (self, FALSE);
++  GST_OBJECT_UNLOCK (self);
++}
++
++static void
+ on_error (GstAppendPipeline * pipeline, gpointer user_data)
+ {
+   GstSourceBuffer *self = GST_SOURCE_BUFFER (user_data);
+@@ -796,7 +821,11 @@
+ {
+   GstBuffer *buffer = gst_sample_get_buffer (sample);
+   GstClockTime start = GST_BUFFER_PTS (buffer);
+-  GstClockTime end = start + GST_BUFFER_DURATION (buffer);
++  GstClockTime duration = GST_BUFFER_DURATION (buffer);
++  if (!GST_CLOCK_TIME_IS_VALID (start) || !GST_CLOCK_TIME_IS_VALID (duration)
++      || duration > G_MAXINT64 || start > G_MAXINT64 - duration)
++    return FALSE;
++  GstClockTime end = start + duration;
+ 
+   if (start < self->append_window_start) {
+     return FALSE;
+@@ -807,6 +836,24 @@
+   }
+ 
+   return end <= self->append_window_end;
++}
++
++static gboolean
++apply_signed_offset (GstClockTime original, gint64 offset, GstClockTime * result)
++{
++  if (!GST_CLOCK_TIME_IS_VALID (original))
++    return FALSE;
++  if (offset < 0) {
++    guint64 magnitude = (guint64) (-(offset + 1)) + 1;
++    if (original < magnitude)
++      return FALSE;
++    *result = original - magnitude;
++  } else {
++    if (original > G_MAXINT64 - (guint64) offset)
++      return FALSE;
++    *result = original + offset;
++  }
++  return *result <= G_MAXINT64;
+ }
+ 
+ static void
+@@ -821,11 +868,45 @@
+   g_return_if_fail (processed_init_segment);
+ #endif
+ 
++  // Timestamp edits must never mutate the parser's shared buffer or metadata.
++  sample = gst_sample_copy (sample);
++  GstBuffer *buffer = gst_buffer_copy (gst_sample_get_buffer (sample));
++  gst_sample_set_buffer (sample, buffer);
++  gst_buffer_unref (buffer);
++
+   GST_OBJECT_LOCK (self);
+-  gboolean is_within_window = is_within_append_window_unlocked (self, sample);
++  if (self->pending_abort || self->pending_error || is_removed_unlocked (self)) {
++    GST_OBJECT_UNLOCK (self);
++    gst_sample_unref (sample);
++    return;
++  }
++  gboolean timestamps_valid = TRUE;
++  if (self->append_mode == GST_SOURCE_BUFFER_APPEND_MODE_SEGMENTS) {
++    GstClockTime pts, dts;
++    gint64 offset = (gint64) self->timestamp_offset;
++    timestamps_valid = apply_signed_offset (GST_BUFFER_PTS (buffer), offset, &pts)
++        && apply_signed_offset (GST_BUFFER_DTS (buffer), offset, &dts);
++    if (timestamps_valid) {
++      GST_BUFFER_PTS (buffer) = pts;
++      GST_BUFFER_DTS (buffer) = dts;
++    }
++  }
++  gboolean is_within_window = timestamps_valid &&
++      is_within_append_window_unlocked (self, sample);
++  self->unproductive_input = 0;
+   GST_OBJECT_UNLOCK (self);
+ 
+   TRACKS_LOCK (self);
++  const gchar *id = gst_media_source_track_get_id (track);
++  if (!is_within_window)
++    g_hash_table_add (self->needs_random_access, g_strdup (id));
++  if (g_hash_table_contains (self->needs_random_access, id)) {
++    if (is_within_window &&
++        !GST_BUFFER_FLAG_IS_SET (buffer, GST_BUFFER_FLAG_DELTA_UNIT))
++      g_hash_table_remove (self->needs_random_access, id);
++    else
++      is_within_window = FALSE;
++  }
+   if (is_within_window) {
+     GstMediaSourceTrackBuffer *track_buffer =
+         get_track_buffer_unlocked (self, track);
+@@ -836,6 +917,7 @@
+     start_track_feed (feed);
+   }
+   TRACKS_UNLOCK (self);
++  gst_sample_unref (sample);
+ }
+ 
+ static void
+@@ -945,10 +1027,12 @@
+   self->append_to_buffer_task = append_to_buffer_task_new (self);
+   self->track_buffers = g_hash_table_new_full ((GHashFunc) track_buffer_hash,
+       (GEqualFunc) track_buffer_equal, NULL, gst_object_unref);
++  self->needs_random_access = g_hash_table_new_full (g_str_hash, g_str_equal,
++      g_free, NULL);
+   g_mutex_init (&self->tracks_lock);
+ 
+-  self->track_feeds = g_hash_table_new_full (g_direct_hash, g_direct_equal,
+-      NULL, (GDestroyNotify) clear_track_feed);
++  self->track_feeds = g_hash_table_new_full ((GHashFunc) track_buffer_hash,
++      (GEqualFunc) track_buffer_equal, NULL, (GDestroyNotify) clear_track_feed);
+   self->seek_time = 0;
+   self->callbacks.callbacks.duration_changed = NULL;
+   self->callbacks.user_data = NULL;
+@@ -1178,7 +1262,7 @@
+     goto error;
+   }
+ 
+-  if (!GST_CLOCK_TIME_IS_VALID (start) || start <= self->append_window_end) {
++  if (!GST_CLOCK_TIME_IS_VALID (start) || start >= self->append_window_end) {
+     g_set_error (error,
+         GST_MEDIA_SOURCE_ERROR, GST_MEDIA_SOURCE_ERROR_TYPE,
+         "append window start must be between zero and append window end");
+@@ -1486,7 +1570,37 @@
+     GstClockTime end, GError ** error)
+ {
+   g_return_val_if_fail (GST_IS_SOURCE_BUFFER (self), FALSE);
++  GST_OBJECT_LOCK (self);
++  if (is_removed_unlocked (self) || is_updating (self)) {
++    g_set_error (error, GST_MEDIA_SOURCE_ERROR,
++        GST_MEDIA_SOURCE_ERROR_INVALID_STATE,
++        "source buffer is removed or still updating");
++    goto error;
++  }
++  GstMediaSource *parent = get_media_source_unlocked (self);
++  GstClockTime duration = gst_media_source_get_duration (parent);
++  gst_object_unref (parent);
++  // The native clock uses NONE for an unbounded live duration too. The DOM
++  // adapter distinguishes JavaScript NaN from Infinity before this boundary.
++  if (!GST_CLOCK_TIME_IS_VALID (start)
++      || (GST_CLOCK_TIME_IS_VALID (duration) && start > duration) || end <= start) {
++    g_set_error (error, GST_MEDIA_SOURCE_ERROR, GST_MEDIA_SOURCE_ERROR_TYPE,
++        "remove requires 0 <= start <= duration and end > start");
++    goto error;
++  }
++  if (is_ended_unlocked (self))
++    open_parent_unlocked (self);
++  self->remove_start = start;
++  self->remove_end = end;
++  self->pending_remove = TRUE;
++  set_updating (self);
++  schedule_event_unlocked (self, ON_UPDATE_START);
++  g_cond_signal (&self->pending_data_cond);
++  GST_OBJECT_UNLOCK (self);
+   return TRUE;
++error:
++  GST_OBJECT_UNLOCK (self);
++  return FALSE;
+ }
+ 
+ /**
+@@ -1654,20 +1768,15 @@
+ static void
+ append_error_unlocked (GstSourceBuffer * self)
+ {
+-  reset_parser_state_unlocked (self);
+-  clear_updating (self);
+-
+-  if (is_removed_unlocked (self)) {
++  if (is_removed_unlocked (self) || self->pending_abort)
+     return;
+-  }
+-
+-  schedule_event_unlocked (self, ON_ERROR);
+-  schedule_event_unlocked (self, ON_UPDATE_END);
+-
+-  GstMediaSource *source = get_media_source_unlocked (self);
+-  gst_media_source_end_of_stream (source, GST_MEDIA_SOURCE_EOS_ERROR_DECODE,
+-      NULL);
+-  gst_object_unref (source);
++  /* The parser's error callback runs on its own background task. Joining
++   * that task here deadlocks. Its owner task performs the real reset. */
++  self->pending_error = TRUE;
++  set_errored (self);
++  clear_pending_data_unlocked (self);
++  set_updating (self);
++  g_cond_signal (&self->pending_data_cond);
+ }
+ 
+ static void
+@@ -1685,13 +1794,15 @@
+ }
+ 
+ static GstBuffer *
+-await_pending_data_unlocked (GstSourceBuffer * self)
+-{
+-  if (self->pending_data == NULL) {
+-    guint64 deadline = g_get_monotonic_time () + G_TIME_SPAN_SECOND;
+-    g_cond_wait_until (&self->pending_data_cond, GST_OBJECT_GET_LOCK (self),
+-        deadline);
+-  }
++await_pending_data_unlocked (GstSourceBuffer * self, AppendToBufferTask * task)
++{
++  while (self->pending_data == NULL && !self->pending_remove && !self->pending_abort && !self->pending_error
++      && !g_atomic_int_get (&task->cancelled))
++    g_cond_wait (&self->pending_data_cond, GST_OBJECT_GET_LOCK (self));
++  // A replacement operation may be admitted while abort resets the parser.
++  // Leave its bytes owned by the SourceBuffer until that reset has finished.
++  if (self->pending_abort || self->pending_error)
++    return NULL;
+   return take_pending_data_unlocked (self);
+ }
+ 
+@@ -1748,10 +1859,66 @@
+ 
+   GST_OBJECT_LOCK (self);
+ 
+-  GstBuffer *pending_data = await_pending_data_unlocked (self);
++  GstBuffer *pending_data = await_pending_data_unlocked (self, task);
++
++  if (g_atomic_int_get (&task->cancelled))
++    goto done;
+ 
+   if (is_removed_unlocked (self)) {
+-    append_successful_unlocked (self, TRUE);
++    self->pending_remove = FALSE;
++    self->pending_abort = FALSE;
++    self->pending_error = FALSE;
++    clear_updating (self);
++    goto done;
++  }
++
++  if (self->pending_abort || self->pending_error) {
++    /* Reset may join parser tasks that call back into this object. Never hold
++     * its object mutex while stopping or rebuilding the parser pipeline. */
++    GST_OBJECT_UNLOCK (self);
++    gboolean reset = gst_append_pipeline_reset (self->append_pipeline);
++    GST_OBJECT_LOCK (self);
++    // abort() can cancel a pending parse error while reset is running.
++    gboolean failed = self->pending_error;
++    self->pending_abort = FALSE;
++    self->pending_error = FALSE;
++    if (reset && !failed) {
++      clear_errored (self);
++      // Keep the replacement append/remove's updating flag and pending bytes.
++      // Its properties were set after abort and must not be reset here.
++    } else {
++      set_errored (self);
++      gboolean operation_pending = is_updating (self);
++      clear_pending_data_unlocked (self);
++      self->pending_remove = FALSE;
++      clear_updating (self);
++      if (operation_pending) {
++        schedule_event_unlocked (self, ON_ERROR);
++        schedule_event_unlocked (self, ON_UPDATE_END);
++      }
++    }
++    if (failed && !is_removed_unlocked (self)) {
++      GstMediaSource *source = get_media_source_unlocked (self);
++      GST_OBJECT_UNLOCK (self);
++      gst_media_source_end_of_stream (source,
++          GST_MEDIA_SOURCE_EOS_ERROR_DECODE, NULL);
++      gst_object_unref (source);
++      GST_OBJECT_LOCK (self);
++    }
++    goto done;
++  }
++
++  if (self->pending_remove) {
++    self->pending_remove = FALSE;
++    TRACKS_LOCK (self);
++    GHashTableIter iter;
++    g_hash_table_iter_init (&iter, self->track_buffers);
++    for (gpointer value; g_hash_table_iter_next (&iter, NULL, &value);)
++      gst_media_source_track_buffer_remove_range (value,
++          self->remove_start, self->remove_end);
++    self->size = compute_total_size_unlocked (self);
++    TRACKS_UNLOCK (self);
++    append_successful_unlocked (self, FALSE);
+     goto done;
+   }
+ 
+@@ -1767,7 +1934,7 @@
+   }
+ 
+   GstFlowReturn result = gst_append_pipeline_append (self->append_pipeline,
+-      pending_data);
++      g_steal_pointer (&pending_data));
+ 
+   if (result != GST_FLOW_OK) {
+     GST_ERROR_OBJECT (self, "failed to append: %s", gst_flow_get_name (result));
+@@ -1775,9 +1942,11 @@
+     goto done;
+   }
+ 
+-  append_successful_unlocked (self, is_ended_unlocked (self));
++  /* Completion is emitted by the parser's ordered end-of-append marker,
++   * after samples have entered track buffers, never after merely enqueueing. */
+ 
+ done:
++  gst_clear_buffer (&pending_data);
+   GST_OBJECT_UNLOCK (self);
+ }
+ 
+@@ -1958,6 +2127,15 @@
+ 
+   GstMediaSource *source = get_media_source_unlocked (self);
+   gsize buffer_size = gst_buffer_get_size (buf);
++  // An attacker may feed a parser partial containers without producing any
++  // coded frames. The coded-frame quota alone cannot bound that memory.
++  if (buffer_size > 16 * 1024 * 1024 ||
++      self->unproductive_input > 32 * 1024 * 1024 - buffer_size) {
++    g_set_error (error, GST_MEDIA_SOURCE_ERROR,
++        GST_MEDIA_SOURCE_ERROR_QUOTA_EXCEEDED,
++        "append input without parsed samples exceeds the bounded budget");
++    goto error;
++  }
+   GstClockTime position = gst_media_source_get_position (source);
+   GstClockTime duration = gst_media_source_get_duration (source);
+ 
+@@ -1975,6 +2153,7 @@
+ 
+   g_return_val_if_fail (self->pending_data == NULL, FALSE);
+ 
++  self->unproductive_input += buffer_size;
+   set_pending_data_unlocked (self, buf);
+   set_updating (self);
+ 
+@@ -2009,14 +2188,42 @@
+ gst_source_buffer_abort (GstSourceBuffer * self, GError ** error)
+ {
+   g_return_val_if_fail (GST_IS_SOURCE_BUFFER (self), FALSE);
+-  if (gst_append_pipeline_eos (self->append_pipeline) == GST_FLOW_OK) {
+-    return TRUE;
+-  } else {
+-    g_set_error (error,
+-        GST_MEDIA_SOURCE_ERROR, GST_MEDIA_SOURCE_ERROR_INVALID_STATE,
+-        "failed to abort source buffer");
++  GST_OBJECT_LOCK (self);
++  if (is_removed_unlocked (self) || self->pending_remove
++      || is_ended_unlocked (self)) {
++    g_set_error (error, GST_MEDIA_SOURCE_ERROR,
++        GST_MEDIA_SOURCE_ERROR_INVALID_STATE,
++        "abort requires an open buffer without a pending range removal");
++    GST_OBJECT_UNLOCK (self);
+     return FALSE;
+   }
++  gboolean was_updating = is_updating (self);
++  self->pending_abort = TRUE;
++  self->pending_error = FALSE;
++  clear_pending_data_unlocked (self);
++  self->append_window_start = 0;
++  self->append_window_end = GST_CLOCK_TIME_NONE;
++  self->unproductive_input = 0;
++  clear_errored (self);
++  // The public operation is cancelled synchronously. Internal parser cleanup
++  // stays on the owner task; the next operation can already reserve its bytes.
++  if (was_updating) {
++    schedule_event_unlocked (self, ON_ABORT);
++    schedule_event_unlocked (self, ON_UPDATE_END);
++  }
++  clear_updating (self);
++  g_cond_signal (&self->pending_data_cond);
++  GST_OBJECT_UNLOCK (self);
++  return TRUE;
++}
++
++/* End-of-stream drains the parser. It must not use the user-visible abort()
++ * operation, which now correctly resets the parser instead of submitting EOS.
++ */
++void
++gst_source_buffer_end_of_stream (GstSourceBuffer * self)
++{
++  gst_append_pipeline_eos (self->append_pipeline);
+ }
+ 
+ gboolean
+@@ -2102,25 +2309,23 @@
+   GstClockTime end = acc->end;
+ 
+   if (!acc->start_buffered) {
+-    if (start < buffer_start) {
+-      GST_TRACE_OBJECT (self, "start position precedes buffer start, done");
++    if (start < buffer_start)
+       return FALSE;
+-    }
+-    if (start >= buffer_start && start < buffer_end) {
+-      GST_TRACE_OBJECT (self, "start position is within buffer, checking end");
+-      acc->start_buffered = TRUE;
++    if (start >= buffer_end)
+       return TRUE;
+-    }
++    acc->start_buffered = TRUE;
++    acc->contiguous_end = buffer_end;
+   } else {
+-    if (end < buffer_start) {
+-      GST_TRACE_OBJECT (self, "end position precedes buffer start, done");
++    // A later GOP cannot make an earlier gap buffered.
++    if (buffer_start > acc->contiguous_end)
+       return FALSE;
+-    }
+-    if (end <= buffer_end) {
+-      GST_TRACE_OBJECT (self, "end position is within buffer, done");
+-      acc->end_buffered = TRUE;
+-      return FALSE;
+-    }
++    acc->contiguous_end = MAX (acc->contiguous_end, buffer_end);
++  }
++  // Both endpoints can be contained in the very first GOP, including after a
++  // seek. Do not require another GOP just to establish that the end is covered.
++  if (end <= acc->contiguous_end) {
++    acc->end_buffered = TRUE;
++    return FALSE;
+   }
+ 
+   return TRUE;
+@@ -2178,24 +2383,15 @@
+ {
+   g_return_val_if_fail (GST_IS_SOURCE_BUFFER (self), NULL);
+ 
++  // Keep the original track identities exposed to GstMseSrc across parser
++  // resets. A fresh parser's equivalent track is matched by its stable ID.
+   GPtrArray *tracks = g_ptr_array_new ();
+-
+-  GPtrArray *audio_tracks = gst_append_pipeline_get_audio_tracks
+-      (self->append_pipeline);
+-  GPtrArray *text_tracks = gst_append_pipeline_get_text_tracks
+-      (self->append_pipeline);
+-  GPtrArray *video_tracks = gst_append_pipeline_get_video_tracks
+-      (self->append_pipeline);
+-
+-  if (audio_tracks) {
+-    g_ptr_array_extend (tracks, audio_tracks, NULL, NULL);
+-  }
+-  if (text_tracks) {
+-    g_ptr_array_extend (tracks, text_tracks, NULL, NULL);
+-  }
+-  if (video_tracks) {
+-    g_ptr_array_extend (tracks, video_tracks, NULL, NULL);
+-  }
++  TRACKS_LOCK (self);
++  GHashTableIter iter;
++  g_hash_table_iter_init (&iter, self->track_buffers);
++  for (gpointer track; g_hash_table_iter_next (&iter, &track, NULL);)
++    g_ptr_array_add (tracks, track);
++  TRACKS_UNLOCK (self);
+ 
+   return tracks;
+ }

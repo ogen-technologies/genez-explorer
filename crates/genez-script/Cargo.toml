@@ -1,0 +1,22 @@
+[package]
+name = "genez-script"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+boa_engine.workspace = true
+boa_gc = "0.21"
+genez-dom.workspace = true
+genez-css.workspace = true
+scraper.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+url.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+nix.workspace = true
+
+[lints]
+workspace = true

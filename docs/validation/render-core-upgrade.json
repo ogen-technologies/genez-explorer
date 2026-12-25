@@ -1,0 +1,142 @@
+{
+  "result": "PASS_FOR_REPORTED_SCOPE",
+  "measured_at_utc": "2026-10-18T01:58:33Z",
+  "profile": "browser",
+  "binaries": {
+    "target/debug/genez": {
+      "bytes": 29321152,
+      "sha256": "f00830ac1b027ac0dc79eb37fb1bd5bc275cba61959e0093020d83504790d3b7"
+    },
+    "target/debug/genez-inspect": {
+      "bytes": 17266720,
+      "sha256": "d352f163e9ffb6dc45e5d7092a95a4a17cb40d5bb606943acf8102ff60809416"
+    },
+    ".tooling/servo-target/debug/genez-servo": {
+      "bytes": 125142272,
+      "sha256": "ed0c4721c61ff0e5c1fb80c8e52d0564829b01c1a17c1e2c4e5f50d21ab85fa7"
+    }
+  },
+  "rust_tests": {
+    "host": 189,
+    "native_and_media": 49,
+    "browser_servo_integration": 11,
+    "isolated_gpu_helpers": 4
+  },
+  "distinct_rust_tests": 253,
+  "checks": {
+    "host_clippy": "PASS",
+    "native_clippy": "PASS",
+    "vendor_patch": "PASS_BYTE_FOR_BYTE",
+    "installed_desktop_servo_smoke": "PASS_2_NATIVE_CLICKS",
+    "installed_internal_smoke": "PASS",
+    "pointer": "PASS",
+    "webgl1_webgl2": "PASS_SHADER_AND_EXPORTED_PIXELS",
+    "intersection_observer_v1": "PASS",
+    "mixed_audio_video": "PASS",
+    "html_audio_replay_after_ended": "PASS",
+    "webaudio": "PASS_NONZERO_PCM_AND_CLOSE",
+    "post_cleanup_installed_smoke": "PASS"
+  },
+  "animation": {
+    "scenarios": 6,
+    "seconds_per_scenario": 3,
+    "passed": true,
+    "native_clicks": 72.0,
+    "css_raf_canvas_visual_updates_per_second": [
+      59.557,
+      60.236
+    ],
+    "webgl_visual_updates_per_second": [
+      51.202,
+      53.571
+    ],
+    "maximum_visual_gap_ms": 43.241,
+    "freezes_over_250ms": false,
+    "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+    "renderer_backend": "software",
+    "comparison_note": "The unchanged fixture now animates WebGL, absent from the earlier worker. No identical-workload speedup or browser ranking is inferred."
+  },
+  "idle": {
+    "seconds": 2,
+    "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+    "fixture_identical": true,
+    "before_main_thread_voluntary_context_switches": 124,
+    "after_main_thread_voluntary_context_switches": 8,
+    "cpu_ticks_before": 0,
+    "cpu_ticks_after": 0,
+    "ticks_per_second": 100,
+    "scope": "Worker main-thread context switches only; CPU samples below 10 ms resolution. Host load differs; no quantified CPU speedup inferred."
+  },
+  "media": {
+    "test_audio_sink": "fakesink_explicit",
+    "video_distinct_frames": 24,
+    "mixed_video_distinct_frames": 24,
+    "html_default_output_isolation": "PASS",
+    "webaudio_default_output_isolation": "PASS",
+    "physical_audibility_verified": false
+  },
+  "hardware": {
+    "physical_gpu_verified": false,
+    "observed_renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+    "webgl_compiled_and_tested": true,
+    "zero_copy_presentation": false,
+    "hardware_video_decoding_verified": false
+  },
+  "limits": [
+    "MediaSource/SourceBuffer and adaptive YouTube playback remain unsupported.",
+    "Web Animations API remains disabled/incomplete; WebGPU, DRM/EME, capture/WebRTC and MediaElementAudioSource routing remain unavailable.",
+    "Pointer capture outside the viewport remains incomplete in Servo hit-test routing.",
+    "Physical GPU and audio outputs are inaccessible in this environment; explicit fake audio validates decoding/PCM, not audibility.",
+    "Web Audio backpressure stalls its audio clock near 40 ms when no device can consume PCM; JavaScript and close remain responsive.",
+    "Presentation/video still transfer pixels through CPU memory."
+  ],
+  "vendor_patch": {
+    "result": "PASS",
+    "action": "write",
+    "authenticated_archives": 6,
+    "source_files": 1022,
+    "modified_files": 29,
+    "patch_bytes": 152464,
+    "patch_sha256": "023c8913241d2d06552128bd647f0b774c7bb9fad7f58c6f21019386d5065290",
+    "roundtrip": "byte-for-byte",
+    "changed": [
+      "servo-net/fetch/methods.rs",
+      "servo-net/http_loader.rs",
+      "servo-net/request_interceptor.rs",
+      "servo-config/prefs.rs",
+      "servo-script/dom/audio/audiocontext.rs",
+      "servo-script/dom/audio/baseaudiocontext.rs",
+      "servo-script/dom/document/document.rs",
+      "servo-script/dom/document/document_event_handler.rs",
+      "servo-script/dom/form/validation.rs",
+      "servo-script/dom/html/embedded_content/htmlmediaelement.rs",
+      "servo-script/dom/html/form_controls/htmlformelement.rs",
+      "servo-script/dom/html/form_controls/htmlinputelement.rs",
+      "servo-script/dom/navigator/navigator.rs",
+      "servo-script/dom/performance/performance.rs",
+      "servo-script/dom/security/csp.rs",
+      "servo-script/dom/testing/servotestutils.rs",
+      "servo-script/dom/window/window.rs",
+      "servo-script/event_loop/script_thread.rs",
+      "servo-script/runtime/script_runtime.rs",
+      "servo-storage/cache_storage.rs",
+      "servo-storage/client_storage.rs",
+      "servo-storage/webstorage/engines/sqlite.rs",
+      "servo-storage/webstorage/mod.rs",
+      "servo/Cargo.toml",
+      "servo/servo.rs",
+      "servo/servo_delegate.rs",
+      "servo/site_data_manager.rs",
+      "servo/webview_delegate.rs",
+      "servo-paint-api/rendering_context.rs"
+    ]
+  },
+  "cleanup": {
+    "workspace_before_bytes": 4721991680,
+    "workspace_after_bytes": 1395191808,
+    "workspace_freed_bytes": 3326799872,
+    "temporary_native_target_removed": true,
+    "temporary_native_target_freed_bytes": 3507380224,
+    "optimized_binaries_retained": true
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "collection": "GENEZ-Capitales",
+  "sources": [
+    {
+      "path": "favicon.svg",
+      "bytes": 649,
+      "sha256": "9d26ba85e9d98221268543ed3504c812ceea1106da51964d0f79aee77875ef3e",
+      "original": "Favicons/favicon.svg"
+    },
+    {
+      "path": "icon-black.png",
+      "bytes": 3492,
+      "sha256": "6af17f13c80eafdb04f7a315931ba5f768221ca36939d0db38e37e8061ed48ca",
+      "original": "Favicons/noir/genez-128.png"
+    },
+    {
+      "path": "icon-white.png",
+      "bytes": 3768,
+      "sha256": "e2702809fa74d17edab34e29cd331d89ba0ee3af21a53579f4f9f5c4bc7aa91c",
+      "original": "Favicons/blanc/genez-128.png"
+    },
+    {
+      "path": "symbol-black.svg",
+      "bytes": 570,
+      "sha256": "d062a6a2831ac05404165baa90c9780db8a0b5568920f3f070c01b9c604e3c85",
+      "original": "Symbole/GENEZ-symbole-noir.svg"
+    },
+    {
+      "path": "symbol-white.svg",
+      "bytes": 570,
+      "sha256": "077d0ab14bdc4bfeb60f84cad781ee2628c0fb22d13bca67374f9e69cf37c4f8",
+      "original": "Symbole/GENEZ-symbole-blanc.svg"
+    },
+    {
+      "path": "wordmark-black.svg",
+      "bytes": 964,
+      "sha256": "f75cfde7c00a1100dbd7eb433f38bdb93191cffc15c45889abd65f2bd8746a0b",
+      "original": "Lettrage/GENEZ-texte-noir.svg"
+    },
+    {
+      "path": "wordmark-white.svg",
+      "bytes": 964,
+      "sha256": "ffacc787b56793bd2d519e5cd9cf2f03b91c9a45d74fb4cb489414ea61fe6851",
+      "original": "Lettrage/GENEZ-texte-blanc.svg"
+    },
+    {
+      "path": "signature-black.svg",
+      "bytes": 1391,
+      "sha256": "d32693025e93577330ed1cd258a83662be7a009ec9f2ccc1711b737b1910f67f",
+      "original": "Signature/GENEZ-noir.svg"
+    },
+    {
+      "path": "signature-white.svg",
+      "bytes": 1391,
+      "sha256": "0895bc8deff62e53cc07cff50653990217a41b1a46b9573169319e079b68393d",
+      "original": "Signature/GENEZ-blanc.svg"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "symbol-mask.png",
+      "bytes": 7687,
+      "sha256": "40be0830278f227e3789bc2d414429b9fffc10a9893c082d4758572eea7c498c",
+      "width": 384,
+      "height": 384,
+      "source": "symbol-black.svg",
+      "viewBox": [
+        0,
+        0,
+        1024,
+        1024
+      ]
+    },
+    {
+      "path": "wordmark-mask.png",
+      "bytes": 5541,
+      "sha256": "25718d30b4a2f340da471df8a886fd882f20b026ea5ac79bb953230f55bacae9",
+      "width": 800,
+      "height": 192,
+      "source": "wordmark-black.svg",
+      "viewBox": [
+        0,
+        0,
+        600,
+        144
+      ]
+    }
+  ],
+  "renderer": "librsvg 2.61.3"
+}

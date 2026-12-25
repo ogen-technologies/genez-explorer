@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Genez Explorer
+GenericName=Web Browser
+GenericName[fr]=Navigateur Web
+Comment=Browse with a separate network route for each tab
+Comment[fr]=Choisir une route réseau pour chaque onglet
+Keywords=Internet;Browser;Web;Servo;Proxy;VPN;
+Keywords[fr]=Internet;Navigateur;Web;Servo;Proxy;VPN;
+Exec=genez-explorer
+TryExec=genez-explorer
+Icon=genez-explorer
+Terminal=false
+Categories=Network;WebBrowser;
+StartupWMClass=genez-explorer

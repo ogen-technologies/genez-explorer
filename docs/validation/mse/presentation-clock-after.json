@@ -1,0 +1,296 @@
+{
+  "result": "PASS",
+  "scope": "Observe real decoded PCM and video from separate native MSE SourceBuffers.\n\nThis isolated GStreamer/GI probe exercises the same patched source, decodebin3,\nshared clock and bounded appsinks as the Rust backend. PCM is observed only in\nthis test process; no sample data is added to the browser or page protocol.\nIt establishes decoding and synchronized clock progression, not audibility.\n",
+  "gstreamer": "GStreamer 1.28.2",
+  "library_abi": 1,
+  "library": {
+    "path": ".tooling/servo-sysroot/usr/lib/x86_64-linux-gnu/libgstmse-genez-1.0.so.0",
+    "bytes": 199032,
+    "sha256": "5b1666a64dbbef303e9e70744e4c0f90ae00d7e474c156bfd2df98f4373be703",
+    "identification": "Address of verified marker inside /proc/self/maps; matching file inode"
+  },
+  "network_allowed": false,
+  "physical_audibility_verified": false,
+  "audio_sink": "fakesink",
+  "seek_eos_timeline": [
+    {
+      "wall": 0.0,
+      "position": 0.000405851,
+      "source_position": 0.000422212,
+      "ready": 1,
+      "eos": false,
+      "seeked": false
+    },
+    {
+      "wall": 0.103,
+      "position": 0.102998165,
+      "source_position": 0.10301504,
+      "ready": 1,
+      "eos": false,
+      "seeked": false
+    },
+    {
+      "wall": 0.205,
+      "position": 0.205500038,
+      "source_position": 0.205520466,
+      "ready": 1,
+      "eos": false,
+      "seeked": false
+    },
+    {
+      "wall": 0.308,
+      "position": 0.308071813,
+      "source_position": 0.308099325,
+      "ready": 1,
+      "eos": false,
+      "seeked": false
+    },
+    {
+      "wall": 0.411,
+      "position": 0.411551326,
+      "source_position": 0.411568728,
+      "ready": 1,
+      "eos": false,
+      "seeked": false
+    },
+    {
+      "wall": 0.514,
+      "position": 0.514433219,
+      "source_position": 0.514465771,
+      "ready": 1,
+      "eos": false,
+      "seeked": false
+    },
+    {
+      "wall": 0.618,
+      "position": 0.61843396,
+      "source_position": 0.618459916,
+      "ready": 1,
+      "eos": false,
+      "seeked": false
+    },
+    {
+      "wall": 0.725,
+      "position": 3.020784276,
+      "source_position": 3.020799747,
+      "ready": 1,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 0.829,
+      "position": 3.124417787,
+      "source_position": 3.124435411,
+      "ready": 1,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 0.933,
+      "position": 3.228496311,
+      "source_position": 3.228521147,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 1.036,
+      "position": 3.331370561,
+      "source_position": 3.331387042,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 1.139,
+      "position": 3.434370313,
+      "source_position": 3.434391411,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 1.242,
+      "position": 3.537216116,
+      "source_position": 3.537234527,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 1.344,
+      "position": 3.639718619,
+      "source_position": 3.639736934,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 1.448,
+      "position": 3.743097474,
+      "source_position": 3.74311539,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 1.551,
+      "position": 3.846078197,
+      "source_position": 3.846095989,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 1.653,
+      "position": 3.948583374,
+      "source_position": 3.948604833,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 1.756,
+      "position": 4.051685269,
+      "source_position": 4.051707947,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 1.859,
+      "position": 4.154907175,
+      "source_position": 4.154925135,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 1.962,
+      "position": 4.257460986,
+      "source_position": 4.257479511,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 2.065,
+      "position": 4.360438167,
+      "source_position": 4.360455947,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 2.168,
+      "position": 4.46350089,
+      "source_position": 4.463516758,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 2.273,
+      "position": 4.568737287,
+      "source_position": 4.568769632,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 2.377,
+      "position": 4.672563697,
+      "source_position": 4.672581265,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 2.479,
+      "position": 4.774924176,
+      "source_position": 4.774944293,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 2.582,
+      "position": 4.877257153,
+      "source_position": 4.877277971,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    },
+    {
+      "wall": 2.684,
+      "position": 4.979796366,
+      "source_position": 4.979816624,
+      "ready": 4,
+      "eos": false,
+      "seeked": true
+    }
+  ],
+  "eos_after_seek": true,
+  "links": [
+    {
+      "source": "src_0",
+      "target": "sink",
+      "result": "0",
+      "ok": true
+    },
+    {
+      "source": "src_1",
+      "target": "sink_0",
+      "result": "0",
+      "ok": true
+    }
+  ],
+  "tracks": {
+    "audio": 1,
+    "video": 1
+  },
+  "media_ready_state": 4,
+  "pcm": {
+    "samples": 129288,
+    "peak": 0.020660400390625,
+    "rms": 0.014127596121572003,
+    "channels": [
+      1
+    ],
+    "sample_rates": [
+      48000
+    ]
+  },
+  "distinct_video_frames": 34,
+  "clock_start": 0.001137915,
+  "clock_end": 5.000333333,
+  "fixtures": {
+    "video": {
+      "bytes": 16439,
+      "sha256": "ee394e3ff84493ff14c94496030d30a01ed957e44bf36171b06b94c8da6fb430"
+    },
+    "audio": {
+      "bytes": 42887,
+      "sha256": "5af5851202db69401738de22ef1d55a67e309e2cd59b118774ebc180d3d920d5"
+    }
+  },
+  "teardown_seconds": 0.205071,
+  "clean_teardown": true,
+  "presentation_clock_regression": {
+    "result": "PASS",
+    "native_eos_received": true,
+    "ready_states_between_4_and_4_95_seconds": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "max_source_minus_presentation_seconds": 3.25519999999635e-05,
+    "interpretation": "Position follows the parent sink presentation clock; ready=4 stays stable through the buffered tail and real EOS is received."
+  }
+}

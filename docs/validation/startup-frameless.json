@@ -1,0 +1,74 @@
+{
+  "date": "2026-10-18",
+  "scope": "Frameless profile launcher; existing Graphite palette and logo retained",
+  "reference": {
+    "path": "~/Downloads/rendy.png",
+    "available": false,
+    "visual_matching": "Pending the missing image; no reference theme reproduced or inferred"
+  },
+  "window": {
+    "system_decorations": false,
+    "initial_size": [
+      660,
+      760
+    ],
+    "minimum_size": [
+      480,
+      520
+    ],
+    "controls_target_points": 44,
+    "header": "Bonjour",
+    "brand": "Genez, smaller secondary label",
+    "native_gestures": [
+      "Move on current primary press",
+      "Double-click maximize/restore",
+      "Resize on all eight edges/corners"
+    ],
+    "profile_restart": "Returns undecorated and exits fullscreen/maximized state"
+  },
+  "checks": {
+    "desktop_tests": {
+      "passed": 118,
+      "failed": 0,
+      "ignored": 3,
+      "profile": "browser",
+      "offline": true
+    },
+    "build": "Optimized desktop binary installed atomically",
+    "assets": "6 font instances, 37 retained sources and SVG/logo provenance verified",
+    "smoke": "Installed internal renderer: 5 views, 29930 vertices, 240 HTML/CSS commands",
+    "cleanup": "2.73 GiB to 1.39 GiB; installed binary hashes unchanged"
+  },
+  "interaction_regressions": [
+    "First click immediately after normal resize release",
+    "First click after PointerGone or WindowFocused(false) without button release",
+    "Window controls usable while profile service is busy",
+    "No accidental profile launch on resize release",
+    "Footer actions and header remain reachable at minimum dimensions",
+    "Header and controls checked at 1x, 1.25x and 2x density"
+  ],
+  "captures": [
+    "startup-frameless/launcher.png",
+    "startup-frameless/launcher-small.png"
+  ],
+  "binaries": {
+    "target/debug/genez": {
+      "bytes": 28925120,
+      "sha256": "d51eee361749a4e2ee5eea624f5312fcbe3125633ae8f3a8115d8111bb6d9801"
+    },
+    "target/debug/genez-inspect": {
+      "bytes": 17294520,
+      "sha256": "58e36b40292c4e5c6f593e4aa75c9f386083cd8d92137497c5d5b6b481d4e5a8"
+    },
+    ".tooling/servo-target/debug/genez-servo": {
+      "bytes": 125287736,
+      "sha256": "b3168432afcd8f82bf9ae578a9f793c5e1b79d64240bb0265bd345fd77558b8e"
+    }
+  },
+  "limits": [
+    "Captures use local UI fixtures without reading user profiles",
+    "Native compositor move/resize not exercised interactively under X11 or Wayland",
+    "Servo and CLI unchanged and not rebuilt",
+    "No GPU, audio or network performance claim"
+  ]
+}

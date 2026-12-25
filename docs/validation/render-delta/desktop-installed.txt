@@ -1,0 +1,1 @@
+Interface Servo vérifiée : 5 vues, 29956 sommets tessellés, 2 images réelles présentées, 1264×772 pixels, deux clics DOM : compteur=2.

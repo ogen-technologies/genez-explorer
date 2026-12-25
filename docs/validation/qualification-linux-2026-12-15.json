@@ -1,0 +1,124 @@
+{
+  "version": "0.1.0",
+  "target": {
+    "os": "ubuntu",
+    "version": "26.04",
+    "arch": "x86_64",
+    "kernel": "7.0.0-48-generic"
+  },
+  "contract": "GZ/3/3/production",
+  "qualification": "f9b448570db43db735a3446ab0c3bf907f5a7ec34dbc5f4ec6a050790ca1609e",
+  "executables_sha256": {
+    "genez": "5ef34991e2998df559d6b75a8b667a4ffadd71fe4d9e49f2eb1da31500ef087e",
+    "genez-inspect": "d4c3b66a47c00780e299864672580945fcc54f485809da62ceff0facbb577b8e",
+    "genez-servo": "35eb505028501eda4374f398966f4026d9f08e8600eff1f8bb11e02e73eaae34"
+  },
+  "diagnostic": {
+    "drm_present": true,
+    "error_kind": null,
+    "failed_role": null,
+    "message": "Confinement Linux confirmé",
+    "navigation": true,
+    "policy": 3,
+    "production": true,
+    "protection": "Active",
+    "protocol": 3,
+    "sound_present": true,
+    "version": "0.1.0"
+  },
+  "status": {
+    "inventory": "PASS",
+    "targeted": "PASS",
+    "audit": "PASS",
+    "regression": "PASS",
+    "production": "BLOCKED"
+  },
+  "pending": [
+    "endurance-dedicated",
+    "endurance-integrated",
+    "endurance-software",
+    "hardware-dedicated",
+    "hardware-integrated",
+    "hardware-software",
+    "review"
+  ],
+  "regression": {
+    "steps": 72,
+    "rust_harness_counts": {
+      "test-host": 563,
+      "test-cypher": 35,
+      "servo-contracts": 39,
+      "servo-runtime": 71,
+      "servo-media": 17,
+      "ignored": 25,
+      "optimized": 4
+    },
+    "cors_repetitions": 30,
+    "servo_smoke_scripts": 21,
+    "native_transform_stages": 8,
+    "baseline_binary_sha256": "106ee257adcde8e34ab00e777b1ad225f72f4435f374070ce315744f3ac5b812",
+    "offscreen_clicks": [
+      {
+        "viewport": [
+          960,
+          640
+        ],
+        "clicks_sent": 100,
+        "clicks_validated_in_texture": 100,
+        "physical_gpu_upload_measured": false
+      },
+      {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "clicks_sent": 100,
+        "clicks_validated_in_texture": 100,
+        "physical_gpu_upload_measured": false
+      }
+    ],
+    "native_pointer_checks": 78
+  },
+  "audit": {
+    "steps": 13,
+    "rustsec_db": "e38d1f9528843c0beafa140dfd9f646e74728dec",
+    "resolutions": {
+      "audit-browser": {
+        "vulnerabilities": 0,
+        "warnings": {
+          "unmaintained": 7
+        }
+      },
+      "audit-servo": {
+        "vulnerabilities": 0,
+        "warnings": {
+          "unmaintained": 8
+        }
+      },
+      "audit-cypher": {
+        "vulnerabilities": 0,
+        "warnings": {}
+      }
+    }
+  },
+  "source_reports": {
+    "inventory": "inventory-hoztl3kh",
+    "targeted": "targeted-aze78860",
+    "audit": "audit-6n1zmsa4",
+    "regression": "regression-b5jotpf3",
+    "production": "production-a5geagd0"
+  },
+  "restricted_diagnostic": {
+    "drm_present": false,
+    "error_kind": "PermissionDenied",
+    "failed_role": "script",
+    "message": "Initialisation impossible. Vérifiez le moteur Servo, les sockets Unix, Landlock ABI 6 et seccomp.",
+    "navigation": false,
+    "policy": 3,
+    "production": true,
+    "protection": "Unavailable",
+    "protocol": 3,
+    "sound_present": false,
+    "version": "0.1.0"
+  }
+}

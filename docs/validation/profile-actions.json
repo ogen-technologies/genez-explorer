@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "date": "2026-10-19",
+  "status": "validated and installed",
+  "scope": "Centered startup busy states and confirmed deletion of unlocked inactive profiles",
+  "loading": {
+    "component": "One spinner (28 points), 12-point gap and measured status centered together in the reserved body viewport, outside disabled actions.",
+    "operations": [
+      "initial catalog load",
+      "create",
+      "unlock",
+      "save",
+      "protect",
+      "start",
+      "delete"
+    ],
+    "native_window_controls": "remain enabled",
+    "create_unlock_result": "return to selection without automatic launch"
+  },
+  "deletion": {
+    "entry": "Bottom of shared profile settings, startup launcher and integrated panel",
+    "confirmation": "In place; registered name and default successor; initial focus on Annuler; stable ProfileId target.",
+    "cancellation": "Annuler, back and Escape preserve the edited draft.",
+    "refusals": [
+      "locked profile",
+      "active profile or competing lease",
+      "last remaining profile",
+      "unknown profile"
+    ],
+    "successor": "First remaining profile in the existing catalog order when deleting the default.",
+    "storage": "Authenticated XGEN catalog replaced before session cleanup, preserves sealed bytes of other profiles; exact authenticated readback after ambiguous atomic-write failure.",
+    "committed_cleanup_failure": "Typed success with refreshed catalog and visible warning; cached zeroizing key removed.",
+    "locks": "Preserves directory and lock inode; never follows session symlinks."
+  },
+  "checks": {
+    "command": "CARGO_BUILD_JOBS=2 GENEZ_PROFILES_CAPTURE_DIR=/tmp/genez-profile-actions sh scripts/dev-local.sh test --profile browser --offline --locked -p genez-infrastructure -p genez-desktop -- --test-threads=1",
+    "desktop": {
+      "passed": 184,
+      "failed": 0,
+      "ignored": 3
+    },
+    "infrastructure": {
+      "passed": 105,
+      "failed": 0,
+      "ignored": 2
+    },
+    "native_fonts_integration": {
+      "passed": 0,
+      "failed": 0,
+      "ignored": 1
+    },
+    "launcher_sizes": [
+      [
+        340,
+        560
+      ],
+      [
+        363,
+        684
+      ],
+      [
+        480,
+        520
+      ],
+      [
+        660,
+        760
+      ]
+    ],
+    "integrated_confirmation_sizes": [
+      [
+        320,
+        520
+      ],
+      [
+        540,
+        620
+      ]
+    ],
+    "fault_cases": [
+      "failure before catalog replacement preserves session/key",
+      "lost write acknowledgement verified against actual authenticated catalog",
+      "inauthentic readback refuses cleanup",
+      "session symlink returns committed warning and preserves external file",
+      "competing store lease preserves lock inode",
+      "active browser continues with working checkpoints after deleting a different profile"
+    ],
+    "format": "cargo fmt --all -- --check and git diff --check passed",
+    "build": {
+      "command": "CARGO_BUILD_JOBS=2 sh scripts/dev-local.sh build --profile browser --offline --locked -p genez-desktop --bin genez",
+      "result": "passed without warnings after explicit f32 literals",
+      "install": "Atomic staged replacement of target/debug/genez, optimized browser profile, stripped."
+    },
+    "runtime_smoke": {
+      "command": "GENEZ_AUDIO_SINK=fakesink GENEZ_SERVO_RENDERER=software LIBGL_ALWAYS_SOFTWARE=1 ./target/debug/genez --servo --smoke-test",
+      "before_cleanup": "Interface Servo vérifiée : 5 vues, 29940 sommets tessellés, 2 images réelles présentées, 1264×772 pixels, deux clics DOM : compteur=2.",
+      "after_cleanup": "Interface Servo vérifiée : 5 vues, 29940 sommets tessellés, 2 images réelles présentées, 1264×772 pixels, deux clics DOM : compteur=2."
+    }
+  },
+  "artifacts": {
+    "target/debug/genez": {
+      "sha256": "cf32f34ea7a7485361b85a06dc3b48bb7750858d41c20dcd4f0cc915b1307f94",
+      "previous_sha256": "e4a0806bfedc86b841ff0b4b34ef7610ae81a7422cd30292e7179e5dcd47f37c",
+      "changed": true
+    },
+    "target/debug/genez-inspect": {
+      "sha256": "011f04321406b035f23ebbe1fcf08ab9c89585d36d244e882c0fe0ab801c25ad",
+      "previous_sha256": "011f04321406b035f23ebbe1fcf08ab9c89585d36d244e882c0fe0ab801c25ad",
+      "changed": false
+    },
+    ".tooling/servo-target/debug/genez-servo": {
+      "sha256": "7c2ee14d07f788cd5df4e3b8a653eee84dc7f6546c320adabc248353a4a823af",
+      "previous_sha256": "7c2ee14d07f788cd5df4e3b8a653eee84dc7f6546c320adabc248353a4a823af",
+      "changed": false
+    },
+    ".tooling/servo-sysroot/usr/lib/x86_64-linux-gnu/libgstmse-genez-1.0.so.0": {
+      "sha256": "5b1666a64dbbef303e9e70744e4c0f90ae00d7e474c156bfd2df98f4373be703",
+      "previous_sha256": "5b1666a64dbbef303e9e70744e4c0f90ae00d7e474c156bfd2df98f4373be703",
+      "changed": false
+    }
+  },
+  "cleanup": {
+    "before_gib": 2.87,
+    "after_gib": 1.43,
+    "freed_gib": 1.44,
+    "retained": "Installed executables, native libraries, local toolchain and offline crate archives"
+  },
+  "captures": [
+    {
+      "path": "docs/validation/profile-actions/launcher-creating-363x684.png",
+      "size": [
+        363,
+        684
+      ],
+      "sha256": "91eefd32fbb566d6a07556bf97aa96b5348c7f680f2f6d2bd70ad0d49cbab28d"
+    },
+    {
+      "path": "docs/validation/profile-actions/launcher-delete-340x560.png",
+      "size": [
+        340,
+        560
+      ],
+      "sha256": "7e5d859d5070666a9988785bfce84f4c8abda8fa9f3e5c589dfbc6c2676679b8"
+    },
+    {
+      "path": "docs/validation/profile-actions/launcher-delete-363x684.png",
+      "size": [
+        363,
+        684
+      ],
+      "sha256": "ee2746a9f03c3c9a1bffa9a2c2b398b4a3afde5731c64c5d4983f9c830b73acd"
+    },
+    {
+      "path": "docs/validation/profile-actions/launcher-unlocking-340x560.png",
+      "size": [
+        340,
+        560
+      ],
+      "sha256": "ba9a8aa25c1887b3389d6c54c70c511ab214b430b2ba31a141824f2d28a13d2b"
+    },
+    {
+      "path": "docs/validation/profile-actions/launcher-unlocking-363x684.png",
+      "size": [
+        363,
+        684
+      ],
+      "sha256": "0a89274b4a721a38e424edae13e8d6ff379cb770dd2bb17440b1689aeae97575"
+    },
+    {
+      "path": "docs/validation/profile-actions/profile-panel-delete-320x520.png",
+      "size": [
+        320,
+        520
+      ],
+      "sha256": "c24f3e62cb0fd7ee1b057fbccb7a749aa894d80d01af7c73258b6d0a6a4faf6d"
+    }
+  ],
+  "limitations": [
+    "UI captures use real egui meshes with local fixture profiles, not an interactive Ubuntu compositor session.",
+    "All deletion tests use temporary directories; no actual user profile was deleted.",
+    "Runtime smoke uses software rendering and simulated audio; no new GPU, online YouTube or physical audio validation.",
+    "Servo and the native MSE library were not rebuilt; their hashes and the CLI hash are unchanged."
+  ],
+  "logs": ".tooling/validation/profile-actions-*.log"
+}

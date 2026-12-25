@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "scope": "Native logo, default Servo compatibility User-Agent and Linux Arial substitution",
+  "desktop": "target/debug/genez",
+  "desktop_sha256": "5227b7ddd9a503e06c1cec5bd79ba0909b67cab972f2c4e7912deb2948b9da86",
+  "native_engine": ".tooling/servo-target/debug/genez-servo",
+  "native_engine_sha256": "f19309001b2d5b81e846ce61bf3d37b7bb8ccaf8f724f9ac31aa7cac7e204f39",
+  "native_engine_rebuilt": false,
+  "logo": {
+    "path": "apps/genez-desktop/assets/brand/genez-logo.png",
+    "sha256": "c3e7cb741336643e57ad3da6508713e09d7702cac26717a05f77a98f3f1707d9",
+    "original_dimensions": [
+      1278,
+      1230
+    ],
+    "source": "user original, moved without editing",
+    "ui_texture": [
+      256,
+      246
+    ],
+    "native_icon": [
+      128,
+      128
+    ],
+    "decode": "OnceLock per process",
+    "upload": "once per egui context with linear mipmaps"
+  },
+  "tests": {
+    "desktop_passed": 46,
+    "domain_passed": 27,
+    "infrastructure_passed": 47,
+    "explicit_native_font_integration_passed": 1,
+    "distinct_passed": 121,
+    "remaining_ignored": 2,
+    "repeated_branding_tests_not_counted_twice": true
+  },
+  "fonts": {
+    "before": "docs/validation/rendering-native-probe.json",
+    "after": "docs/validation/rendering-fonts-after.json",
+    "regular_width_before": 415,
+    "regular_width_after": 401,
+    "equivalent": "Liberation Sans",
+    "variants": [
+      "normal",
+      "bold",
+      "italic",
+      "bold italic"
+    ],
+    "generic_fonts_preserved": true,
+    "original_css_preserved": true,
+    "system_fonts_modified": false,
+    "preparation": "bounded queries on first page worker, shared Arc/OnceLock and private TempDir"
+  },
+  "captures": {
+    "limits": "External Servo pixels; no Internet or interactive desktop validation",
+    "page_frame_source": "docs/validation/minimal/source",
+    "page_pixels_resized_or_restyled": false,
+    "renderer": "real egui shell and CPU mesh export",
+    "uniform_test_fixtures_exported_as_sites": false,
+    "visible_site_pixels_compared": 12272403,
+    "visible_site_pixels_identical": true,
+    "captures_generated_count": 16,
+    "retained_captures": [
+      {
+        "path": "minimal-navigation-1519x902.png",
+        "sha256": "24e4c8aa27e6725bb65f4ac0a4296e8fae8f242cb0923e28f9e5edfa05a26603"
+      },
+      {
+        "path": "minimal-drawer-1519x902.png",
+        "sha256": "cf7e9dae749a0c916f386a0e0a1aaf7dad11e3b65a8c292d7822563fbb578ea6"
+      }
+    ],
+    "logo_png_sha256": "c3e7cb741336643e57ad3da6508713e09d7702cac26717a05f77a98f3f1707d9",
+    "native_source_manifest": "../minimal/servo-source.json",
+    "logo_minification": "CPU export uses bilinear sampling; the native Glow backend additionally uses linear mipmaps"
+  },
+  "checks": [
+    {
+      "name": "refinement-tests",
+      "returncode": 0,
+      "elapsed_s": 20.08,
+      "log": ".tooling/validation/refinement-tests.log"
+    },
+    {
+      "name": "refinement-native-fonts",
+      "returncode": 0,
+      "elapsed_s": 109.313,
+      "log": ".tooling/validation/refinement-native-fonts.log"
+    },
+    {
+      "name": "refinement-branding-final",
+      "returncode": 0,
+      "elapsed_s": 5.424,
+      "log": ".tooling/validation/refinement-branding-final.log"
+    },
+    {
+      "name": "refinement-clippy",
+      "returncode": 0,
+      "elapsed_s": 0.818,
+      "log": ".tooling/validation/refinement-clippy.log"
+    },
+    {
+      "name": "refinement-build",
+      "returncode": 0,
+      "elapsed_s": 4.207,
+      "log": ".tooling/validation/refinement-build.log"
+    }
+  ],
+  "smokes": {
+    "internal": {
+      "status": "passed",
+      "views": 5,
+      "vertices": 31334,
+      "html_css_commands": 240
+    },
+    "servo": {
+      "status": "passed",
+      "views": 5,
+      "vertices": 33728,
+      "presented_frames": 2,
+      "viewport": [
+        1264,
+        765
+      ],
+      "dom_clicks": 2,
+      "counter": 2
+    }
+  },
+  "sources": {
+    "servo_font_selection": "https://github.com/servo/servo/blob/aac43a3f31a259f04a574f5ec4e959c943ad7cc7/components/fonts/platform/freetype/font_list.rs",
+    "fontconfig": "https://fontconfig.pages.freedesktop.org/fontconfig/fontconfig-user.html"
+  },
+  "limits": [
+    "Real engine tests use a local document and software rendering, not a Google/Firefox pixel comparison.",
+    "Both live anonymous Google requests received JavaScript verification pages; no claim that the modern Google variant is restored.",
+    "Original screenshots differ in signed-in session and AI section expansion; no Firefox cookies were imported.",
+    "No physical desktop window manager or GPU validation in this lot.",
+    "Existing limited Web APIs remain unchanged; no experimental preferences enabled."
+  ]
+}

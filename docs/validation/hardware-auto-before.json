@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "timestamp_utc": "2026-10-18T01:06:16.478491+00:00",
+  "status": "completed_before_rebuild",
+  "binary": ".tooling/servo-target/debug/genez-servo",
+  "binary_sha256": "f19309001b2d5b81e846ce61bf3d37b7bb8ccaf8f724f9ac31aa7cac7e204f39",
+  "rebuilt_native_engine": false,
+  "mode": "auto",
+  "forced_software": null,
+  "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+  "renderer_backend": "software",
+  "startup_ms": 111.16,
+  "returncode": 0,
+  "stderr": "",
+  "ready": {
+    "event": "ready",
+    "engine": "Servo",
+    "version": "0.7.0",
+    "network": "native-servo",
+    "document_bytes": true,
+    "native_network": true,
+    "native_navigation": true,
+    "raw_frames": true,
+    "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+    "renderer_backend": "software",
+    "audio_backend": "gstreamer-native",
+    "webgl": false,
+    "web_animations": false,
+    "refresh_rate_hz": 60,
+    "focus_events": true
+  },
+  "environment": {
+    "dri_device_nodes": [],
+    "sysfs_cards": [
+      {
+        "card": "card1",
+        "vendor": "0x8086",
+        "device": "0x9a60",
+        "boot_vga": "1",
+        "driver": "i915"
+      },
+      {
+        "card": "card2",
+        "vendor": "0x10de",
+        "device": "0x25a0",
+        "boot_vga": "0",
+        "driver": "nvidia"
+      }
+    ],
+    "bundled_dri_directory_exists": false
+  },
+  "source_findings": [
+    {
+      "status": "confirmed_by_source",
+      "source": "engines/genez-servo/vendor/servo-paint-api/rendering_context.rs",
+      "finding": "The previous adapter path retried high performance only when default context creation failed, even if a successful default context exposed a software GL_RENDERER.",
+      "change": "Inspect actual GL_RENDERER; retry high performance on software success or error; retain a working default on failure or software alternative; restore the chosen context as current after rejected context destruction.",
+      "validation": "Four pure unit tests added, formatted only; native rebuild and test execution delegated to parent agent."
+    },
+    {
+      "status": "confirmed_by_local_primary_source",
+      "source": ".tooling/cargo-home/registry/cache/index.crates.io-1949cf8c6b5b557f/surfman-0.14.0.crate",
+      "finding": "Mesa surfaceless Connection initializes its EGLDisplay before adapter context flags are selected. Adapter retry can therefore remain bound to the same display/driver; DRI_PRIME is a preference rather than proof of acceleration."
+    },
+    {
+      "status": "confirmed_by_source_before_parallel_runtime_edits",
+      "sources": [
+        "engines/genez-servo/src/runtime.rs",
+        "engines/genez-servo/vendor/servo-paint-api/rendering_context.rs"
+      ],
+      "finding": "SnapshotRaw performs synchronous RGBA glReadPixels and vertical row swapping on the engine owner thread. Raw transport avoids PNG/base64 but still transfers a complete CPU frame.",
+      "rgba_bytes_per_second_at_60_hz": {
+        "1463x807": 283353840,
+        "3840x2160": 1990656000
+      }
+    }
+  ],
+  "limits": [
+    "The installed binary predates this adapter correction; this report is a baseline, not a post-fix result.",
+    "No display/DRI access was granted or bypassed; sysfs enumeration does not establish permission to use a physical GPU.",
+    "No physical GPU acceleration or comparative animation speedup was validated.",
+    "Runtime, IPC pacing, and media changes are managed separately by other agents."
+  ]
+}

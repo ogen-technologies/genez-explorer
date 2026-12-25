@@ -1,0 +1,406 @@
+{
+  "recorded_at": "2026-10-18T19:52:09.002728+00:00",
+  "result": "LOCAL_MEDIA_VALIDATED_EXTERNAL_YOUTUBE_PENDING",
+  "artifacts": {
+    "desktop": {
+      "path": "target/debug/genez",
+      "bytes": 30832576,
+      "sha256": "553c5e656376a99b930ef2ca9b586cf6ba27149f6e4ce7747982e6fbf40323f0"
+    },
+    "native_worker": {
+      "path": ".tooling/servo-target/debug/genez-servo",
+      "bytes": 125479192,
+      "sha256": "33d840242582b5a77f146c2137444fc04dcc922e95795c41f88bc811f2e54615"
+    },
+    "cli": {
+      "path": "target/debug/genez-inspect",
+      "bytes": 17311648,
+      "sha256": "011f04321406b035f23ebbe1fcf08ab9c89585d36d244e882c0fe0ab801c25ad"
+    },
+    "native_mse": {
+      "path": ".tooling/servo-sysroot/usr/lib/x86_64-linux-gnu/libgstmse-genez-1.0.so.0",
+      "bytes": 199032,
+      "sha256": "5b1666a64dbbef303e9e70744e4c0f90ae00d7e474c156bfd2df98f4373be703"
+    }
+  },
+  "summary": {
+    "native_source_buffers": 2,
+    "sourcebuffer_types": [
+      "WebM VP8",
+      "WebM Opus"
+    ],
+    "fragmented_typed_view_bytes": 701,
+    "distinct_dom_video_frames": 6,
+    "decoded_pcm": {
+      "samples": 120648,
+      "peak": 0.020660400390625,
+      "rms": 0.014141867441919951,
+      "channels": [
+        1
+      ],
+      "sample_rates": [
+        48000
+      ]
+    },
+    "native_pipeline_seek_eos": {
+      "target_seconds": 3,
+      "observations": [
+        {
+          "time": 3.000180101,
+          "ready": 4
+        },
+        {
+          "time": 3.041436028,
+          "ready": 4
+        },
+        {
+          "time": 3.083268641,
+          "ready": 4
+        },
+        {
+          "time": 3.124654914,
+          "ready": 4
+        },
+        {
+          "time": 3.166982555,
+          "ready": 4
+        },
+        {
+          "time": 3.208606645,
+          "ready": 4
+        },
+        {
+          "time": 3.249820807,
+          "ready": 4
+        },
+        {
+          "time": 3.29098613,
+          "ready": 4
+        },
+        {
+          "time": 3.33203423,
+          "ready": 4
+        },
+        {
+          "time": 3.373165362,
+          "ready": 4
+        },
+        {
+          "time": 3.414284246,
+          "ready": 4
+        },
+        {
+          "time": 3.45556021,
+          "ready": 4
+        },
+        {
+          "time": 3.496797715,
+          "ready": 4
+        },
+        {
+          "time": 3.538124063,
+          "ready": 4
+        },
+        {
+          "time": 3.579558791,
+          "ready": 4
+        },
+        {
+          "time": 3.620811083,
+          "ready": 4
+        },
+        {
+          "time": 3.662071267,
+          "ready": 4
+        },
+        {
+          "time": 3.70361586,
+          "ready": 4
+        },
+        {
+          "time": 3.744954848,
+          "ready": 4
+        },
+        {
+          "time": 3.786370226,
+          "ready": 4
+        },
+        {
+          "time": 3.828140346,
+          "ready": 4
+        },
+        {
+          "time": 3.870319145,
+          "ready": 4
+        },
+        {
+          "time": 3.911986769,
+          "ready": 4
+        },
+        {
+          "time": 3.953397772,
+          "ready": 4
+        },
+        {
+          "time": 3.994406068,
+          "ready": 4
+        },
+        {
+          "time": 4.035868017,
+          "ready": 4
+        },
+        {
+          "time": 4.077223583,
+          "ready": 4
+        },
+        {
+          "time": 4.118566988,
+          "ready": 4
+        },
+        {
+          "time": 4.159744419,
+          "ready": 4
+        },
+        {
+          "time": 4.20091493,
+          "ready": 4
+        },
+        {
+          "time": 4.242428048,
+          "ready": 4
+        },
+        {
+          "time": 4.284004488,
+          "ready": 4
+        },
+        {
+          "time": 4.325962228,
+          "ready": 4
+        },
+        {
+          "time": 4.367715436,
+          "ready": 4
+        },
+        {
+          "time": 4.409027884,
+          "ready": 4
+        },
+        {
+          "time": 4.450517096,
+          "ready": 4
+        },
+        {
+          "time": 4.491417694,
+          "ready": 4
+        },
+        {
+          "time": 4.532519567,
+          "ready": 4
+        },
+        {
+          "time": 4.57359055,
+          "ready": 4
+        },
+        {
+          "time": 4.614784424,
+          "ready": 4
+        },
+        {
+          "time": 4.656109016,
+          "ready": 4
+        },
+        {
+          "time": 4.697638858,
+          "ready": 4
+        },
+        {
+          "time": 4.739062637,
+          "ready": 4
+        },
+        {
+          "time": 4.780574813,
+          "ready": 4
+        },
+        {
+          "time": 4.822171878,
+          "ready": 4
+        },
+        {
+          "time": 4.863889463,
+          "ready": 4
+        },
+        {
+          "time": 4.905150388,
+          "ready": 4
+        },
+        {
+          "time": 4.946453333,
+          "ready": 4
+        },
+        {
+          "time": 4.988137082,
+          "ready": 4
+        }
+      ],
+      "distinct_video_frames": 25,
+      "eos": true
+    },
+    "media_finished": {
+      "time": 5,
+      "ended": true,
+      "domEnded": true,
+      "paused": true
+    },
+    "api_cases": 9,
+    "c_tests": 6
+  },
+  "reports": {
+    "native": {
+      "path": "mse/native.json",
+      "result": "PASS",
+      "tested_binary_sha256": "33d840242582b5a77f146c2137444fc04dcc922e95795c41f88bc811f2e54615"
+    },
+    "native-c": {
+      "path": "mse/native-c.json",
+      "result": "PASS"
+    },
+    "pipeline": {
+      "path": "mse/pipeline.json",
+      "result": "PASS"
+    },
+    "lifecycle": {
+      "path": "mse/lifecycle.json",
+      "result": "PASS",
+      "tested_binary_sha256": "c299cedb3864702201ae2387053755eb09b34275131598b14ebb288ce2883bc2"
+    },
+    "playback-lifecycle": {
+      "path": "mse/playback-lifecycle.json",
+      "result": "PASS",
+      "tested_binary_sha256": "c299cedb3864702201ae2387053755eb09b34275131598b14ebb288ce2883bc2"
+    },
+    "progressive-audio": {
+      "path": "mse/progressive-audio.json",
+      "result": "PASS",
+      "tested_binary_sha256": "c299cedb3864702201ae2387053755eb09b34275131598b14ebb288ce2883bc2"
+    },
+    "progressive-video": {
+      "path": "mse/progressive-video.json",
+      "result": "PASS",
+      "tested_binary_sha256": "c299cedb3864702201ae2387053755eb09b34275131598b14ebb288ce2883bc2"
+    },
+    "standards": {
+      "path": "mse/standards.json",
+      "result": "PASS",
+      "tested_binary_sha256": "4d8bd88318ef642546a52ce54d503770608f0ae6ce3882a4fdd0bf7efdd52161"
+    }
+  },
+  "additional_regressions": {
+    "text_controls": {
+      "result": "PASS",
+      "checks": 50,
+      "path": "mse/text-controls",
+      "tested_binary_sha256": "4d8bd88318ef642546a52ce54d503770608f0ae6ce3882a4fdd0bf7efdd52161",
+      "scope": "Text/layout sources unchanged by subsequent media-state fixes"
+    }
+  },
+  "provenance": {
+    "servo": {
+      "result": "PASS",
+      "action": "check",
+      "authenticated_archives": 9,
+      "source_files": 2206,
+      "modified_files": 50,
+      "patch_bytes": 257618,
+      "patch_sha256": "b4430aec698359d02925007ea05a83bef70ec464c6e7c2cf762fb013f9c7b302",
+      "roundtrip": "byte-for-byte",
+      "changed": [
+        "servo-net/fetch/methods.rs",
+        "servo-net/http_loader.rs",
+        "servo-net/request_interceptor.rs",
+        "servo-config/prefs.rs",
+        "servo-script/Cargo.toml",
+        "servo-script/dom/audio/audiocontext.rs",
+        "servo-script/dom/audio/baseaudiocontext.rs",
+        "servo-script/dom/document/document.rs",
+        "servo-script/dom/document/document_event_handler.rs",
+        "servo-script/dom/element/element.rs",
+        "servo-script/dom/form/validation.rs",
+        "servo-script/dom/globalscope/globalscope.rs",
+        "servo-script/dom/html/embedded_content/htmlmediaelement.rs",
+        "servo-script/dom/html/form_controls/htmlformelement.rs",
+        "servo-script/dom/html/form_controls/htmlinputelement.rs",
+        "servo-script/dom/html/form_controls/htmltextareaelement.rs",
+        "servo-script/dom/media/mediasource.rs",
+        "servo-script/dom/media/mod.rs",
+        "servo-script/dom/media/sourcebuffer.rs",
+        "servo-script/dom/media/sourcebufferlist.rs",
+        "servo-script/dom/navigator/navigator.rs",
+        "servo-script/dom/navigator/navigatorinfo.rs",
+        "servo-script/dom/node/layout_dom.rs",
+        "servo-script/dom/performance/performance.rs",
+        "servo-script/dom/security/csp.rs",
+        "servo-script/dom/testing/servotestutils.rs",
+        "servo-script/dom/url/url.rs",
+        "servo-script/dom/window/window.rs",
+        "servo-script/dom/workers/workernavigator.rs",
+        "servo-script/event_loop/script_thread.rs",
+        "servo-script/runtime/script_runtime.rs",
+        "servo-storage/cache_storage.rs",
+        "servo-storage/client_storage.rs",
+        "servo-storage/webstorage/engines/sqlite.rs",
+        "servo-storage/webstorage/mod.rs",
+        "servo/Cargo.toml",
+        "servo/servo.rs",
+        "servo/servo_delegate.rs",
+        "servo/site_data_manager.rs",
+        "servo/webview_delegate.rs",
+        "servo-paint-api/rendering_context.rs",
+        "servo-script-bindings/codegen/Bindings.conf",
+        "servo-script-bindings/webidls/HTMLMediaElement.webidl",
+        "servo-script-bindings/webidls/MediaSource.webidl",
+        "servo-script-bindings/webidls/Navigator.webidl",
+        "servo-script-bindings/webidls/SourceBuffer.webidl",
+        "servo-script-bindings/webidls/SourceBufferList.webidl",
+        "servo-script-bindings/webidls/URL.webidl",
+        "stylo/device/servo.rs",
+        "servo-layout/layout_impl.rs"
+      ]
+    },
+    "native_mse_manifest": "../../engines/genez-servo/media-backend/native-mse/upstream.json"
+  },
+  "build": {
+    "profile": "browser",
+    "optimized": true,
+    "success": true,
+    "host_and_cli_rebuilt": false,
+    "upstream_warnings_retained": true
+  },
+  "installed_smoke": {
+    "before_cleanup": "PASS",
+    "after_cleanup": "PASS",
+    "views": 5,
+    "dom_clicks": 2,
+    "source": "Real desktop and installed native worker"
+  },
+  "cleanup": {
+    "before_gib": 5.83,
+    "after_gib": 1.43,
+    "freed_gib": 4.4,
+    "mse_build_intermediates_removed": true,
+    "executables_and_runtime_libraries_retained": true
+  },
+  "external_youtube": {
+    "result": "CONNECTION_FAILED",
+    "report": "mse/youtube.json",
+    "dns_probe": "mse/network.json",
+    "played": false,
+    "scope": "Native document connection failed; no player or video established. Separate system and Rust connector probes reported temporary DNS failure in this execution environment. Online compatibility is not established."
+  },
+  "limits": [
+    "Tests use software rendering and explicit fakesink; physical GPU/audio output is not verified.",
+    "MSE object URLs are limited to their creator GlobalScope. No DedicatedWorker MSE, changeType or EME/DRM.",
+    "Containers and codecs require installed native parsers/decoders; no complete MSE or YouTube compatibility claim.",
+    "Negative timestampOffset with sequence mode is explicitly unsupported.",
+    "Each subreport identifies its tested binary; earlier API/layout/progressive regressions predate only the final MSE terminal-position fix. The full MSE integration and desktop smoke passed on the installed final binary before and after cleanup."
+  ]
+}

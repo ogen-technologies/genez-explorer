@@ -1,0 +1,133 @@
+{
+  "binary": "/tmp/genez-profiles-servo",
+  "binary_sha256": "b3168432afcd8f82bf9ae578a9f793c5e1b79d64240bb0265bd345fd77558b8e",
+  "renderer": "software",
+  "native_bindings": true,
+  "javascript_api_overrides": false,
+  "http_requested": true,
+  "http_verified": false,
+  "cases": {
+    "defaults": {
+      "window": {
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Servo/0.7.0 Firefox/153.0 Genez/0.1",
+        "language": "en-GB",
+        "languages": [
+          "en-GB"
+        ],
+        "platform": "Linux",
+        "hardwareConcurrency": 16,
+        "frozenLanguages": true
+      },
+      "worker": {
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Servo/0.7.0 Firefox/153.0 Genez/0.1",
+        "language": "en-GB",
+        "languages": [
+          "en-GB"
+        ],
+        "platform": "Linux",
+        "hardwareConcurrency": 16,
+        "frozenLanguages": true
+      },
+      "doNotTrack": null,
+      "globalPrivacyControl": false,
+      "descriptors": {
+        "doNotTrack": {
+          "present": true,
+          "readonly": true,
+          "nativeGetter": true
+        },
+        "globalPrivacyControl": {
+          "present": true,
+          "readonly": true,
+          "nativeGetter": true
+        }
+      },
+      "windowHeaders": null,
+      "error": null
+    },
+    "configured_off": {
+      "window": {
+        "userAgent": "Genez/Identity-Smoke",
+        "language": "fr-FR",
+        "languages": [
+          "fr-FR",
+          "en-US"
+        ],
+        "platform": "Linux x86_64",
+        "hardwareConcurrency": 4,
+        "frozenLanguages": true
+      },
+      "worker": {
+        "userAgent": "Genez/Identity-Smoke",
+        "language": "fr-FR",
+        "languages": [
+          "fr-FR",
+          "en-US"
+        ],
+        "platform": "Linux x86_64",
+        "hardwareConcurrency": 4,
+        "frozenLanguages": true
+      },
+      "doNotTrack": null,
+      "globalPrivacyControl": false,
+      "descriptors": {
+        "doNotTrack": {
+          "present": true,
+          "readonly": true,
+          "nativeGetter": true
+        },
+        "globalPrivacyControl": {
+          "present": true,
+          "readonly": true,
+          "nativeGetter": true
+        }
+      },
+      "windowHeaders": null,
+      "error": null
+    },
+    "configured_on": {
+      "window": {
+        "userAgent": "Genez/Identity-Smoke",
+        "language": "fr-FR",
+        "languages": [
+          "fr-FR",
+          "en-US"
+        ],
+        "platform": "Linux x86_64",
+        "hardwareConcurrency": 4,
+        "frozenLanguages": true
+      },
+      "worker": {
+        "userAgent": "Genez/Identity-Smoke",
+        "language": "fr-FR",
+        "languages": [
+          "fr-FR",
+          "en-US"
+        ],
+        "platform": "Linux x86_64",
+        "hardwareConcurrency": 4,
+        "frozenLanguages": true
+      },
+      "doNotTrack": "1",
+      "globalPrivacyControl": true,
+      "descriptors": {
+        "doNotTrack": {
+          "present": true,
+          "readonly": true,
+          "nativeGetter": true
+        },
+        "globalPrivacyControl": {
+          "present": true,
+          "readonly": true,
+          "nativeGetter": true
+        }
+      },
+      "windowHeaders": null,
+      "error": null
+    }
+  },
+  "result": "PARTIAL",
+  "http_unavailable": "[Errno 1] Operation not permitted",
+  "installed_binary": ".tooling/servo-target/debug/genez-servo",
+  "installed_binary_sha256_matches": true
+}

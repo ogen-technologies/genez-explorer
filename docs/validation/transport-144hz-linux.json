@@ -1,0 +1,2354 @@
+{
+  "schema": 1,
+  "date": "2026-12-15",
+  "platform": "Linux x86_64 / Wayland",
+  "contract": "GZ/3/5/production",
+  "fixture": "scripts/parallax_fixture.html",
+  "fixture_sha256": "7f95b03d2a34f6e5077a365edbd9ef678d3625992ea1efdc308712ba16870df5",
+  "script_sha256": "ec98fbf0ccbde7898dbb35558e40b767039a9ae1e0901c7aec877225b4daa297",
+  "baseline": {
+    "desktop": "2786ba442a936c9c2cd0a03410f5e27af466a4728a6107d2aa8f8e2e746d2d27",
+    "servo": "e52e9534d14ddaa876e3ef22b9460d0d2140d4df340f28df9693d5f84dea1165"
+  },
+  "candidate": {
+    "desktop": "96eb03495138436c3b25f63c5d9c98021a41d121e5e5efd40f431d4effa78427",
+    "servo": "72422634eca3d7b51c79d17474a51b24fb6a0859558c8dcc36a17bff2806f139"
+  },
+  "gpu_tick": "after_swap",
+  "shared_fragment_shader": {
+    "desktop": "4eb036c85ce077936ada74358d0e8b6694eb7e5c8c260c22c26323823495dae3",
+    "servo": "0c4d15fccfd9bca8bdfdaf7675babc605fa7becefa7f39b95466a67accee0756"
+  },
+  "channel": {
+    "example": "crates/genez-gpu/examples/channel_bench.rs",
+    "cpu": 4,
+    "single_thread": true,
+    "round_trips_per_run": 50500,
+    "warmup_round_trips": 1000,
+    "batch": 500,
+    "order": [
+      "baseline",
+      "current",
+      "current",
+      "baseline",
+      "current",
+      "baseline",
+      "baseline",
+      "current"
+    ],
+    "baseline": {
+      "median_ns": [
+        7187,
+        7621,
+        7209,
+        7213
+      ],
+      "p95_ns": [
+        7557,
+        7931,
+        7867,
+        7925
+      ],
+      "median_of_medians_ns": 7211.0
+    },
+    "current": {
+      "median_ns": [
+        5093,
+        5133,
+        5112,
+        5097
+      ],
+      "p95_ns": [
+        5238,
+        5510,
+        5586,
+        5439
+      ],
+      "median_of_medians_ns": 5104.5
+    }
+  },
+  "runs": {
+    "baseline_ui_10s": {
+      "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+      "ui_renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+      "presentation": "DMA-BUF / EGL · direct",
+      "sandboxed": true,
+      "monitor": {
+        "count": 2,
+        "effective_millihertz": 144000,
+        "index": 2,
+        "mode_millihertz": 144000,
+        "size": [
+          3440,
+          1440
+        ],
+        "wayland_millihertz": 144001
+      },
+      "size": [
+        3384,
+        1352
+      ],
+      "chrome": true,
+      "pixels_verified": null,
+      "gpu_pool": 55031712,
+      "phases": {
+        "idle": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 143.9,
+          "presented_per_s": 143.9,
+          "estimated_missed_refreshes": 1,
+          "longest_single_refresh_run": 1003,
+          "single_refresh_percent": 99.931,
+          "interval_p95_ms": 6.981,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": 0.001,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 10000,
+          "presented": 1439,
+          "moves": 0,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 577,
+              "p95_us": 857,
+              "p99_us": 972,
+              "max_us": 19926
+            },
+            "IpcAndQueue": {
+              "p50_us": 172,
+              "p95_us": 361,
+              "p99_us": 411,
+              "max_us": 528
+            },
+            "Paint": {
+              "p50_us": 363,
+              "p95_us": 532,
+              "p99_us": 624,
+              "max_us": 19708
+            }
+          }
+        },
+        "move": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 141.0,
+          "presented_per_s": 141.0,
+          "estimated_missed_refreshes": 30,
+          "longest_single_refresh_run": 367,
+          "single_refresh_percent": 97.872,
+          "interval_p95_ms": 7.013,
+          "input_to_swap_p95_ms": 9.819,
+          "acquire_p95_ms": 0.009,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 10000,
+          "presented": 1410,
+          "moves": 1409,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 542,
+              "p95_us": 806,
+              "p99_us": 1021,
+              "max_us": 6691
+            },
+            "IpcAndQueue": {
+              "p50_us": 101,
+              "p95_us": 254,
+              "p99_us": 303,
+              "max_us": 356
+            },
+            "Paint": {
+              "p50_us": 385,
+              "p95_us": 615,
+              "p99_us": 798,
+              "max_us": 6529
+            }
+          }
+        },
+        "zoom": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 142.5,
+          "presented_per_s": 142.5,
+          "estimated_missed_refreshes": 15,
+          "longest_single_refresh_run": 425,
+          "single_refresh_percent": 98.947,
+          "interval_p95_ms": 7.002,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": 2.368,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 10000,
+          "presented": 1425,
+          "moves": 1,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 684,
+              "p95_us": 1097,
+              "p99_us": 5465,
+              "max_us": 6059
+            },
+            "IpcAndQueue": {
+              "p50_us": 137,
+              "p95_us": 263,
+              "p99_us": 324,
+              "max_us": 459
+            },
+            "Paint": {
+              "p50_us": 486,
+              "p95_us": 869,
+              "p99_us": 5180,
+              "max_us": 5919
+            }
+          }
+        },
+        "combined": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 142.39,
+          "presented_per_s": 142.39,
+          "estimated_missed_refreshes": 16,
+          "longest_single_refresh_run": 424,
+          "single_refresh_percent": 98.876,
+          "interval_p95_ms": 6.994,
+          "input_to_swap_p95_ms": 7.712,
+          "acquire_p95_ms": 0.166,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 10001,
+          "presented": 1424,
+          "moves": 1423,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 592,
+              "p95_us": 926,
+              "p99_us": 5462,
+              "max_us": 8153
+            },
+            "IpcAndQueue": {
+              "p50_us": 99,
+              "p95_us": 198,
+              "p99_us": 235,
+              "max_us": 325
+            },
+            "Paint": {
+              "p50_us": 440,
+              "p95_us": 776,
+              "p99_us": 5300,
+              "max_us": 7932
+            }
+          }
+        }
+      }
+    },
+    "baseline_intel_3s": {
+      "renderer": "Mesa Intel(R) UHD Graphics (TGL GT1)",
+      "ui_renderer": "Mesa Intel(R) UHD Graphics (TGL GT1)",
+      "presentation": "DMA-BUF / EGL · direct",
+      "sandboxed": true,
+      "monitor": {
+        "count": 2,
+        "effective_millihertz": 144000,
+        "index": 2,
+        "mode_millihertz": 144000,
+        "size": [
+          3440,
+          1440
+        ],
+        "wayland_millihertz": 144001
+      },
+      "size": [
+        3440,
+        1440
+      ],
+      "chrome": false,
+      "pixels_verified": true,
+      "gpu_pool": 59719488,
+      "phases": {
+        "idle": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 71.33,
+          "presented_per_s": 71.0,
+          "estimated_missed_refreshes": 220,
+          "longest_single_refresh_run": 1,
+          "single_refresh_percent": 2.804,
+          "interval_p95_ms": 20.784,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": 12.746,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 3014,
+          "presented": 214,
+          "moves": 0,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 1191,
+              "p95_us": 1473,
+              "p99_us": 1624,
+              "max_us": 1929
+            },
+            "IpcAndQueue": {
+              "p50_us": 353,
+              "p95_us": 555,
+              "p99_us": 624,
+              "max_us": 726
+            },
+            "Paint": {
+              "p50_us": 727,
+              "p95_us": 912,
+              "p99_us": 1081,
+              "max_us": 1459
+            }
+          }
+        },
+        "move": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 65.36,
+          "presented_per_s": 65.69,
+          "estimated_missed_refreshes": 237,
+          "longest_single_refresh_run": 1,
+          "single_refresh_percent": 1.515,
+          "interval_p95_ms": 20.867,
+          "input_to_swap_p95_ms": 16.109,
+          "acquire_p95_ms": 13.009,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 3014,
+          "presented": 198,
+          "moves": 197,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 1185,
+              "p95_us": 1518,
+              "p99_us": 1690,
+              "max_us": 1966
+            },
+            "IpcAndQueue": {
+              "p50_us": 310,
+              "p95_us": 555,
+              "p99_us": 677,
+              "max_us": 689
+            },
+            "Paint": {
+              "p50_us": 759,
+              "p95_us": 935,
+              "p99_us": 1074,
+              "max_us": 1562
+            }
+          }
+        },
+        "zoom": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 62.38,
+          "presented_per_s": 62.04,
+          "estimated_missed_refreshes": 246,
+          "longest_single_refresh_run": 1,
+          "single_refresh_percent": 0.535,
+          "interval_p95_ms": 20.917,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": 13.837,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 3014,
+          "presented": 187,
+          "moves": 1,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 1207,
+              "p95_us": 1485,
+              "p99_us": 17052,
+              "max_us": 17866
+            },
+            "IpcAndQueue": {
+              "p50_us": 358,
+              "p95_us": 568,
+              "p99_us": 600,
+              "max_us": 635
+            },
+            "Paint": {
+              "p50_us": 722,
+              "p95_us": 886,
+              "p99_us": 16548,
+              "max_us": 17319
+            }
+          }
+        },
+        "combined": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 63.56,
+          "presented_per_s": 63.89,
+          "estimated_missed_refreshes": 241,
+          "longest_single_refresh_run": 1,
+          "single_refresh_percent": 1.042,
+          "interval_p95_ms": 20.912,
+          "input_to_swap_p95_ms": 16.556,
+          "acquire_p95_ms": 13.589,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 3005,
+          "presented": 192,
+          "moves": 191,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 1204,
+              "p95_us": 1584,
+              "p99_us": 3797,
+              "max_us": 5212
+            },
+            "IpcAndQueue": {
+              "p50_us": 373,
+              "p95_us": 624,
+              "p99_us": 852,
+              "max_us": 935
+            },
+            "Paint": {
+              "p50_us": 726,
+              "p95_us": 914,
+              "p99_us": 3057,
+              "max_us": 4591
+            }
+          }
+        }
+      }
+    },
+    "shared_shader_ui_10s": {
+      "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+      "ui_renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+      "presentation": "DMA-BUF / EGL · direct",
+      "sandboxed": true,
+      "monitor": {
+        "count": 2,
+        "effective_millihertz": 144000,
+        "index": 2,
+        "mode_millihertz": 144000,
+        "size": [
+          3440,
+          1440
+        ],
+        "wayland_millihertz": 144001
+      },
+      "size": [
+        3384,
+        1352
+      ],
+      "chrome": true,
+      "pixels_verified": null,
+      "gpu_pool": 55031712,
+      "phases": {
+        "idle": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 143.7,
+          "presented_per_s": 143.7,
+          "estimated_missed_refreshes": 3,
+          "longest_single_refresh_run": 955,
+          "single_refresh_percent": 99.861,
+          "interval_p95_ms": 7.002,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": 0.001,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 10000,
+          "presented": 1437,
+          "moves": 0,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 559,
+              "p95_us": 790,
+              "p99_us": 909,
+              "max_us": 20318
+            },
+            "IpcAndQueue": {
+              "p50_us": 170,
+              "p95_us": 355,
+              "p99_us": 412,
+              "max_us": 527
+            },
+            "Paint": {
+              "p50_us": 352,
+              "p95_us": 488,
+              "p99_us": 580,
+              "max_us": 20002
+            }
+          }
+        },
+        "move": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 140.6,
+          "presented_per_s": 140.6,
+          "estimated_missed_refreshes": 34,
+          "longest_single_refresh_run": 261,
+          "single_refresh_percent": 97.653,
+          "interval_p95_ms": 7.018,
+          "input_to_swap_p95_ms": 9.847,
+          "acquire_p95_ms": 0.348,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 10000,
+          "presented": 1406,
+          "moves": 1404,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 567,
+              "p95_us": 828,
+              "p99_us": 1249,
+              "max_us": 6992
+            },
+            "IpcAndQueue": {
+              "p50_us": 92,
+              "p95_us": 246,
+              "p99_us": 300,
+              "max_us": 425
+            },
+            "Paint": {
+              "p50_us": 413,
+              "p95_us": 643,
+              "p99_us": 907,
+              "max_us": 6702
+            }
+          }
+        },
+        "zoom": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 142.0,
+          "presented_per_s": 142.0,
+          "estimated_missed_refreshes": 20,
+          "longest_single_refresh_run": 385,
+          "single_refresh_percent": 98.592,
+          "interval_p95_ms": 7.007,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": 3.196,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 10000,
+          "presented": 1420,
+          "moves": 1,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 642,
+              "p95_us": 1050,
+              "p99_us": 5484,
+              "max_us": 6211
+            },
+            "IpcAndQueue": {
+              "p50_us": 115,
+              "p95_us": 282,
+              "p99_us": 335,
+              "max_us": 386
+            },
+            "Paint": {
+              "p50_us": 470,
+              "p95_us": 831,
+              "p99_us": 5223,
+              "max_us": 6092
+            }
+          }
+        },
+        "combined": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 140.72,
+          "presented_per_s": 140.72,
+          "estimated_missed_refreshes": 33,
+          "longest_single_refresh_run": 193,
+          "single_refresh_percent": 97.656,
+          "interval_p95_ms": 7.024,
+          "input_to_swap_p95_ms": 9.674,
+          "acquire_p95_ms": 3.212,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 10006,
+          "presented": 1408,
+          "moves": 1407,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 618,
+              "p95_us": 1053,
+              "p99_us": 5323,
+              "max_us": 8393
+            },
+            "IpcAndQueue": {
+              "p50_us": 100,
+              "p95_us": 217,
+              "p99_us": 262,
+              "max_us": 377
+            },
+            "Paint": {
+              "p50_us": 474,
+              "p95_us": 854,
+              "p99_us": 5151,
+              "max_us": 8125
+            }
+          }
+        }
+      }
+    },
+    "shared_shader_ui_repeat_10s": {
+      "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+      "ui_renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+      "presentation": "DMA-BUF / EGL · direct",
+      "sandboxed": true,
+      "monitor": {
+        "count": 2,
+        "effective_millihertz": 144000,
+        "index": 2,
+        "mode_millihertz": 144000,
+        "size": [
+          3440,
+          1440
+        ],
+        "wayland_millihertz": 144001
+      },
+      "size": [
+        3384,
+        1352
+      ],
+      "chrome": true,
+      "pixels_verified": null,
+      "gpu_pool": 55031712,
+      "phases": {
+        "idle": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 143.8,
+          "presented_per_s": 143.8,
+          "estimated_missed_refreshes": 2,
+          "longest_single_refresh_run": 880,
+          "single_refresh_percent": 99.93,
+          "interval_p95_ms": 6.989,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": 0.001,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 10000,
+          "presented": 1438,
+          "moves": 0,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 532,
+              "p95_us": 735,
+              "p99_us": 846,
+              "max_us": 3158
+            },
+            "IpcAndQueue": {
+              "p50_us": 155,
+              "p95_us": 325,
+              "p99_us": 418,
+              "max_us": 527
+            },
+            "Paint": {
+              "p50_us": 339,
+              "p95_us": 470,
+              "p99_us": 586,
+              "max_us": 719
+            }
+          }
+        },
+        "move": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 139.32,
+          "presented_per_s": 139.32,
+          "estimated_missed_refreshes": 47,
+          "longest_single_refresh_run": 111,
+          "single_refresh_percent": 96.772,
+          "interval_p95_ms": 7.017,
+          "input_to_swap_p95_ms": 10.05,
+          "acquire_p95_ms": 0.114,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 10006,
+          "presented": 1394,
+          "moves": 1393,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 556,
+              "p95_us": 858,
+              "p99_us": 2930,
+              "max_us": 23812
+            },
+            "IpcAndQueue": {
+              "p50_us": 128,
+              "p95_us": 249,
+              "p99_us": 301,
+              "max_us": 368
+            },
+            "Paint": {
+              "p50_us": 387,
+              "p95_us": 660,
+              "p99_us": 2726,
+              "max_us": 23600
+            }
+          }
+        },
+        "zoom": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 142.2,
+          "presented_per_s": 142.2,
+          "estimated_missed_refreshes": 18,
+          "longest_single_refresh_run": 449,
+          "single_refresh_percent": 98.805,
+          "interval_p95_ms": 7.0,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": 3.198,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 10000,
+          "presented": 1422,
+          "moves": 1,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 577,
+              "p95_us": 998,
+              "p99_us": 5465,
+              "max_us": 9678
+            },
+            "IpcAndQueue": {
+              "p50_us": 110,
+              "p95_us": 258,
+              "p99_us": 311,
+              "max_us": 402
+            },
+            "Paint": {
+              "p50_us": 428,
+              "p95_us": 809,
+              "p99_us": 5329,
+              "max_us": 9444
+            }
+          }
+        },
+        "combined": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 142.01,
+          "presented_per_s": 142.01,
+          "estimated_missed_refreshes": 20,
+          "longest_single_refresh_run": 287,
+          "single_refresh_percent": 98.593,
+          "interval_p95_ms": 7.006,
+          "input_to_swap_p95_ms": 7.789,
+          "acquire_p95_ms": 3.153,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 10006,
+          "presented": 1421,
+          "moves": 1420,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 567,
+              "p95_us": 977,
+              "p99_us": 5514,
+              "max_us": 7597
+            },
+            "IpcAndQueue": {
+              "p50_us": 92,
+              "p95_us": 258,
+              "p99_us": 324,
+              "max_us": 426
+            },
+            "Paint": {
+              "p50_us": 434,
+              "p95_us": 796,
+              "p99_us": 5301,
+              "max_us": 7403
+            }
+          }
+        }
+      }
+    },
+    "shared_shader_full_10s": {
+      "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+      "ui_renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+      "presentation": "DMA-BUF / EGL · direct",
+      "sandboxed": true,
+      "monitor": {
+        "count": 2,
+        "effective_millihertz": 144000,
+        "index": 2,
+        "mode_millihertz": 144000,
+        "size": [
+          3440,
+          1440
+        ],
+        "wayland_millihertz": 144001
+      },
+      "size": [
+        3440,
+        1440
+      ],
+      "chrome": false,
+      "pixels_verified": true,
+      "gpu_pool": 59443200,
+      "phases": {
+        "idle": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 143.8,
+          "presented_per_s": 143.8,
+          "estimated_missed_refreshes": 2,
+          "longest_single_refresh_run": 1004,
+          "single_refresh_percent": 99.93,
+          "interval_p95_ms": 6.998,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": 0.001,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 10000,
+          "presented": 1438,
+          "moves": 0,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 549,
+              "p95_us": 750,
+              "p99_us": 920,
+              "max_us": 20278
+            },
+            "IpcAndQueue": {
+              "p50_us": 167,
+              "p95_us": 319,
+              "p99_us": 365,
+              "max_us": 426
+            },
+            "Paint": {
+              "p50_us": 345,
+              "p95_us": 498,
+              "p99_us": 653,
+              "max_us": 19923
+            }
+          }
+        },
+        "move": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 143.11,
+          "presented_per_s": 143.11,
+          "estimated_missed_refreshes": 9,
+          "longest_single_refresh_run": 391,
+          "single_refresh_percent": 99.372,
+          "interval_p95_ms": 7.002,
+          "input_to_swap_p95_ms": 7.306,
+          "acquire_p95_ms": 3.314,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 10006,
+          "presented": 1432,
+          "moves": 1431,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 533,
+              "p95_us": 829,
+              "p99_us": 1020,
+              "max_us": 5596
+            },
+            "IpcAndQueue": {
+              "p50_us": 93,
+              "p95_us": 250,
+              "p99_us": 317,
+              "max_us": 421
+            },
+            "Paint": {
+              "p50_us": 387,
+              "p95_us": 652,
+              "p99_us": 781,
+              "max_us": 5488
+            }
+          }
+        },
+        "zoom": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 143.21,
+          "presented_per_s": 143.21,
+          "estimated_missed_refreshes": 8,
+          "longest_single_refresh_run": 432,
+          "single_refresh_percent": 99.441,
+          "interval_p95_ms": 7.003,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": 3.345,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 9999,
+          "presented": 1432,
+          "moves": 1,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 627,
+              "p95_us": 1042,
+              "p99_us": 5726,
+              "max_us": 8973
+            },
+            "IpcAndQueue": {
+              "p50_us": 119,
+              "p95_us": 267,
+              "p99_us": 319,
+              "max_us": 351
+            },
+            "Paint": {
+              "p50_us": 443,
+              "p95_us": 842,
+              "p99_us": 5516,
+              "max_us": 8818
+            }
+          }
+        },
+        "combined": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 142.89,
+          "presented_per_s": 142.99,
+          "estimated_missed_refreshes": 11,
+          "longest_single_refresh_run": 429,
+          "single_refresh_percent": 99.231,
+          "interval_p95_ms": 6.999,
+          "input_to_swap_p95_ms": 7.565,
+          "acquire_p95_ms": 3.351,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 10001,
+          "presented": 1430,
+          "moves": 1428,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 572,
+              "p95_us": 1049,
+              "p99_us": 5687,
+              "max_us": 7863
+            },
+            "IpcAndQueue": {
+              "p50_us": 94,
+              "p95_us": 231,
+              "p99_us": 292,
+              "max_us": 346
+            },
+            "Paint": {
+              "p50_us": 429,
+              "p95_us": 829,
+              "p99_us": 5523,
+              "max_us": 7686
+            }
+          }
+        }
+      }
+    },
+    "shared_shader_intel_3s": {
+      "renderer": "Mesa Intel(R) UHD Graphics (TGL GT1)",
+      "ui_renderer": "Mesa Intel(R) UHD Graphics (TGL GT1)",
+      "presentation": "DMA-BUF / EGL · direct",
+      "sandboxed": true,
+      "monitor": {
+        "count": 2,
+        "effective_millihertz": 144000,
+        "index": 2,
+        "mode_millihertz": 144000,
+        "size": [
+          3440,
+          1440
+        ],
+        "wayland_millihertz": 144001
+      },
+      "size": [
+        3440,
+        1440
+      ],
+      "chrome": false,
+      "pixels_verified": true,
+      "gpu_pool": 59719488,
+      "phases": {
+        "idle": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 49.44,
+          "presented_per_s": 49.1,
+          "estimated_missed_refreshes": 284,
+          "longest_single_refresh_run": 0,
+          "single_refresh_percent": 0.0,
+          "interval_p95_ms": 27.757,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": 12.513,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 3014,
+          "presented": 148,
+          "moves": 0,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 1248,
+              "p95_us": 1442,
+              "p99_us": 1583,
+              "max_us": 1639
+            },
+            "IpcAndQueue": {
+              "p50_us": 449,
+              "p95_us": 615,
+              "p99_us": 679,
+              "max_us": 681
+            },
+            "Paint": {
+              "p50_us": 697,
+              "p95_us": 860,
+              "p99_us": 1071,
+              "max_us": 1280
+            }
+          }
+        },
+        "move": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 47.92,
+          "presented_per_s": 47.92,
+          "estimated_missed_refreshes": 289,
+          "longest_single_refresh_run": 0,
+          "single_refresh_percent": 0.0,
+          "interval_p95_ms": 27.802,
+          "input_to_swap_p95_ms": 21.563,
+          "acquire_p95_ms": 12.701,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 3005,
+          "presented": 144,
+          "moves": 145,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 1356,
+              "p95_us": 1605,
+              "p99_us": 1813,
+              "max_us": 1857
+            },
+            "IpcAndQueue": {
+              "p50_us": 597,
+              "p95_us": 785,
+              "p99_us": 835,
+              "max_us": 882
+            },
+            "Paint": {
+              "p50_us": 667,
+              "p95_us": 905,
+              "p99_us": 1108,
+              "max_us": 1410
+            }
+          }
+        },
+        "zoom": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 46.53,
+          "presented_per_s": 46.53,
+          "estimated_missed_refreshes": 293,
+          "longest_single_refresh_run": 0,
+          "single_refresh_percent": 0.0,
+          "interval_p95_ms": 27.772,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": 13.238,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 3009,
+          "presented": 140,
+          "moves": 1,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 1314,
+              "p95_us": 1666,
+              "p99_us": 14003,
+              "max_us": 17700
+            },
+            "IpcAndQueue": {
+              "p50_us": 440,
+              "p95_us": 604,
+              "p99_us": 654,
+              "max_us": 679
+            },
+            "Paint": {
+              "p50_us": 790,
+              "p95_us": 1100,
+              "p99_us": 13197,
+              "max_us": 16897
+            }
+          }
+        },
+        "combined": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 46.6,
+          "presented_per_s": 46.6,
+          "estimated_missed_refreshes": 293,
+          "longest_single_refresh_run": 0,
+          "single_refresh_percent": 0.0,
+          "interval_p95_ms": 27.794,
+          "input_to_swap_p95_ms": 22.392,
+          "acquire_p95_ms": 13.186,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 3004,
+          "presented": 140,
+          "moves": 140,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 1205,
+              "p95_us": 1550,
+              "p99_us": 4543,
+              "max_us": 5438
+            },
+            "IpcAndQueue": {
+              "p50_us": 441,
+              "p95_us": 657,
+              "p99_us": 736,
+              "max_us": 755
+            },
+            "Paint": {
+              "p50_us": 654,
+              "p95_us": 894,
+              "p99_us": 4131,
+              "max_us": 4893
+            }
+          }
+        }
+      }
+    },
+    "shared_shader_software_2s": {
+      "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+      "ui_renderer": "Mesa Intel(R) UHD Graphics (TGL GT1)",
+      "presentation": "CPU · canal d’images",
+      "sandboxed": true,
+      "monitor": {
+        "count": 2,
+        "effective_millihertz": 144000,
+        "index": 2,
+        "mode_millihertz": 144000,
+        "size": [
+          3440,
+          1440
+        ],
+        "wayland_millihertz": 144001
+      },
+      "size": [
+        3440,
+        1440
+      ],
+      "chrome": false,
+      "pixels_verified": true,
+      "gpu_pool": 0,
+      "phases": {
+        "idle": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 13.12,
+          "presented_per_s": 13.12,
+          "estimated_missed_refreshes": 270,
+          "longest_single_refresh_run": 0,
+          "single_refresh_percent": 0.0,
+          "interval_p95_ms": 101.699,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": null,
+          "readback_bytes": 515174400,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 2058,
+          "presented": 27,
+          "moves": 0,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 66453,
+              "p95_us": 68620,
+              "p99_us": 118995,
+              "max_us": 118995
+            },
+            "IpcAndQueue": {
+              "p50_us": 3361,
+              "p95_us": 3700,
+              "p99_us": 3729,
+              "max_us": 3729
+            },
+            "Paint": {
+              "p50_us": 58631,
+              "p95_us": 60725,
+              "p99_us": 110659,
+              "max_us": 110659
+            }
+          }
+        },
+        "move": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 5.77,
+          "presented_per_s": 5.77,
+          "estimated_missed_refreshes": 273,
+          "longest_single_refresh_run": 0,
+          "single_refresh_percent": 0.0,
+          "interval_p95_ms": 201.725,
+          "input_to_swap_p95_ms": 32.03,
+          "acquire_p95_ms": null,
+          "readback_bytes": 237772800,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence",
+            "input_to_swap"
+          ],
+          "elapsed_ms": 2079,
+          "presented": 12,
+          "moves": 23,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 170658,
+              "p95_us": 196248,
+              "p99_us": 196248,
+              "max_us": 196248
+            },
+            "IpcAndQueue": {
+              "p50_us": 3809,
+              "p95_us": 4523,
+              "p99_us": 4523,
+              "max_us": 4523
+            },
+            "Paint": {
+              "p50_us": 163818,
+              "p95_us": 188481,
+              "p99_us": 188481,
+              "max_us": 188481
+            }
+          }
+        },
+        "zoom": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 6.2,
+          "presented_per_s": 6.2,
+          "estimated_missed_refreshes": 272,
+          "longest_single_refresh_run": 0,
+          "single_refresh_percent": 0.0,
+          "interval_p95_ms": 292.383,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": null,
+          "readback_bytes": 257587200,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 1935,
+          "presented": 12,
+          "moves": 2,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 132816,
+              "p95_us": 287058,
+              "p99_us": 287058,
+              "max_us": 287058
+            },
+            "IpcAndQueue": {
+              "p50_us": 3854,
+              "p95_us": 4446,
+              "p99_us": 4446,
+              "max_us": 4446
+            },
+            "Paint": {
+              "p50_us": 125542,
+              "p95_us": 279023,
+              "p99_us": 279023,
+              "max_us": 279023
+            }
+          }
+        },
+        "combined": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 5.16,
+          "presented_per_s": 5.16,
+          "estimated_missed_refreshes": 287,
+          "longest_single_refresh_run": 0,
+          "single_refresh_percent": 0.0,
+          "interval_p95_ms": 236.076,
+          "input_to_swap_p95_ms": 30.47,
+          "acquire_p95_ms": null,
+          "readback_bytes": 198144000,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence",
+            "input_to_swap"
+          ],
+          "elapsed_ms": 2132,
+          "presented": 11,
+          "moves": 21,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 199741,
+              "p95_us": 219357,
+              "p99_us": 219357,
+              "max_us": 219357
+            },
+            "IpcAndQueue": {
+              "p50_us": 3734,
+              "p95_us": 4665,
+              "p99_us": 4665,
+              "max_us": 4665
+            },
+            "Paint": {
+              "p50_us": 191675,
+              "p95_us": 210872,
+              "p99_us": 210872,
+              "max_us": 210872
+            }
+          }
+        }
+      }
+    },
+    "candidate_ui_10s": {
+      "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+      "ui_renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+      "presentation": "DMA-BUF / EGL · direct",
+      "sandboxed": true,
+      "monitor": {
+        "count": 2,
+        "effective_millihertz": 144000,
+        "index": 2,
+        "mode_millihertz": 144000,
+        "size": [
+          3440,
+          1440
+        ],
+        "wayland_millihertz": 144001
+      },
+      "size": [
+        3384,
+        1352
+      ],
+      "chrome": true,
+      "pixels_verified": null,
+      "gpu_pool": 55031712,
+      "phases": {
+        "idle": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 143.7,
+          "presented_per_s": 143.7,
+          "estimated_missed_refreshes": 3,
+          "longest_single_refresh_run": 794,
+          "single_refresh_percent": 99.861,
+          "interval_p95_ms": 7.003,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": 0.001,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 10007,
+          "presented": 1438,
+          "moves": 0,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 624,
+              "p95_us": 874,
+              "p99_us": 1023,
+              "max_us": 20676
+            },
+            "IpcAndQueue": {
+              "p50_us": 196,
+              "p95_us": 408,
+              "p99_us": 451,
+              "max_us": 519
+            },
+            "Paint": {
+              "p50_us": 360,
+              "p95_us": 580,
+              "p99_us": 693,
+              "max_us": 20393
+            }
+          }
+        },
+        "move": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 141.0,
+          "presented_per_s": 141.0,
+          "estimated_missed_refreshes": 30,
+          "longest_single_refresh_run": 374,
+          "single_refresh_percent": 97.872,
+          "interval_p95_ms": 7.01,
+          "input_to_swap_p95_ms": 9.606,
+          "acquire_p95_ms": 0.005,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 10000,
+          "presented": 1410,
+          "moves": 1381,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 595,
+              "p95_us": 914,
+              "p99_us": 3151,
+              "max_us": 7178
+            },
+            "IpcAndQueue": {
+              "p50_us": 139,
+              "p95_us": 299,
+              "p99_us": 382,
+              "max_us": 1684
+            },
+            "Paint": {
+              "p50_us": 399,
+              "p95_us": 702,
+              "p99_us": 1392,
+              "max_us": 7014
+            }
+          }
+        },
+        "zoom": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 142.33,
+          "presented_per_s": 142.33,
+          "estimated_missed_refreshes": 16,
+          "longest_single_refresh_run": 357,
+          "single_refresh_percent": 98.876,
+          "interval_p95_ms": 7.009,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": 0.005,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 10005,
+          "presented": 1424,
+          "moves": 1,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 628,
+              "p95_us": 1017,
+              "p99_us": 5336,
+              "max_us": 12518
+            },
+            "IpcAndQueue": {
+              "p50_us": 115,
+              "p95_us": 269,
+              "p99_us": 325,
+              "max_us": 487
+            },
+            "Paint": {
+              "p50_us": 458,
+              "p95_us": 842,
+              "p99_us": 5145,
+              "max_us": 12390
+            }
+          }
+        },
+        "combined": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 142.77,
+          "presented_per_s": 142.77,
+          "estimated_missed_refreshes": 13,
+          "longest_single_refresh_run": 429,
+          "single_refresh_percent": 99.09,
+          "interval_p95_ms": 7.012,
+          "input_to_swap_p95_ms": 7.631,
+          "acquire_p95_ms": 3.162,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 10002,
+          "presented": 1428,
+          "moves": 1427,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 668,
+              "p95_us": 1032,
+              "p99_us": 5480,
+              "max_us": 8530
+            },
+            "IpcAndQueue": {
+              "p50_us": 132,
+              "p95_us": 270,
+              "p99_us": 320,
+              "max_us": 396
+            },
+            "Paint": {
+              "p50_us": 502,
+              "p95_us": 819,
+              "p99_us": 5252,
+              "max_us": 8284
+            }
+          }
+        }
+      }
+    },
+    "candidate_full_10s": {
+      "renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+      "ui_renderer": "NVIDIA GeForce RTX 3050 Ti Laptop GPU/PCIe/SSE2",
+      "presentation": "DMA-BUF / EGL · direct",
+      "sandboxed": true,
+      "monitor": {
+        "count": 2,
+        "effective_millihertz": 144000,
+        "index": 2,
+        "mode_millihertz": 144000,
+        "size": [
+          3440,
+          1440
+        ],
+        "wayland_millihertz": 144001
+      },
+      "size": [
+        3440,
+        1440
+      ],
+      "chrome": false,
+      "pixels_verified": true,
+      "gpu_pool": 59443200,
+      "phases": {
+        "idle": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 143.91,
+          "presented_per_s": 143.91,
+          "estimated_missed_refreshes": 1,
+          "longest_single_refresh_run": 1000,
+          "single_refresh_percent": 99.931,
+          "interval_p95_ms": 6.98,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": 0.001,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 10006,
+          "presented": 1440,
+          "moves": 0,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 567,
+              "p95_us": 822,
+              "p99_us": 1130,
+              "max_us": 20152
+            },
+            "IpcAndQueue": {
+              "p50_us": 183,
+              "p95_us": 338,
+              "p99_us": 430,
+              "max_us": 492
+            },
+            "Paint": {
+              "p50_us": 350,
+              "p95_us": 550,
+              "p99_us": 758,
+              "max_us": 19917
+            }
+          }
+        },
+        "move": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 142.6,
+          "presented_per_s": 142.6,
+          "estimated_missed_refreshes": 14,
+          "longest_single_refresh_run": 359,
+          "single_refresh_percent": 99.018,
+          "interval_p95_ms": 6.997,
+          "input_to_swap_p95_ms": 7.373,
+          "acquire_p95_ms": 3.34,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 10000,
+          "presented": 1426,
+          "moves": 1425,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 552,
+              "p95_us": 871,
+              "p99_us": 1595,
+              "max_us": 6195
+            },
+            "IpcAndQueue": {
+              "p50_us": 118,
+              "p95_us": 239,
+              "p99_us": 313,
+              "max_us": 407
+            },
+            "Paint": {
+              "p50_us": 393,
+              "p95_us": 654,
+              "p99_us": 805,
+              "max_us": 5845
+            }
+          }
+        },
+        "zoom": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 142.8,
+          "presented_per_s": 142.9,
+          "estimated_missed_refreshes": 12,
+          "longest_single_refresh_run": 525,
+          "single_refresh_percent": 99.16,
+          "interval_p95_ms": 7.005,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": 3.262,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 10000,
+          "presented": 1429,
+          "moves": 1,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 616,
+              "p95_us": 1090,
+              "p99_us": 5902,
+              "max_us": 8778
+            },
+            "IpcAndQueue": {
+              "p50_us": 126,
+              "p95_us": 252,
+              "p99_us": 301,
+              "max_us": 356
+            },
+            "Paint": {
+              "p50_us": 446,
+              "p95_us": 916,
+              "p99_us": 5724,
+              "max_us": 8641
+            }
+          }
+        },
+        "combined": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 142.97,
+          "presented_per_s": 142.87,
+          "estimated_missed_refreshes": 10,
+          "longest_single_refresh_run": 260,
+          "single_refresh_percent": 99.301,
+          "interval_p95_ms": 7.012,
+          "input_to_swap_p95_ms": 7.413,
+          "acquire_p95_ms": 3.309,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 10002,
+          "presented": 1429,
+          "moves": 1429,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 604,
+              "p95_us": 1046,
+              "p99_us": 5827,
+              "max_us": 6682
+            },
+            "IpcAndQueue": {
+              "p50_us": 103,
+              "p95_us": 249,
+              "p99_us": 307,
+              "max_us": 360
+            },
+            "Paint": {
+              "p50_us": 445,
+              "p95_us": 836,
+              "p99_us": 5683,
+              "max_us": 6484
+            }
+          }
+        }
+      }
+    },
+    "candidate_intel_3s": {
+      "renderer": "Mesa Intel(R) UHD Graphics (TGL GT1)",
+      "ui_renderer": "Mesa Intel(R) UHD Graphics (TGL GT1)",
+      "presentation": "DMA-BUF / EGL · direct",
+      "sandboxed": true,
+      "monitor": {
+        "count": 2,
+        "effective_millihertz": 144000,
+        "index": 2,
+        "mode_millihertz": 144000,
+        "size": [
+          3440,
+          1440
+        ],
+        "wayland_millihertz": 144001
+      },
+      "size": [
+        3440,
+        1440
+      ],
+      "chrome": false,
+      "pixels_verified": true,
+      "gpu_pool": 59719488,
+      "phases": {
+        "idle": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 71.81,
+          "presented_per_s": 71.81,
+          "estimated_missed_refreshes": 218,
+          "longest_single_refresh_run": 2,
+          "single_refresh_percent": 11.574,
+          "interval_p95_ms": 20.85,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": 13.009,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 3008,
+          "presented": 216,
+          "moves": 0,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 1120,
+              "p95_us": 1332,
+              "p99_us": 1471,
+              "max_us": 2060
+            },
+            "IpcAndQueue": {
+              "p50_us": 313,
+              "p95_us": 451,
+              "p99_us": 478,
+              "max_us": 500
+            },
+            "Paint": {
+              "p50_us": 717,
+              "p95_us": 876,
+              "p99_us": 980,
+              "max_us": 1469
+            }
+          }
+        },
+        "move": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 65.67,
+          "presented_per_s": 66.0,
+          "estimated_missed_refreshes": 235,
+          "longest_single_refresh_run": 1,
+          "single_refresh_percent": 1.01,
+          "interval_p95_ms": 20.853,
+          "input_to_swap_p95_ms": 16.114,
+          "acquire_p95_ms": 13.32,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 3000,
+          "presented": 198,
+          "moves": 197,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 1148,
+              "p95_us": 1397,
+              "p99_us": 1511,
+              "max_us": 1523
+            },
+            "IpcAndQueue": {
+              "p50_us": 291,
+              "p95_us": 482,
+              "p99_us": 557,
+              "max_us": 562
+            },
+            "Paint": {
+              "p50_us": 760,
+              "p95_us": 958,
+              "p99_us": 1078,
+              "max_us": 1233
+            }
+          }
+        },
+        "zoom": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 63.58,
+          "presented_per_s": 63.58,
+          "estimated_missed_refreshes": 242,
+          "longest_single_refresh_run": 1,
+          "single_refresh_percent": 0.524,
+          "interval_p95_ms": 20.887,
+          "input_to_swap_p95_ms": 27.974,
+          "acquire_p95_ms": 13.711,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 3004,
+          "presented": 191,
+          "moves": 1,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 1259,
+              "p95_us": 1724,
+              "p99_us": 14008,
+              "max_us": 17752
+            },
+            "IpcAndQueue": {
+              "p50_us": 345,
+              "p95_us": 599,
+              "p99_us": 688,
+              "max_us": 694
+            },
+            "Paint": {
+              "p50_us": 789,
+              "p95_us": 1064,
+              "p99_us": 13318,
+              "max_us": 17020
+            }
+          }
+        },
+        "combined": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 63.19,
+          "presented_per_s": 62.85,
+          "estimated_missed_refreshes": 243,
+          "longest_single_refresh_run": 1,
+          "single_refresh_percent": 0.529,
+          "interval_p95_ms": 20.874,
+          "input_to_swap_p95_ms": 16.756,
+          "acquire_p95_ms": 13.98,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 3007,
+          "presented": 189,
+          "moves": 190,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 1443,
+              "p95_us": 1921,
+              "p99_us": 5197,
+              "max_us": 5639
+            },
+            "IpcAndQueue": {
+              "p50_us": 575,
+              "p95_us": 829,
+              "p99_us": 900,
+              "max_us": 916
+            },
+            "Paint": {
+              "p50_us": 748,
+              "p95_us": 1204,
+              "p99_us": 4447,
+              "max_us": 4774
+            }
+          }
+        }
+      }
+    },
+    "candidate_intel_repeat_3s": {
+      "renderer": "Mesa Intel(R) UHD Graphics (TGL GT1)",
+      "ui_renderer": "Mesa Intel(R) UHD Graphics (TGL GT1)",
+      "presentation": "DMA-BUF / EGL · direct",
+      "sandboxed": true,
+      "monitor": {
+        "count": 2,
+        "effective_millihertz": 144000,
+        "index": 2,
+        "mode_millihertz": 144000,
+        "size": [
+          3440,
+          1440
+        ],
+        "wayland_millihertz": 144001
+      },
+      "size": [
+        3440,
+        1440
+      ],
+      "chrome": false,
+      "pixels_verified": true,
+      "gpu_pool": 59719488,
+      "phases": {
+        "idle": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 72.78,
+          "presented_per_s": 72.78,
+          "estimated_missed_refreshes": 215,
+          "longest_single_refresh_run": 1,
+          "single_refresh_percent": 7.306,
+          "interval_p95_ms": 20.771,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": 12.745,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 3009,
+          "presented": 219,
+          "moves": 0,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 1326,
+              "p95_us": 1684,
+              "p99_us": 1837,
+              "max_us": 2505
+            },
+            "IpcAndQueue": {
+              "p50_us": 464,
+              "p95_us": 684,
+              "p99_us": 744,
+              "max_us": 843
+            },
+            "Paint": {
+              "p50_us": 750,
+              "p95_us": 941,
+              "p99_us": 1221,
+              "max_us": 1811
+            }
+          }
+        },
+        "move": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 66.38,
+          "presented_per_s": 66.71,
+          "estimated_missed_refreshes": 234,
+          "longest_single_refresh_run": 1,
+          "single_refresh_percent": 0.498,
+          "interval_p95_ms": 20.851,
+          "input_to_swap_p95_ms": 15.793,
+          "acquire_p95_ms": 13.041,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 3013,
+          "presented": 201,
+          "moves": 200,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 1399,
+              "p95_us": 1741,
+              "p99_us": 1862,
+              "max_us": 1926
+            },
+            "IpcAndQueue": {
+              "p50_us": 542,
+              "p95_us": 851,
+              "p99_us": 982,
+              "max_us": 1130
+            },
+            "Paint": {
+              "p50_us": 731,
+              "p95_us": 881,
+              "p99_us": 979,
+              "max_us": 1095
+            }
+          }
+        },
+        "zoom": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 63.48,
+          "presented_per_s": 63.14,
+          "estimated_missed_refreshes": 241,
+          "longest_single_refresh_run": 1,
+          "single_refresh_percent": 0.526,
+          "interval_p95_ms": 20.882,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": 13.687,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 3009,
+          "presented": 190,
+          "moves": 1,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 1294,
+              "p95_us": 1593,
+              "p99_us": 14009,
+              "max_us": 18586
+            },
+            "IpcAndQueue": {
+              "p50_us": 367,
+              "p95_us": 565,
+              "p99_us": 665,
+              "max_us": 669
+            },
+            "Paint": {
+              "p50_us": 802,
+              "p95_us": 1012,
+              "p99_us": 13485,
+              "max_us": 17791
+            }
+          }
+        },
+        "combined": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 63.35,
+          "presented_per_s": 63.68,
+          "estimated_missed_refreshes": 244,
+          "longest_single_refresh_run": 1,
+          "single_refresh_percent": 1.042,
+          "interval_p95_ms": 20.895,
+          "input_to_swap_p95_ms": 16.485,
+          "acquire_p95_ms": 13.776,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 3015,
+          "presented": 192,
+          "moves": 191,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 1471,
+              "p95_us": 1883,
+              "p99_us": 4112,
+              "max_us": 5321
+            },
+            "IpcAndQueue": {
+              "p50_us": 536,
+              "p95_us": 768,
+              "p99_us": 803,
+              "max_us": 810
+            },
+            "Paint": {
+              "p50_us": 829,
+              "p95_us": 1157,
+              "p99_us": 3622,
+              "max_us": 4494
+            }
+          }
+        }
+      }
+    },
+    "candidate_software_2s": {
+      "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+      "ui_renderer": "Mesa Intel(R) UHD Graphics (TGL GT1)",
+      "presentation": "CPU · canal d’images",
+      "sandboxed": true,
+      "monitor": {
+        "count": 2,
+        "effective_millihertz": 144000,
+        "index": 2,
+        "mode_millihertz": 144000,
+        "size": [
+          3440,
+          1440
+        ],
+        "wayland_millihertz": 144001
+      },
+      "size": [
+        3440,
+        1440
+      ],
+      "chrome": false,
+      "pixels_verified": true,
+      "gpu_pool": 0,
+      "phases": {
+        "idle": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 13.95,
+          "presented_per_s": 13.95,
+          "estimated_missed_refreshes": 261,
+          "longest_single_refresh_run": 0,
+          "single_refresh_percent": 0.0,
+          "interval_p95_ms": 76.516,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": null,
+          "readback_bytes": 574617600,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 2007,
+          "presented": 28,
+          "moves": 0,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 67324,
+              "p95_us": 70185,
+              "p99_us": 121308,
+              "max_us": 121308
+            },
+            "IpcAndQueue": {
+              "p50_us": 3552,
+              "p95_us": 3849,
+              "p99_us": 3956,
+              "max_us": 3956
+            },
+            "Paint": {
+              "p50_us": 58613,
+              "p95_us": 61266,
+              "p99_us": 112792,
+              "max_us": 112792
+            }
+          }
+        },
+        "move": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 6.12,
+          "presented_per_s": 6.12,
+          "estimated_missed_refreshes": 254,
+          "longest_single_refresh_run": 0,
+          "single_refresh_percent": 0.0,
+          "interval_p95_ms": 187.523,
+          "input_to_swap_p95_ms": 21.509,
+          "acquire_p95_ms": null,
+          "readback_bytes": 217958400,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 1962,
+          "presented": 12,
+          "moves": 23,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 170126,
+              "p95_us": 185309,
+              "p99_us": 185309,
+              "max_us": 185309
+            },
+            "IpcAndQueue": {
+              "p50_us": 3986,
+              "p95_us": 4603,
+              "p99_us": 4603,
+              "max_us": 4603
+            },
+            "Paint": {
+              "p50_us": 162318,
+              "p95_us": 176766,
+              "p99_us": 176766,
+              "max_us": 176766
+            }
+          }
+        },
+        "zoom": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 5.97,
+          "presented_per_s": 5.97,
+          "estimated_missed_refreshes": 286,
+          "longest_single_refresh_run": 0,
+          "single_refresh_percent": 0.0,
+          "interval_p95_ms": 452.277,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": null,
+          "readback_bytes": 257587200,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 2009,
+          "presented": 12,
+          "moves": 1,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 132253,
+              "p95_us": 436826,
+              "p99_us": 436826,
+              "max_us": 436826
+            },
+            "IpcAndQueue": {
+              "p50_us": 4000,
+              "p95_us": 4850,
+              "p99_us": 4850,
+              "max_us": 4850
+            },
+            "Paint": {
+              "p50_us": 123624,
+              "p95_us": 429114,
+              "p99_us": 429114,
+              "max_us": 429114
+            }
+          }
+        },
+        "combined": {
+          "target_hz": 144,
+          "budget_ms": 6.944,
+          "swaps_per_s": 5.38,
+          "presented_per_s": 5.38,
+          "estimated_missed_refreshes": 273,
+          "longest_single_refresh_run": 0,
+          "single_refresh_percent": 0.0,
+          "interval_p95_ms": 208.32,
+          "input_to_swap_p95_ms": 18.078,
+          "acquire_p95_ms": null,
+          "readback_bytes": 198144000,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 2045,
+          "presented": 11,
+          "moves": 21,
+          "stages": {
+            "CaptureRoundTrip": {
+              "p50_us": 191768,
+              "p95_us": 203689,
+              "p99_us": 203689,
+              "max_us": 203689
+            },
+            "IpcAndQueue": {
+              "p50_us": 4035,
+              "p95_us": 4447,
+              "p99_us": 4447,
+              "max_us": 4447
+            },
+            "Paint": {
+              "p50_us": 184029,
+              "p95_us": 195349,
+              "p99_us": 195349,
+              "max_us": 195349
+            }
+          }
+        }
+      }
+    }
+  }
+}

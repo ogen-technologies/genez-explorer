@@ -1,0 +1,32 @@
+[package]
+name = "gen-cypher"
+version = "7.0.0"
+description = "Native Gen Cypher 7 symmetric and XGF3 file formats for Genez"
+edition = "2024"
+rust-version = "1.88"
+license = "ISC"
+publish = false
+
+[workspace]
+members = ["migration"]
+resolver = "3"
+
+[dependencies]
+getrandom = "=0.3.4"
+sha3 = { version = "=0.10.9", features = ["zeroize"] }
+sha3-utils = "=0.5.0"
+subtle = "=2.6.1"
+thiserror = "=2.0.20"
+zeroize = { version = "=1.9.0", features = ["derive"] }
+
+[dev-dependencies]
+base64 = "=0.22.1"
+hex = "=0.4.3"
+serde_json = "1"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }

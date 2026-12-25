@@ -1,0 +1,30 @@
+[
+  {
+    "name": "zbus_xml",
+    "version": "4.0.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "crate_checksum": "ab3f374552b954f6abb4bd6ce979e6c9b38fb9d0cd7cc68a7d796e70c9f3a233",
+    "license": "MIT",
+    "upstream": "https://github.com/dbus2/zbus/",
+    "vcs": {
+      "git": {
+        "sha1": "25876f399b068749c337374505c35e92dc9e5872"
+      },
+      "path_in_vcs": "zbus_xml"
+    }
+  },
+  {
+    "name": "eframe",
+    "version": "0.31.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "crate_checksum": "d0dfe0859f3fb1bc6424c57d41e10e9093fe938f426b691e42272c2f336d915c",
+    "license": "MIT OR Apache-2.0",
+    "upstream": "https://github.com/emilk/egui/tree/master/crates/eframe",
+    "vcs": {
+      "git": {
+        "sha1": "1669e52a7ccfc3489c1b0999b9ed48894a0b3887"
+      },
+      "path_in_vcs": "crates/eframe"
+    }
+  }
+]

@@ -1,0 +1,352 @@
+{
+  "schema": 1,
+  "date": "2026-10-18",
+  "status": "validated and installed",
+  "scope": "Native text-control line boxes, font metrics and live rows/cols dimensions; animation nonregression",
+  "diagnosis": {
+    "google_fixture": {
+      "before": {
+        "case": "textarea-google-rows",
+        "matched": false,
+        "actual": {
+          "pixels": 197,
+          "bounds": [
+            1,
+            19,
+            77,
+            29
+          ]
+        },
+        "reference": {
+          "pixels": 252,
+          "bounds": [
+            1,
+            19,
+            77,
+            33
+          ]
+        },
+        "dom": {
+          "control": {
+            "x": 20,
+            "y": 696,
+            "width": 270,
+            "height": 38
+          },
+          "reference": {
+            "x": 330,
+            "y": 696,
+            "width": 330,
+            "height": 44
+          },
+          "font": "16px / 22px \"Liberation Sans\", sans-serif",
+          "lineHeight": "22px",
+          "padding": "14px 0px 0px",
+          "boxSizing": "content-box",
+          "scrollTop": 0,
+          "scrollHeight": 36,
+          "clientHeight": 30,
+          "selectionStart": 11,
+          "selectionEnd": 11,
+          "value": "Salut gypqj"
+        }
+      },
+      "after": {
+        "case": "textarea-google-rows",
+        "matched": true,
+        "actual": {
+          "pixels": 252,
+          "bounds": [
+            1,
+            19,
+            77,
+            33
+          ]
+        },
+        "reference": {
+          "pixels": 252,
+          "bounds": [
+            1,
+            19,
+            77,
+            33
+          ]
+        },
+        "dom": {
+          "control": {
+            "x": 20,
+            "y": 696,
+            "width": 270,
+            "height": 44
+          },
+          "reference": {
+            "x": 330,
+            "y": 696,
+            "width": 330,
+            "height": 44
+          },
+          "font": "16px / 22px \"Liberation Sans\", sans-serif",
+          "lineHeight": "22px",
+          "padding": "14px 0px 0px",
+          "boxSizing": "content-box",
+          "scrollTop": 0,
+          "scrollHeight": 36,
+          "clientHeight": 36,
+          "selectionStart": 11,
+          "selectionEnd": 11,
+          "value": "Salut gypqj"
+        }
+      }
+    },
+    "causes": [
+      "Textarea rows were expressed in em instead of used CSS line height.",
+      "The shared textarea editor was classified as a single-line input, including its minimum normal line height.",
+      "Stylo Servo returned zero for normal line-height used by lh/rlh.",
+      "Textarea rows/cols changes did not invalidate their cached presentational hints."
+    ],
+    "fix": [
+      "Resolve rows through lh; normal uses the same cached primary-font metrics as inline layout.",
+      "Apply the single-line line-height clamp only under an HTMLInputElement shadow host.",
+      "Invalidate textarea rows/cols presentational hints on attribute changes/removal with local restyle.",
+      "Author CSS dimensions keep their normal cascade priority. No page injection or Google-specific production rule."
+    ]
+  },
+  "native_sources": {
+    "engines/genez-servo/vendor/servo-script/dom/element/element.rs": "c82d004314ac12d1477ac449eb3eb0595cfc3b595e740ef1fa4af2624482991c",
+    "engines/genez-servo/vendor/servo-script/dom/node/layout_dom.rs": "bb3e4cd79f53adabbe2b8b0792b1dd946f07863a38e50b443d7fd70d291b9fd1",
+    "engines/genez-servo/vendor/servo-script/dom/html/form_controls/htmltextareaelement.rs": "a0489cd031a89d63cd5d6a070f4f668da605ea22beadeef27d181bd4ee50f122",
+    "engines/genez-servo/vendor/stylo/device/servo.rs": "d3152029452788f19eb0fdf9777e95f74f077b8cecb8f9ed11487d483dd22704",
+    "engines/genez-servo/vendor/servo-layout/layout_impl.rs": "84c38791b1dca0498c2472a4db48e5da0c2fe9d462d5eb3f5da08f78121954aa"
+  },
+  "checks": {
+    "native_text_controls": {
+      "passed": 50,
+      "failed": 0,
+      "before_failed": 34,
+      "groups": {
+        "cases": {
+          "total": 9,
+          "before_passed": 6,
+          "after_passed": 9,
+          "installed_passed": 9
+        },
+        "intrinsic_rows": {
+          "total": 16,
+          "before_passed": 1,
+          "after_passed": 16,
+          "installed_passed": 16
+        },
+        "dynamic_rows": {
+          "total": 7,
+          "before_passed": 1,
+          "after_passed": 7,
+          "installed_passed": 7
+        },
+        "dynamic_cols": {
+          "total": 8,
+          "before_passed": 4,
+          "after_passed": 8,
+          "installed_passed": 8
+        },
+        "line_height_units": {
+          "total": 8,
+          "before_passed": 2,
+          "after_passed": 8,
+          "installed_passed": 8
+        },
+        "native_transports": {
+          "total": 2,
+          "before_passed": 2,
+          "after_passed": 2,
+          "installed_passed": 2
+        }
+      },
+      "script_sha256": "907134ed087acccacb43c560e0f385f7602fcace8855759fe44cd8586a5b9676",
+      "fixture_sha256": "c6b5c37235f743844e56bc0d03c5de8d6587040db9379f02a576f44303f370d8",
+      "reports": [
+        "text-controls/before.json",
+        "text-controls/after/report.json",
+        "text-controls/after-installed/report.json"
+      ],
+      "input": "Native pointer and text protocol commands; JS only for inspection and explicit style/attribute mutation tests."
+    },
+    "animations": {
+      "passed_scenarios": 6,
+      "seconds_per_scenario": 2,
+      "transport": "delta",
+      "native_pointer_clicks_confirmed": 72.0,
+      "unsupported_features": [
+        "web_animations"
+      ],
+      "report": "text-controls/animations.json",
+      "purpose": "Nonregression of supported CSS/rAF/Canvas/WebGL animation, dispatch and navigation; no before/after speed claim."
+    },
+    "forms": {
+      "result": "PASS",
+      "command": "env GENEZ_AUDIO_SINK=fakesink LD_LIBRARY_PATH=\"$PWD/.tooling/servo-sysroot/usr/lib/x86_64-linux-gnu\" python3 -B engines/genez-servo/tests/forms_smoke.py .tooling/servo-target/browser/genez-servo",
+      "log": ".tooling/validation/genez-text-controls-forms.log"
+    },
+    "native_smoke": "Servo DOM, ES modules/TLA, CSS Grid/CSSOM, click/pointer, native cookie/storage denial, cookie/storage rejection, blocked third party, resize, two tabs and PNG: OK (docs/validation/text-controls/native-page.png)",
+    "installed_desktop_smoke": "Interface Servo vérifiée : 5 vues, 29924 sommets tessellés, 2 images réelles présentées, 1264×772 pixels, deux clics DOM : compteur=2.",
+    "post_cleanup_desktop_smoke": "Interface Servo vérifiée : 5 vues, 29940 sommets tessellés, 2 images réelles présentées, 1264×772 pixels, deux clics DOM : compteur=2.",
+    "vendor_patch": {
+      "result": "PASS",
+      "action": "check",
+      "authenticated_archives": 9,
+      "source_files": 2200,
+      "modified_files": 37,
+      "patch_bytes": 173772,
+      "patch_sha256": "bcf0421a68bc4119e4e6749eff32049b438c063b64d7bbd6ae223988fb87b64b",
+      "roundtrip": "byte-for-byte",
+      "changed": [
+        "servo-net/fetch/methods.rs",
+        "servo-net/http_loader.rs",
+        "servo-net/request_interceptor.rs",
+        "servo-config/prefs.rs",
+        "servo-script/dom/audio/audiocontext.rs",
+        "servo-script/dom/audio/baseaudiocontext.rs",
+        "servo-script/dom/document/document.rs",
+        "servo-script/dom/document/document_event_handler.rs",
+        "servo-script/dom/element/element.rs",
+        "servo-script/dom/form/validation.rs",
+        "servo-script/dom/html/embedded_content/htmlmediaelement.rs",
+        "servo-script/dom/html/form_controls/htmlformelement.rs",
+        "servo-script/dom/html/form_controls/htmlinputelement.rs",
+        "servo-script/dom/html/form_controls/htmltextareaelement.rs",
+        "servo-script/dom/navigator/navigator.rs",
+        "servo-script/dom/navigator/navigatorinfo.rs",
+        "servo-script/dom/node/layout_dom.rs",
+        "servo-script/dom/performance/performance.rs",
+        "servo-script/dom/security/csp.rs",
+        "servo-script/dom/testing/servotestutils.rs",
+        "servo-script/dom/window/window.rs",
+        "servo-script/dom/workers/workernavigator.rs",
+        "servo-script/event_loop/script_thread.rs",
+        "servo-script/runtime/script_runtime.rs",
+        "servo-storage/cache_storage.rs",
+        "servo-storage/client_storage.rs",
+        "servo-storage/webstorage/engines/sqlite.rs",
+        "servo-storage/webstorage/mod.rs",
+        "servo/Cargo.toml",
+        "servo/servo.rs",
+        "servo/servo_delegate.rs",
+        "servo/site_data_manager.rs",
+        "servo/webview_delegate.rs",
+        "servo-paint-api/rendering_context.rs",
+        "servo-script-bindings/webidls/Navigator.webidl",
+        "stylo/device/servo.rs",
+        "servo-layout/layout_impl.rs"
+      ]
+    },
+    "format": "git diff --check and Python AST passed; upstream vendor tree not globally reformatted",
+    "build": {
+      "result": "PASS",
+      "command": "CARGO_BUILD_JOBS=2 sh engines/genez-servo/dev-local.sh build --profile browser",
+      "offline_locked": "dev-local.sh supplies --offline --locked",
+      "log": ".tooling/validation/genez-text-controls-native-build.log",
+      "warnings": "51 servo-script warnings and one servo unused import warning inherited from vendored upstream; no build errors. Desktop and CLI not rebuilt."
+    },
+    "commands": [
+      "env GENEZ_AUDIO_SINK=fakesink LD_LIBRARY_PATH=\"$PWD/.tooling/servo-sysroot/usr/lib/x86_64-linux-gnu\" python3 -B engines/genez-servo/tests/text_controls_smoke.py .tooling/servo-target/debug/genez-servo --output docs/validation/text-controls/after-installed",
+      "env GENEZ_AUDIO_SINK=fakesink LD_LIBRARY_PATH=\"$PWD/.tooling/servo-sysroot/usr/lib/x86_64-linux-gnu\" python3 -B engines/genez-servo/tests/animations_bench.py .tooling/servo-target/browser/genez-servo --seconds 2 --capture-mode both --mode all --transport delta --renderer software --build-profile browser --output docs/validation/text-controls/animations.json --assert-live",
+      "env GENEZ_SERVO_EXECUTABLE=\"$PWD/.tooling/servo-target/debug/genez-servo\" GENEZ_AUDIO_SINK=fakesink GENEZ_SERVO_RENDERER=software LD_LIBRARY_PATH=\"$PWD/.tooling/servo-sysroot/usr/lib/x86_64-linux-gnu\" target/debug/genez --smoke-test",
+      "python3 -B engines/genez-servo/vendor_patch.py --check",
+      "sh scripts/clean-local.sh"
+    ],
+    "vendor_patch_after_cleanup": {
+      "result": "PASS",
+      "authenticated_archives": 9,
+      "source_files": 2200,
+      "patch_sha256": "bcf0421a68bc4119e4e6749eff32049b438c063b64d7bbd6ae223988fb87b64b",
+      "roundtrip": "byte-for-byte"
+    }
+  },
+  "captures": [
+    {
+      "path": "text-controls/before.png",
+      "sha256": "6b8c017f60e3adf657b8aad41573f7708caae71a782e6655a23750aa58ee9da9",
+      "scope": "Actual native raster output with paired text references; includes intentionally constrained CSS examples."
+    },
+    {
+      "path": "text-controls/after/controls.png",
+      "sha256": "303beed40a7d82be1b33cee0b389e04c2100ccc05aee552eadacc80b5651495e",
+      "scope": "Actual native raster output with paired text references; includes intentionally constrained CSS examples."
+    },
+    {
+      "path": "text-controls/after-installed/controls.png",
+      "sha256": "303beed40a7d82be1b33cee0b389e04c2100ccc05aee552eadacc80b5651495e",
+      "scope": "Actual native raster output with paired text references; includes intentionally constrained CSS examples."
+    }
+  ],
+  "artifacts": {
+    "previous": {
+      "target/debug/genez": {
+        "bytes": 30864576,
+        "sha256": "e3c66d64b20598710be23112fd7e7c6014107a4ca8bfb2206035f5fac086384a"
+      },
+      "target/debug/genez-inspect": {
+        "bytes": 17311648,
+        "sha256": "011f04321406b035f23ebbe1fcf08ab9c89585d36d244e882c0fe0ab801c25ad"
+      },
+      ".tooling/servo-target/debug/genez-servo": {
+        "bytes": 125328376,
+        "sha256": "f239432bcfabe3d28b22cbd91aef9a7d28e6ff5821df4b06cddc7e1673dfac45"
+      }
+    },
+    "native_build": {
+      "sha256": "3b6c483a6ae6cc8b85de404743f2b0adfb413648400947f847ccd4e9e0cfdd47",
+      "bytes": 166460896
+    },
+    "installed_before_cleanup": {
+      "target/debug/genez": {
+        "sha256": "e3c66d64b20598710be23112fd7e7c6014107a4ca8bfb2206035f5fac086384a",
+        "bytes": 30864576
+      },
+      "target/debug/genez-inspect": {
+        "sha256": "011f04321406b035f23ebbe1fcf08ab9c89585d36d244e882c0fe0ab801c25ad",
+        "bytes": 17311648
+      },
+      ".tooling/servo-target/debug/genez-servo": {
+        "sha256": "3b6c483a6ae6cc8b85de404743f2b0adfb413648400947f847ccd4e9e0cfdd47",
+        "bytes": 166460896
+      }
+    },
+    "workspace_bytes_before_cleanup": 5457096704,
+    "retained": {
+      "target/debug/genez": {
+        "sha256": "e3c66d64b20598710be23112fd7e7c6014107a4ca8bfb2206035f5fac086384a",
+        "bytes": 30864576
+      },
+      "target/debug/genez-inspect": {
+        "sha256": "011f04321406b035f23ebbe1fcf08ab9c89585d36d244e882c0fe0ab801c25ad",
+        "bytes": 17311648
+      },
+      ".tooling/servo-target/debug/genez-servo": {
+        "sha256": "0b8775527e8e6803bc7effcd88926132c75fb6eefa1772d58c544c866b841c8a",
+        "bytes": 125244088
+      }
+    },
+    "workspace_bytes_after_cleanup": 1516965888,
+    "workspace_bytes_removed": 3940130816,
+    "same_native_allocated_section_bytes_after_strip": true,
+    "strip_header_normalization": [
+      {
+        "index": 21,
+        "field": "sh_entsize",
+        "before": 0,
+        "after": 8
+      }
+    ]
+  },
+  "cleanup": "5.08 Gio → 1.41 Gio ; 3.67 Gio libérés.\nSources, exécutables, bibliothèques natives et outils hors ligne conservés.\nLes binaires optimisés installés dans debug/ restent disponibles ; les répertoires de compilation browser/ et release/ sont supprimés.",
+  "references": [
+    "https://html.spec.whatwg.org/multipage/rendering.html#the-textarea-element",
+    "https://html.spec.whatwg.org/multipage/rendering.html#the-input-element-as-a-text-entry-widget",
+    "https://drafts.csswg.org/css-values-4/#lh"
+  ],
+  "limits": [
+    "Tests run the real optimized native engine with software llvmpipe and a fake audio sink; no physical GPU, screen refresh, audio playback or market performance ranking is established.",
+    "The Google regression is a reduced local CSS fixture. A separate replay of captured Google HTML with remote subresources denied confirmed the new 44px textarea height and fully visible typing; it is not a live Internet compatibility test.",
+    "Authored insufficient CSS height can still intentionally clip text, as verified against an equivalent reference. Other unsupported Servo APIs, including Web Animations, are unchanged."
+  ]
+}

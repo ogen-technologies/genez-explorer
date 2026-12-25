@@ -1,0 +1,103 @@
+{
+  "generated_at": "2026-10-18T03:01:09.702162+00:00",
+  "lot": "profiles-session-ui",
+  "binaries": {
+    "desktop": {
+      "path": "target/debug/genez",
+      "sha256": "c5748ddce9c644b24a5da364e4b55a16c601fd7490f5ef77f756a25dfe119834",
+      "bytes": 29698240
+    },
+    "cli": {
+      "path": "target/debug/genez-inspect",
+      "sha256": "58e36b40292c4e5c6f593e4aa75c9f386083cd8d92137497c5d5b6b481d4e5a8",
+      "bytes": 17294520
+    },
+    "servo": {
+      "path": ".tooling/servo-target/debug/genez-servo",
+      "sha256": "b3168432afcd8f82bf9ae578a9f793c5e1b79d64240bb0265bd345fd77558b8e",
+      "bytes": 125287736
+    }
+  },
+  "tests": {
+    "host_passed": 243,
+    "native_passed": 52,
+    "failures": 0,
+    "host_clippy": "all-targets, no-deps, -D warnings: PASS",
+    "host_excluded": [
+      "11 Servo browser integration tests (separate suite)",
+      "6 explicit performance benchmarks"
+    ]
+  },
+  "profile_invariants": [
+    "default Personnel / Standard; restoration enabled",
+    "independent profile leases and sanitized HTTP(S) address snapshots",
+    "target lease acquired before changing a profile",
+    "atomic private files; corrupt session not silently overwritten",
+    "coalesced checkpoints, no idle disk-worker timer",
+    "shutdown reports failure even after consumed autosave error",
+    "only selected restored page starts; inactive tabs load on selection",
+    "fresh network, scripts and page runtimes on profile relaunch"
+  ],
+  "ui": {
+    "renderer": "real egui forms/CPU mesh export",
+    "live_interactive_window_verified": false,
+    "launcher_sizes": [
+      [
+        480,
+        520
+      ],
+      [
+        660,
+        760
+      ]
+    ],
+    "integrated_size": [
+      1024,
+      620
+    ],
+    "captures": [
+      "profiles-launcher.png",
+      "profiles-integrated.png",
+      "profiles-home.png"
+    ],
+    "rail_widths": [
+      56,
+      232
+    ],
+    "panel_fade_ms": 160,
+    "tested": [
+      "visible and clickable launch/relaunch footer",
+      "unique home tab from logo and Home",
+      "toolbar/HIDPI alignment",
+      "single expanding rail and keyboard access",
+      "fade close blocks covered-page clicks",
+      "resize resumes page input after fade"
+    ]
+  },
+  "native_identity": {
+    "report": "profile-identity.json",
+    "window_and_worker": "PASS across 3 fresh sessions",
+    "http_wire_verified": false,
+    "http_limitation": "Local HTTP server bind refused by environment with EPERM; no circumvention."
+  },
+  "installed_smokes": {
+    "servo": "Interface Servo vérifiée : 5 vues, 33528 sommets tessellés, 2 images réelles présentées, 1264×765 pixels, deux clics DOM : compteur=2.",
+    "internal": "Interface native vérifiée : 5 vues rendues, 30822 sommets tessellés, 240 commandes HTML/CSS peintes.",
+    "audio_sink": "fakesink for automated tests; not an audibility verification"
+  },
+  "limits": [
+    "24 saved addresses, maximum 4 live Servo processes; no automatic document eviction",
+    "local profile/session files are private but not encrypted",
+    "only known URL credentials are stripped; paths and unknown query parameters may contain personal data",
+    "cookies, authentication, form state, history and site storage are not restored",
+    "identity overrides are not complete fingerprint emulation or network anonymity"
+  ],
+  "cleanup": {
+    "workspace_before_gib": 3.7,
+    "workspace_after_gib": 1.34,
+    "workspace_freed_gib": 2.36,
+    "temporary_artifacts_freed_gib": 3.25,
+    "installed_binaries_unchanged": true,
+    "post_cleanup_servo_smoke": "Interface Servo vérifiée : 5 vues, 33528 sommets tessellés, 2 images réelles présentées, 1264×765 pixels, deux clics DOM : compteur=2."
+  }
+}

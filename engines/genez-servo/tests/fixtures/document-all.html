@@ -1,0 +1,50 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Legacy DOM collection and custom elements</title>
+<style>
+  body { margin: 0; background: #fa1818 }
+  nav-icon { display: block; width: 24px; height: 24px; background: #00cc88 }
+  [hidden] { display: none }
+</style>
+<nav-icon hidden id="icon"></nav-icon>
+<form id="group"></form><input name="group"><div name="ignored"></div>
+<span id="01"></span>
+<script>
+  customElements.define("nav-icon", class extends HTMLElement {});
+  const icon = document.getElementById("icon");
+  const collection = document.all;
+  const checks = [];
+  function check(condition) { checks.push(!!condition) }
+  // An absent property must not match the legacy collection by strict equality.
+  const optional = {};
+  icon.hidden = optional.missing === collection;
+  check(!icon.hidden && icon.offsetWidth === 24);
+  check(collection !== undefined && collection !== null && collection === document.all);
+  check(!collection && typeof collection === "undefined" && collection == null);
+  check(collection instanceof HTMLAllCollection && !(collection instanceof HTMLCollection));
+  check(collection[0] === document.documentElement && collection.item(0) === collection[0]);
+  check(collection.item() === null && collection.item("") === null && collection.item(99999) === null);
+  check(collection.namedItem("icon") === icon && collection.icon === icon);
+  check(collection.ignored === undefined && collection.namedItem("ignored") === null);
+  check(collection["01"] === document.getElementById("01") && collection.item("01") === collection["01"]);
+  check(collection() === null && collection(0) === document.documentElement && collection("icon") === icon);
+  check(collection(undefined) === null && collection({toString() { return "icon" }}) === icon);
+  const marker = {};
+  let thrown;
+  try { collection({toString() { throw marker }}) } catch (e) { thrown = e }
+  check(thrown === marker);
+  check(Object.getOwnPropertyNames(collection).includes("icon") && !Object.keys(collection).includes("icon"));
+  const group = collection.namedItem("group");
+  check(group instanceof HTMLCollection && !!group && group.length === 2);
+  const before = collection.length;
+  const input = document.createElement("input");
+  input.name = "group";
+  document.body.append(input);
+  check(collection.length === before + 1 && group.length === 3 && group[2] === input);
+  input.name = "moved";
+  check(group.length === 2 && collection.moved === input);
+  input.remove();
+  check(collection.length === before && collection.moved === undefined);
+  check(!!document.images && typeof document.forms === "object" && !!document.querySelectorAll("input"));
+  document.body.style.backgroundColor = "rgb(" + (checks.indexOf(false) + 1) + ",120,80)";
+</script>

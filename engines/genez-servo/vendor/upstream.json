@@ -1,0 +1,212 @@
+[
+  {
+    "name": "servo-net",
+    "version": "0.7.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "crate_checksum": "98af1ef87ba1355f3fae135c4b4ff26b52b75bf5eea1802751ecf3ba5ce65f15",
+    "license": "MPL-2.0",
+    "upstream": "https://github.com/servo/servo",
+    "vcs": {
+      "git": {
+        "sha1": "aac43a3f31a259f04a574f5ec4e959c943ad7cc7"
+      },
+      "path_in_vcs": "components/net"
+    }
+  },
+  {
+    "name": "servo-net-traits",
+    "version": "0.7.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "crate_checksum": "33ef7bce5ce3ae9bc966589e5c2ec407e0a679c9308f5ca12e23d1f5c58e576a",
+    "license": "MPL-2.0",
+    "upstream": "https://github.com/servo/servo",
+    "vcs": {
+      "git": {
+        "sha1": "aac43a3f31a259f04a574f5ec4e959c943ad7cc7"
+      },
+      "path_in_vcs": "components/shared/net"
+    }
+  },
+  {
+    "name": "servo-config",
+    "version": "0.7.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "crate_checksum": "a6620e2508f79b574b08d4ad9117cde953893eb84456941b465ef5303675b4de",
+    "license": "MPL-2.0",
+    "upstream": "https://github.com/servo/servo",
+    "vcs": {
+      "git": {
+        "sha1": "aac43a3f31a259f04a574f5ec4e959c943ad7cc7"
+      },
+      "path_in_vcs": "components/config"
+    }
+  },
+  {
+    "name": "servo-script",
+    "version": "0.7.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "crate_checksum": "84ab625df5e83104d2b1ef7066f6fbc879d24be07c14438eb25f427657ed7fee",
+    "license": "MPL-2.0",
+    "upstream": "https://github.com/servo/servo",
+    "vcs": {
+      "git": {
+        "sha1": "aac43a3f31a259f04a574f5ec4e959c943ad7cc7"
+      },
+      "path_in_vcs": "components/script"
+    }
+  },
+  {
+    "name": "servo-storage",
+    "version": "0.7.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "crate_checksum": "8c6c49ecb99094f10b7a465ee0bb49a1f4d1f167a95690a2cae4b6a41c079d08",
+    "license": "MPL-2.0",
+    "upstream": "https://github.com/servo/servo",
+    "vcs": {
+      "git": {
+        "sha1": "aac43a3f31a259f04a574f5ec4e959c943ad7cc7"
+      },
+      "path_in_vcs": "components/storage"
+    }
+  },
+  {
+    "name": "servo",
+    "version": "0.7.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "crate_checksum": "9a906dab6cf91b45bc46cafba689f9a18c2b81c9013d5e104e4bdbf5d1524f68",
+    "license": "MPL-2.0",
+    "upstream": "https://github.com/servo/servo",
+    "vcs": {
+      "git": {
+        "sha1": "aac43a3f31a259f04a574f5ec4e959c943ad7cc7"
+      },
+      "path_in_vcs": "components/servo"
+    }
+  },
+  {
+    "name": "servo-paint-api",
+    "version": "0.7.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "crate_checksum": "fe5e606d34334b4baccb14d912172e997a3d7dd1c0d19cb2bbd2bb38e5a6c369",
+    "license": "MPL-2.0",
+    "upstream": "https://github.com/servo/servo",
+    "vcs": {
+      "git": {
+        "sha1": "aac43a3f31a259f04a574f5ec4e959c943ad7cc7"
+      },
+      "path_in_vcs": "components/shared/paint"
+    }
+  },
+  {
+    "name": "servo-script-bindings",
+    "version": "0.7.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "crate_checksum": "b850dc804d54cd052dbc5cd63b2772a74d9472f12871d5a5ef3b4fae5194dfbd",
+    "license": "MPL-2.0",
+    "upstream": "https://github.com/servo/servo",
+    "vcs": {
+      "git": {
+        "sha1": "aac43a3f31a259f04a574f5ec4e959c943ad7cc7"
+      },
+      "path_in_vcs": "components/script_bindings"
+    }
+  },
+  {
+    "name": "stylo",
+    "version": "0.22.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "crate_checksum": "7a255e46af2478628c48daab3774090caabd7812b1dd3ca98801c2b9c53491ed",
+    "license": "MPL-2.0",
+    "upstream": "https://github.com/servo/stylo",
+    "vcs": {
+      "git": {
+        "sha1": "34d25f741765a0bdb894f8271852e633299352d8"
+      },
+      "path_in_vcs": "style"
+    }
+  },
+  {
+    "name": "servo-layout",
+    "version": "0.7.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "crate_checksum": "675bf3cb0127b58dde2d072f783c2c57d92c271abd037bc76c781a778af285f4",
+    "license": "MPL-2.0",
+    "upstream": "https://github.com/servo/servo",
+    "vcs": {
+      "git": {
+        "sha1": "aac43a3f31a259f04a574f5ec4e959c943ad7cc7"
+      },
+      "path_in_vcs": "components/layout"
+    }
+  },
+  {
+    "name": "surfman",
+    "version": "0.14.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "crate_checksum": "7fe194717def845ecb64e7aeda3e2108c4b3b1584a01aa6e545e702cedca2a00",
+    "license": "MIT OR Apache-2.0 OR MPL-2.0",
+    "upstream": "https://github.com/servo/surfman",
+    "vcs": {
+      "git": {
+        "sha1": "ca64434fb50cab45d9eda38a00f01fa0ddc43fe4"
+      },
+      "path_in_vcs": ""
+    }
+  },
+  {
+    "name": "servo-paint",
+    "version": "0.7.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "crate_checksum": "37fdc3732c1543c270e8387e1d44d2d7aff1894079463c3d4abcb909f0b344e7",
+    "license": "MPL-2.0",
+    "upstream": "https://github.com/servo/servo",
+    "vcs": {
+      "git": {
+        "sha1": "aac43a3f31a259f04a574f5ec4e959c943ad7cc7"
+      },
+      "path_in_vcs": "components/paint"
+    }
+  },
+  {
+    "name": "sea-query-rusqlite",
+    "version": "0.8.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "crate_checksum": "1ec6038023c8517c623e5bf9606b3c54d40bc8296bb6b2986040428dd84deddd",
+    "license": "MIT OR Apache-2.0",
+    "upstream": "https://github.com/SeaQL/sea-query",
+    "vcs": {
+      "git": {
+        "sha1": "f4f75ea470ce25572f3d3c856d6ebf1b10d6f62f"
+      },
+      "path_in_vcs": "sea-query-rusqlite"
+    }
+  },
+  {
+    "name": "webdriver",
+    "version": "0.54.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "crate_checksum": "799eea1e97dc3b3505b178be76e301138ced2af3b62490d8d932ace71168a948",
+    "license": "MPL-2.0",
+    "upstream": "https://hg.mozilla.org/mozilla-central/file/tip/testing/webdriver",
+    "vcs": {
+      "git": {
+        "sha1": "4e8bec39e43b270342d640476bfef0a6b1b02ef9"
+      },
+      "path_in_vcs": "testing/webdriver"
+    }
+  },
+  {
+    "name": "webrender",
+    "version": "0.70.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "crate_checksum": "ede9dbc3cfb3e2c073a68e20f8fd54d9f6be8587be1c7c948e1ac51112421ef6",
+    "license": "MPL-2.0",
+    "upstream": "https://github.com/servo/webrender",
+    "vcs": {
+      "git": {
+        "sha1": "2e341fa14234aa6f1dfb8d3309e7eae0f5d1d7f7"
+      },
+      "path_in_vcs": "webrender"
+    }
+  }
+]

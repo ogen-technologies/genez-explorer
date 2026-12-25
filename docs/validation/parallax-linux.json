@@ -1,0 +1,436 @@
+{
+  "schema": 1,
+  "date": "2026-12-15",
+  "platform": "Linux x86_64 / Wayland",
+  "fixture": "scripts/parallax_fixture.html",
+  "fixture_sha256": "32a7a151a76e799b8b90214ff439a375c467ce2971a0d6f9044d3364ad21739d",
+  "profile": "browser",
+  "contract": "GZ/3/4/production",
+  "sha256": {
+    "genez": "ecbda709a970d5167ad2e957f696833202d91d4c6ac24875420be42413824ba2",
+    "genez-servo": "b468721402b873454b92e46029a99058872ea4edee7cb4dfa92d5a1dd6f12049",
+    "baseline_worker": "a3db59e398a5585843fde70731079598fb1da9b831303ce510fb02143747a1ec"
+  },
+  "target": {
+    "resolution": [
+      3440,
+      1440
+    ],
+    "hz": 144,
+    "min_fps": 120,
+    "p95_interval_ms": 13.89,
+    "p95_input_to_swap_ms": 25
+  },
+  "hardware_probe": {
+    "candidate": "NVIDIA GeForce RTX 3050 Ti",
+    "result": "EGL GBM initialization failed (EGL 0x3001)",
+    "selected": "Intel UHD Graphics"
+  },
+  "runs": [
+    {
+      "name": "baseline_instrumented_host",
+      "seconds_per_phase": 3,
+      "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+      "window": "Mesa Intel(R) UHD Graphics (TGL GT1)",
+      "path": "CPU · canal d’images",
+      "gpu_pool_bytes": 0,
+      "sandboxed": true,
+      "phases": {
+        "idle": {
+          "swaps_per_s": 8.51,
+          "presented_per_s": null,
+          "interval_p95_ms": null,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": null,
+          "readback_bytes": 515174400,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "missing_wayland_feedback"
+          ],
+          "elapsed_ms": 3057,
+          "swaps": 26,
+          "presented": null,
+          "swap_interval_p95_ms": 191.528,
+          "paint_p95_ms": 179.135,
+          "peak_worker_pss_bytes": 873460736,
+          "peak_host_pss_bytes": 116295680,
+          "raf_per_s": 9.12,
+          "moves": 0
+        },
+        "move": {
+          "swaps_per_s": 4.08,
+          "presented_per_s": null,
+          "interval_p95_ms": null,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": null,
+          "readback_bytes": 217958400,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "missing_wayland_feedback",
+            "missing_input"
+          ],
+          "elapsed_ms": 2938,
+          "swaps": 12,
+          "presented": null,
+          "swap_interval_p95_ms": 341.041,
+          "paint_p95_ms": 328.913,
+          "peak_worker_pss_bytes": 904402944,
+          "peak_host_pss_bytes": 118134784,
+          "raf_per_s": 11.8,
+          "moves": 24
+        },
+        "zoom": {
+          "swaps_per_s": 4.12,
+          "presented_per_s": null,
+          "interval_p95_ms": null,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": null,
+          "readback_bytes": 277401600,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "missing_wayland_feedback"
+          ],
+          "elapsed_ms": 3156,
+          "swaps": 13,
+          "presented": null,
+          "swap_interval_p95_ms": 613.212,
+          "paint_p95_ms": 585.069,
+          "peak_worker_pss_bytes": 1101268992,
+          "peak_host_pss_bytes": 118163456,
+          "raf_per_s": 8.58,
+          "moves": 1
+        },
+        "combined": {
+          "swaps_per_s": 3.48,
+          "presented_per_s": null,
+          "interval_p95_ms": null,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": null,
+          "readback_bytes": 217958400,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "missing_wayland_feedback",
+            "missing_input"
+          ],
+          "elapsed_ms": 3161,
+          "swaps": 11,
+          "presented": null,
+          "swap_interval_p95_ms": 394.21,
+          "paint_p95_ms": 366.65,
+          "peak_worker_pss_bytes": 1138751488,
+          "peak_host_pss_bytes": 118163456,
+          "raf_per_s": 10.41,
+          "moves": 22
+        }
+      }
+    },
+    {
+      "name": "candidate_software",
+      "seconds_per_phase": 3,
+      "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+      "window": "Mesa Intel(R) UHD Graphics (TGL GT1)",
+      "path": "CPU · canal d’images",
+      "gpu_pool_bytes": 0,
+      "sandboxed": true,
+      "phases": {
+        "idle": {
+          "swaps_per_s": 12.76,
+          "presented_per_s": 12.76,
+          "interval_p95_ms": 118.063,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": null,
+          "readback_bytes": 765573120,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 3056,
+          "swaps": 39,
+          "presented": 39,
+          "swap_interval_p95_ms": 125.555,
+          "paint_p95_ms": 113.389,
+          "peak_worker_pss_bytes": 834211840,
+          "peak_host_pss_bytes": 151215104,
+          "raf_per_s": 13.42,
+          "moves": 0
+        },
+        "move": {
+          "swaps_per_s": 5.69,
+          "presented_per_s": 5.69,
+          "interval_p95_ms": 208.379,
+          "input_to_swap_p95_ms": 32.147,
+          "acquire_p95_ms": null,
+          "readback_bytes": 336844800,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence",
+            "input_to_swap"
+          ],
+          "elapsed_ms": 2989,
+          "swaps": 17,
+          "presented": 17,
+          "swap_interval_p95_ms": 204.727,
+          "paint_p95_ms": 189.674,
+          "peak_worker_pss_bytes": 837447680,
+          "peak_host_pss_bytes": 151242752,
+          "raf_per_s": 16.35,
+          "moves": 33
+        },
+        "zoom": {
+          "swaps_per_s": 5.98,
+          "presented_per_s": 5.98,
+          "interval_p95_ms": 493.112,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": null,
+          "readback_bytes": 356659200,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 3011,
+          "swaps": 18,
+          "presented": 18,
+          "swap_interval_p95_ms": 494.703,
+          "paint_p95_ms": 478.442,
+          "peak_worker_pss_bytes": 889028608,
+          "peak_host_pss_bytes": 151246848,
+          "raf_per_s": 12.28,
+          "moves": 2
+        },
+        "combined": {
+          "swaps_per_s": 5.25,
+          "presented_per_s": 5.25,
+          "interval_p95_ms": 210.745,
+          "input_to_swap_p95_ms": 34.102,
+          "acquire_p95_ms": null,
+          "readback_bytes": 336844800,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence",
+            "input_to_swap"
+          ],
+          "elapsed_ms": 3238,
+          "swaps": 17,
+          "presented": 17,
+          "swap_interval_p95_ms": 207.234,
+          "paint_p95_ms": 282.562,
+          "peak_worker_pss_bytes": 871960576,
+          "peak_host_pss_bytes": 151246848,
+          "raf_per_s": 15.2,
+          "moves": 32
+        }
+      }
+    },
+    {
+      "name": "candidate_auto",
+      "seconds_per_phase": 3,
+      "renderer": "Mesa Intel(R) UHD Graphics (TGL GT1)",
+      "window": "Mesa Intel(R) UHD Graphics (TGL GT1)",
+      "path": "DMA-BUF / EGL · direct",
+      "gpu_pool_bytes": 59443200,
+      "sandboxed": true,
+      "phases": {
+        "idle": {
+          "swaps_per_s": 18.59,
+          "presented_per_s": 18.59,
+          "interval_p95_ms": 62.451,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": 46.125,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 3012,
+          "swaps": 56,
+          "presented": 56,
+          "swap_interval_p95_ms": 56.581,
+          "paint_p95_ms": 1.335,
+          "peak_worker_pss_bytes": 364136448,
+          "peak_host_pss_bytes": 56516608,
+          "raf_per_s": 19.25,
+          "moves": 0
+        },
+        "move": {
+          "swaps_per_s": 14.59,
+          "presented_per_s": 14.92,
+          "interval_p95_ms": 69.605,
+          "input_to_swap_p95_ms": 68.98,
+          "acquire_p95_ms": 58.376,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence",
+            "input_to_swap"
+          ],
+          "elapsed_ms": 3016,
+          "swaps": 44,
+          "presented": 45,
+          "swap_interval_p95_ms": 69.329,
+          "paint_p95_ms": 2.221,
+          "peak_worker_pss_bytes": 367953920,
+          "peak_host_pss_bytes": 56684544,
+          "raf_per_s": 44.25,
+          "moves": 90
+        },
+        "zoom": {
+          "swaps_per_s": 14.57,
+          "presented_per_s": 14.24,
+          "interval_p95_ms": 76.31,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": 62.91,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 3020,
+          "swaps": 44,
+          "presented": 43,
+          "swap_interval_p95_ms": 75.345,
+          "paint_p95_ms": 5.899,
+          "peak_worker_pss_bytes": 373692416,
+          "peak_host_pss_bytes": 56684544,
+          "raf_per_s": 43.72,
+          "moves": 1
+        },
+        "combined": {
+          "swaps_per_s": 14.61,
+          "presented_per_s": 14.95,
+          "interval_p95_ms": 76.396,
+          "input_to_swap_p95_ms": 69.041,
+          "acquire_p95_ms": 59.991,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence",
+            "input_to_swap"
+          ],
+          "elapsed_ms": 3011,
+          "swaps": 44,
+          "presented": 45,
+          "swap_interval_p95_ms": 69.041,
+          "paint_p95_ms": 4.552,
+          "peak_worker_pss_bytes": 374532096,
+          "peak_host_pss_bytes": 56688640,
+          "raf_per_s": 43.89,
+          "moves": 89
+        }
+      }
+    },
+    {
+      "name": "candidate_auto",
+      "seconds_per_phase": 5,
+      "renderer": "Mesa Intel(R) UHD Graphics (TGL GT1)",
+      "window": "Mesa Intel(R) UHD Graphics (TGL GT1)",
+      "path": "DMA-BUF / EGL · direct",
+      "gpu_pool_bytes": 59443200,
+      "sandboxed": true,
+      "phases": {
+        "idle": {
+          "swaps_per_s": 18.61,
+          "presented_per_s": 18.61,
+          "interval_p95_ms": 62.437,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": 45.359,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 5052,
+          "swaps": 94,
+          "presented": 94,
+          "swap_interval_p95_ms": 56.33,
+          "paint_p95_ms": 1.166,
+          "peak_worker_pss_bytes": 363284480,
+          "peak_host_pss_bytes": 56385536,
+          "raf_per_s": 19.21,
+          "moves": 0
+        },
+        "move": {
+          "swaps_per_s": 14.81,
+          "presented_per_s": 15.01,
+          "interval_p95_ms": 69.56,
+          "input_to_swap_p95_ms": 68.459,
+          "acquire_p95_ms": 59.031,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 1,
+          "limits": [
+            "lost_samples",
+            "cadence",
+            "input_to_swap"
+          ],
+          "elapsed_ms": 4998,
+          "swaps": 74,
+          "presented": 75,
+          "swap_interval_p95_ms": 68.22,
+          "paint_p95_ms": 2.328,
+          "peak_worker_pss_bytes": 369933312,
+          "peak_host_pss_bytes": 56624128,
+          "raf_per_s": 44.57,
+          "moves": 151
+        },
+        "zoom": {
+          "swaps_per_s": 14.58,
+          "presented_per_s": 14.58,
+          "interval_p95_ms": 76.488,
+          "input_to_swap_p95_ms": null,
+          "acquire_p95_ms": 60.302,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence"
+          ],
+          "elapsed_ms": 5006,
+          "swaps": 73,
+          "presented": 73,
+          "swap_interval_p95_ms": 75.466,
+          "paint_p95_ms": 4.81,
+          "peak_worker_pss_bytes": 374205440,
+          "peak_host_pss_bytes": 56648704,
+          "raf_per_s": 43.75,
+          "moves": 1
+        },
+        "combined": {
+          "swaps_per_s": 14.52,
+          "presented_per_s": 14.52,
+          "interval_p95_ms": 76.386,
+          "input_to_swap_p95_ms": 69.726,
+          "acquire_p95_ms": 60.809,
+          "readback_bytes": 0,
+          "discarded": 0,
+          "lost": 0,
+          "limits": [
+            "cadence",
+            "input_to_swap"
+          ],
+          "elapsed_ms": 5028,
+          "swaps": 73,
+          "presented": 73,
+          "swap_interval_p95_ms": 70.199,
+          "paint_p95_ms": 2.307,
+          "peak_worker_pss_bytes": 376876032,
+          "peak_host_pss_bytes": 56652800,
+          "raf_per_s": 43.81,
+          "moves": 147
+        }
+      }
+    }
+  ]
+}

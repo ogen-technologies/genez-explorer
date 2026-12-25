@@ -1,0 +1,944 @@
+{
+  "schema": 1,
+  "measured_at_utc": "2026-10-19T02:21:22Z",
+  "binary": ".tooling/servo-target/browser/genez-servo",
+  "binary_sha256": "c8d78a2355617755d43585bed3463df70182286dacb2a8ba5b291ec2c1ba6c2c",
+  "binary_size_bytes": 167170232,
+  "binary_build_profile": "browser",
+  "fixture_sha256": "4ff7d8fed6a9f1fbc379b95628bb58b6e148b588f5a0877f2c9f22650ec11c2a",
+  "observer_sha256": "dbc677e066cc63c8bbb37bc45ef405a4903b32d85abdaf0ace38078f6610d2fd",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "cpu_count": 16,
+  "viewport": [
+    3840,
+    2160
+  ],
+  "renderer_requested": "software",
+  "validation_scope": "Worker-level actual PNG decode, CSS/rAF native image pixels, RAW/delta transport and pointer hit-testing.",
+  "notes": [
+    "Ten real HTMLImageElement instances share three deterministic embedded RGB8 PNG bitmaps, each 1024x512.",
+    "Image stripes are encoded bitmap pixels. Region CRCs and observed stripe positions determine visual cadence independently of JS counters.",
+    "rAF applies GSAP-like cubic easing to native transforms and opacity. The GSAP package itself is not part of this offline fixture.",
+    "Includes native render/readback, stdout transport and Python processing; excludes application GPU sharing, desktop presentation and physical display timing.",
+    "The observer and synchronous readback limit measured cadence; pixel_observer_cpu_ms quantifies additional Python work.",
+    "Poll captures can mask missed invalidations; events captures follow worker frame notifications. Static events mode may produce no further captures.",
+    "Warmup excludes decoding and first-visible latency from steady-state samples. Native decode counters and durations remain diagnostics.",
+    "Optional native pointer checks run after sampling with computed image transforms and opacity frozen by CSS; each requested click is dispatched once.",
+    "Use --seconds 20 (or GENEZ_IMAGE_BENCH_SECONDS=20) for longer ABBA comparisons, and --clicks 100 for native hit-testing.",
+    "One generated grayscale PNG data URI is shared by three CSS background-size:cover lanes; a real Image load/decode completes before warmup."
+  ],
+  "cases": [
+    {
+      "mode": "combined",
+      "capture_mode": "events",
+      "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+      "renderer_backend": "software",
+      "native_refresh_rate_hz": 60,
+      "transport": "raw",
+      "first_images_visible_ms": 1625.449,
+      "duration_ms": 10000.141,
+      "capture_count": 123,
+      "captured_frames_per_second": 12.3,
+      "requested_capture_hz": 60,
+      "missed_capture_slots": 477,
+      "capture_roundtrip_ms": {
+        "samples": 123,
+        "min": 54.031,
+        "p50": 61.175,
+        "p95": 68.572,
+        "p99": 80.572,
+        "max": 95.218,
+        "mean": 61.983
+      },
+      "capture_interval_ms": {
+        "samples": 122,
+        "min": 63.465,
+        "p50": 80.007,
+        "p95": 89.827,
+        "p99": 94.713,
+        "max": 111.274,
+        "mean": 81.098
+      },
+      "pixel_observer_cpu_ms": {
+        "samples": 123,
+        "min": 7.876,
+        "p50": 8.443,
+        "p95": 9.407,
+        "p99": 10.023,
+        "max": 13.217,
+        "mean": 8.539
+      },
+      "protocol_bytes_during_sampling": 4114041761,
+      "frame_notifications": 124,
+      "visual": {
+        "css": {
+          "expected_to_animate": true,
+          "distinct_pixel_states": 100,
+          "changed_frames": 120,
+          "visual_updates_per_second": 12.0,
+          "change_interval_ms": {
+            "samples": 120,
+            "min": 63.465,
+            "p50": 80.284,
+            "p95": 90.044,
+            "p99": 164.092,
+            "max": 172.164,
+            "mean": 83.121
+          },
+          "longest_without_pixel_change_ms": 172.164,
+          "intervals_over_50ms": 120,
+          "intervals_over_100ms": 4,
+          "intervals_over_250ms": 0,
+          "position_step_px": {
+            "samples": 125,
+            "min": 0.0,
+            "p50": 6.5,
+            "p95": 34.5,
+            "p99": 37.0,
+            "max": 37.5,
+            "mean": 11.1
+          },
+          "observed_center_range_px": [
+            343.5,
+            798.5
+          ],
+          "missing_marker_frames": 0
+        },
+        "raf": {
+          "expected_to_animate": true,
+          "distinct_pixel_states": 100,
+          "changed_frames": 117,
+          "visual_updates_per_second": 11.7,
+          "change_interval_ms": {
+            "samples": 117,
+            "min": 63.465,
+            "p50": 80.418,
+            "p95": 90.235,
+            "p99": 230.011,
+            "max": 246.995,
+            "mean": 85.253
+          },
+          "longest_without_pixel_change_ms": 246.995,
+          "intervals_over_50ms": 117,
+          "intervals_over_100ms": 5,
+          "intervals_over_250ms": 0,
+          "position_step_px": {
+            "samples": 125,
+            "min": 0.0,
+            "p50": 7.5,
+            "p95": 33.5,
+            "p99": 36.0,
+            "max": 37.0,
+            "mean": 11.04
+          },
+          "observed_center_range_px": [
+            343.5,
+            798.5
+          ],
+          "missing_marker_frames": 0
+        },
+        "tiles": {
+          "expected_to_animate": true,
+          "distinct_pixel_states": 119,
+          "changed_frames": 123,
+          "visual_updates_per_second": 12.3,
+          "change_interval_ms": {
+            "samples": 123,
+            "min": 63.465,
+            "p50": 80.117,
+            "p95": 89.827,
+            "p99": 94.713,
+            "max": 111.274,
+            "mean": 81.094
+          },
+          "longest_without_pixel_change_ms": 111.274,
+          "intervals_over_50ms": 123,
+          "intervals_over_100ms": 1,
+          "intervals_over_250ms": 0,
+          "position_step_px": {
+            "samples": 125,
+            "min": 0.0,
+            "p50": 19.5,
+            "p95": 35.5,
+            "p99": 1334.0,
+            "max": 1336.0,
+            "mean": 39.212
+          },
+          "observed_center_range_px": [
+            36.0,
+            1373.0
+          ],
+          "missing_marker_frames": 0
+        }
+      },
+      "javascript_before": {
+        "mode": "combined",
+        "decoding": "async",
+        "promotion": "transform",
+        "imageCount": 10,
+        "loaded": 10,
+        "failed": 0,
+        "naturalSizes": [
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ]
+        ],
+        "decodeSupported": true,
+        "decoded": 10,
+        "decodeErrors": [],
+        "decodeDurations": [
+          41.35,
+          40.56,
+          39.24,
+          37.93,
+          36.59,
+          35.28,
+          33.989999999999995,
+          32.67999999999999,
+          31.400000000000002,
+          43.31
+        ],
+        "imageErrors": [],
+        "rafFrames": 20,
+        "rafIntervals": [
+          30.060000000000002,
+          195.95999999999998,
+          1.0500000000000114,
+          1255.21,
+          45.57999999999993,
+          8.830000000000155,
+          144.1199999999999,
+          68.05999999999995,
+          68.17000000000007,
+          66.55999999999995,
+          68.56999999999994,
+          66.52000000000021,
+          71.29999999999973,
+          71.25,
+          72.80999999999995,
+          71.10000000000036,
+          71.76999999999998,
+          69.53999999999996,
+          68.19999999999982
+        ],
+        "badRafTimestamps": 0,
+        "hits": {
+          "css": 0,
+          "raf": 0,
+          "tiles": 0,
+          "static": 0
+        },
+        "pointerEvents": [],
+        "firstLoadMs": 44.47,
+        "allLoadedMs": 45.08,
+        "performanceNow": 2632.99,
+        "timeOrigin": 1792376482250.47,
+        "dateNow": 1792376484883,
+        "readyState": "complete",
+        "largeBackground": {
+          "enabled": true,
+          "loaded": true,
+          "decoded": true,
+          "decodeSupported": true,
+          "natural": [
+            5150,
+            3433
+          ],
+          "error": null
+        }
+      },
+      "javascript_after": {
+        "mode": "combined",
+        "decoding": "async",
+        "promotion": "transform",
+        "imageCount": 10,
+        "loaded": 10,
+        "failed": 0,
+        "naturalSizes": [
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ]
+        ],
+        "decodeSupported": true,
+        "decoded": 10,
+        "decodeErrors": [],
+        "decodeDurations": [
+          41.35,
+          40.56,
+          39.24,
+          37.93,
+          36.59,
+          35.28,
+          33.989999999999995,
+          32.67999999999999,
+          31.400000000000002,
+          43.31
+        ],
+        "imageErrors": [],
+        "rafFrames": 145,
+        "rafIntervals": [
+          30.060000000000002,
+          195.95999999999998,
+          1.0500000000000114,
+          1255.21,
+          45.57999999999993,
+          8.830000000000155,
+          144.1199999999999,
+          68.05999999999995,
+          68.17000000000007,
+          66.55999999999995,
+          68.56999999999994,
+          66.52000000000021,
+          71.29999999999973,
+          71.25,
+          72.80999999999995,
+          71.10000000000036,
+          71.76999999999998,
+          69.53999999999996,
+          68.19999999999982,
+          68.96000000000004,
+          0.44000000000005457,
+          60.26999999999998,
+          100.07999999999993,
+          83.23000000000002,
+          83.59000000000015,
+          83.44999999999982,
+          83.63000000000011,
+          82.94000000000005,
+          83.17000000000007,
+          116.77999999999975,
+          83.26000000000022,
+          83.26999999999998,
+          83.36999999999989,
+          83.19999999999982,
+          83.5300000000002,
+          83.15000000000009,
+          83.44000000000005,
+          83.36999999999989,
+          83.33000000000038,
+          83.46000000000004,
+          83.25,
+          83.29999999999927,
+          83.21000000000004,
+          83.38000000000011,
+          83.27000000000044,
+          83.44999999999982,
+          83.26000000000022,
+          83.42999999999938,
+          83.26000000000022,
+          83.25,
+          66.64999999999964,
+          83.49000000000069,
+          83.38000000000011,
+          83.53999999999996,
+          66.42000000000007,
+          66.55999999999949,
+          66.63000000000011,
+          83.73999999999978,
+          66.34000000000015,
+          83.61999999999989,
+          66.46000000000004,
+          83.27000000000044,
+          66.79999999999927,
+          83.33000000000084,
+          83.32999999999993,
+          83.28999999999996,
+          83.38999999999942,
+          83.86999999999989,
+          82.82000000000062,
+          83.30000000000018,
+          66.52999999999975,
+          83.4399999999996,
+          66.5,
+          83.63000000000011,
+          83,
+          83.35000000000036,
+          83.27999999999975,
+          83.68000000000029,
+          66.38000000000011,
+          83.31999999999971,
+          83.44999999999982,
+          83.35000000000036,
+          83.25999999999931,
+          83.3100000000004,
+          83.39000000000033,
+          83.48999999999978,
+          83.35000000000036,
+          83.1899999999996,
+          83.18000000000029,
+          83.50999999999931,
+          83.22999999999956,
+          83.47000000000116,
+          83.42000000000007,
+          83.14999999999964,
+          83.36000000000058,
+          83.34000000000015,
+          83.2599999999984,
+          83.41000000000167,
+          83.29999999999927,
+          83.26000000000022,
+          83.46999999999935,
+          83.31999999999971,
+          83.36000000000058,
+          83.18000000000029,
+          83.48999999999978,
+          83.28999999999905,
+          83.60000000000036,
+          83.20000000000073,
+          83.29999999999927,
+          83.3700000000008,
+          83.28999999999905,
+          83.23999999999978,
+          83.41000000000167,
+          83.17999999999847,
+          66.7400000000016,
+          83.38999999999942,
+          83.29999999999927,
+          83.32999999999993,
+          83.46000000000095,
+          83.26000000000022,
+          83.36999999999898,
+          83.34000000000015,
+          83.21999999999935,
+          83.39000000000124,
+          66.79999999999927,
+          83.46000000000095,
+          66.43000000000029,
+          83.35999999999876,
+          66.57999999999993,
+          83.38000000000102,
+          66.67000000000007,
+          83.19999999999891,
+          66.77000000000044,
+          83.29000000000087,
+          83.28999999999905,
+          83.46999999999935,
+          66.48000000000138,
+          83.60999999999876,
+          66.57999999999993,
+          83.15999999999985,
+          83.47000000000116,
+          83.26000000000022,
+          83.45999999999913,
+          83.25
+        ],
+        "badRafTimestamps": 0,
+        "hits": {
+          "css": 0,
+          "raf": 0,
+          "tiles": 0,
+          "static": 0
+        },
+        "pointerEvents": [],
+        "firstLoadMs": 44.47,
+        "allLoadedMs": 45.08,
+        "performanceNow": 12694.08,
+        "timeOrigin": 1792376482250.47,
+        "dateNow": 1792376494944,
+        "readyState": "complete",
+        "largeBackground": {
+          "enabled": true,
+          "loaded": true,
+          "decoded": true,
+          "decodeSupported": true,
+          "natural": [
+            5150,
+            3433
+          ],
+          "error": null
+        }
+      },
+      "decode_duration_ms_diagnostic": {
+        "samples": 10,
+        "min": 31.4,
+        "p50": 37.26,
+        "p95": 43.31,
+        "p99": 43.31,
+        "max": 43.31,
+        "mean": 37.233
+      },
+      "native_pointer_clicks": {
+        "expected": 40,
+        "actual": 40,
+        "passed": true,
+        "animation_state": {
+          "method": "Native computed transform/opacity frozen by CSS cascade after sampling",
+          "values": [
+            {
+              "selector": "#cssImage",
+              "transform": "matrix3d(1.03637, 0, 0, 0, 0, 1.03637, 0, 0, 0, 0, 1, 0, 33.3714, 0, 0, 1)",
+              "opacity": "0.736222"
+            },
+            {
+              "selector": "#rafImage",
+              "transform": "matrix3d(1.03437, 0, 0, 0, 0, 1.03437, 0, 0, 0, 0, 1, 0, 22.8671, 0, 0, 1)",
+              "opacity": "0.731116"
+            },
+            {
+              "selector": "#tiles",
+              "transform": "matrix3d(1.08578, 0, 0, 0, 0, 1.08578, 0, 0, 0, 0, 1, 0, -870.637, 0, 0, 1)",
+              "opacity": "0.989142"
+            }
+          ]
+        },
+        "dispatch_and_observation_ms": {
+          "samples": 40,
+          "min": 4.968,
+          "p50": 19.615,
+          "p95": 26.855,
+          "p99": 27.321,
+          "max": 27.321,
+          "mean": 18.725
+        },
+        "attempts": [
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 0,
+            "after": 1,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 22.418
+          },
+          {
+            "target": "css",
+            "x": 369.5,
+            "y": 397,
+            "before": 0,
+            "after": 1,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 9.753
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 1,
+            "after": 2,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 21.986
+          },
+          {
+            "target": "raf",
+            "x": 362.0,
+            "y": 1079,
+            "before": 0,
+            "after": 1,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 4.968
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 2,
+            "after": 3,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 21.912
+          },
+          {
+            "target": "css",
+            "x": 369.5,
+            "y": 397,
+            "before": 1,
+            "after": 2,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 9.446
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 3,
+            "after": 4,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 22.932
+          },
+          {
+            "target": "raf",
+            "x": 362.0,
+            "y": 1079,
+            "before": 1,
+            "after": 2,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 10.568
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 4,
+            "after": 5,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 23.84
+          },
+          {
+            "target": "css",
+            "x": 369.5,
+            "y": 397,
+            "before": 2,
+            "after": 3,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 10.378
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 5,
+            "after": 6,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 24.694
+          },
+          {
+            "target": "raf",
+            "x": 362.0,
+            "y": 1079,
+            "before": 2,
+            "after": 3,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 14.805
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 6,
+            "after": 7,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 24.409
+          },
+          {
+            "target": "css",
+            "x": 369.5,
+            "y": 397,
+            "before": 3,
+            "after": 4,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 18.565
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 7,
+            "after": 8,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 24.227
+          },
+          {
+            "target": "raf",
+            "x": 362.0,
+            "y": 1079,
+            "before": 3,
+            "after": 4,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 18.12
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 8,
+            "after": 9,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 22.664
+          },
+          {
+            "target": "css",
+            "x": 369.5,
+            "y": 397,
+            "before": 4,
+            "after": 5,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 14.095
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 9,
+            "after": 10,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 18.754
+          },
+          {
+            "target": "raf",
+            "x": 362.0,
+            "y": 1079,
+            "before": 4,
+            "after": 5,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 9.406
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 10,
+            "after": 11,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 22.846
+          },
+          {
+            "target": "css",
+            "x": 369.5,
+            "y": 397,
+            "before": 5,
+            "after": 6,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 9.511
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 11,
+            "after": 12,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 23.375
+          },
+          {
+            "target": "raf",
+            "x": 362.0,
+            "y": 1079,
+            "before": 5,
+            "after": 6,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 14.394
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 12,
+            "after": 13,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 24.099
+          },
+          {
+            "target": "css",
+            "x": 369.5,
+            "y": 397,
+            "before": 6,
+            "after": 7,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 15.12
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 13,
+            "after": 14,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 23.3
+          },
+          {
+            "target": "raf",
+            "x": 362.0,
+            "y": 1079,
+            "before": 6,
+            "after": 7,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 14.91
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 14,
+            "after": 15,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 22.651
+          },
+          {
+            "target": "css",
+            "x": 369.5,
+            "y": 397,
+            "before": 7,
+            "after": 8,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 13.966
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 15,
+            "after": 16,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 27.1
+          },
+          {
+            "target": "raf",
+            "x": 362.0,
+            "y": 1079,
+            "before": 7,
+            "after": 8,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 18.866
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 16,
+            "after": 17,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 26.855
+          },
+          {
+            "target": "css",
+            "x": 369.5,
+            "y": 397,
+            "before": 8,
+            "after": 9,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 19.209
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 17,
+            "after": 18,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 27.321
+          },
+          {
+            "target": "raf",
+            "x": 362.0,
+            "y": 1079,
+            "before": 8,
+            "after": 9,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 14.999
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 18,
+            "after": 19,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 23.566
+          },
+          {
+            "target": "css",
+            "x": 369.5,
+            "y": 397,
+            "before": 9,
+            "after": 10,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 20.021
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 19,
+            "after": 20,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 23.408
+          },
+          {
+            "target": "raf",
+            "x": 362.0,
+            "y": 1079,
+            "before": 9,
+            "after": 10,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 15.551
+          }
+        ]
+      },
+      "failures": [],
+      "passed": true,
+      "console": []
+    }
+  ],
+  "large_background": {
+    "width": 5150,
+    "height": 3433,
+    "color_type": "grayscale8",
+    "rgba_decoded_bytes": 70719800,
+    "encoded_bytes": 112393,
+    "source_sha256": "120f73bcf952732a4c21be42cff06438d800be3c168c9265e2d4c8a4290008eb"
+  },
+  "effective_fixture_sha256": "0e53e11a43a1eb5f95914bcb80000383fd0bcb47287919aa14d66c905506b8e3"
+}

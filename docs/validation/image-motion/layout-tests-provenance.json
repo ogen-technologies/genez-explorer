@@ -1,0 +1,47 @@
+{
+  "observed_at_utc": "2026-10-19T02:15:08.813093+00:00",
+  "method": "Standalone rustc --test harness; helper and its three unit tests are copied verbatim from the vendored production source, with only the original WebRender LayoutTransform import supplied. Cached production euclid and webrender_api rlibs are linked; no Cargo or Servo rebuild.",
+  "source": {
+    "path": "engines/genez-servo/vendor/servo-layout/display_list/stacking_context.rs",
+    "sha256": "740663eb20dfbbb31ce9b7ea6204717e9753ced71c6e08da3ceaa4cea5222765"
+  },
+  "extraction_start_line": 1470,
+  "harness": {
+    "path": ".tooling/validation/image-motion/layout-tests-extracted.rs",
+    "sha256": "b35743b3ae07ded9ab4c386a4e2b2520e2a9a509735227545864e2410b1b226a"
+  },
+  "dependencies": [
+    {
+      "path": ".tooling/servo-target/browser/deps/libeuclid-7d548db441eb8613.rlib",
+      "sha256": "55125ecf600ef41d60b55602550a1c79339b199353448c2b8b6de4590cb699b2"
+    },
+    {
+      "path": ".tooling/servo-target/browser/deps/libwebrender_api-a2faa674ec212790.rlib",
+      "sha256": "d2fa37c779a90edcc34ccc1758e278b25ab7558cb7f6f257c16885e4308a2660"
+    }
+  ],
+  "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "compile_exit_code": 0,
+  "compile_ms": 94.268,
+  "test_exit_code": 0,
+  "test_ms": 1.221,
+  "command": [
+    ".tooling/rust/bin/rustc",
+    "--test",
+    "--edition=2024",
+    "--crate-name",
+    "genez_layout_transform_tests",
+    ".tooling/validation/image-motion/layout-tests-extracted.rs",
+    "--extern",
+    "euclid=.tooling/servo-target/browser/deps/libeuclid-7d548db441eb8613.rlib",
+    "--extern",
+    "webrender_api=.tooling/servo-target/browser/deps/libwebrender_api-a2faa674ec212790.rlib",
+    "-L",
+    "dependency=.tooling/servo-target/browser/deps",
+    "-o",
+    ".tooling/validation/image-motion/layout-tests-extracted"
+  ],
+  "limitations": [
+    "These are the exact pure helper unit tests, executed outside the servo-layout crate test target; this does not run the whole layout test suite. The production crate compilation and browser pixel regressions are validated separately."
+  ]
+}

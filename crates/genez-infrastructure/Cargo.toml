@@ -1,0 +1,50 @@
+[package]
+name = "genez-infrastructure"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[features]
+test-keyring = []
+production = ["genez-sandbox/production"]
+
+[dependencies]
+genez-worker.workspace = true
+genez-sandbox.workspace = true
+genez-gpu.workspace = true
+genez-application.workspace = true
+genez-engine.workspace = true
+genez-domain.workspace = true
+genez-script.workspace = true
+reqwest.workspace = true
+tokio = {version="1", features=["net"]}
+socket2 = { version = "0.6", features = ["all"] }
+zbus = "4.4.0"
+futures-lite = "2"
+concurrent-queue = "=2.5.0"
+serde.workspace = true
+serde_json.workspace = true
+url.workspace = true
+base64 = "0.22.1"
+encoding_rs = "0.8.41"
+mime = "0.3.17"
+tempfile = "3.27.0"
+getrandom = "=0.3.4"
+sha2 = "0.10"
+gen-cypher = { path = "../../gen-cypher", version = "=7.0.0" }
+genez-xgen-v3-reader = { version = "=1.0.0", path = "../../gen-cypher/migration" }
+argon2 = { version = "=0.6.0", default-features = false, features = ["alloc", "zeroize"] }
+hkdf = "=0.12.4"
+sha3 = { version = "=0.10.9", features = ["zeroize"] }
+zeroize = "=1.9.0"
+
+[target.'cfg(unix)'.dependencies]
+nix = { workspace = true, features = ["fs"] }
+
+[dev-dependencies]
+flate2 = "1.1"
+brotli = "8.0"
+
+[lints]
+workspace = true

@@ -1,0 +1,91 @@
+{
+  "date_utc": "2026-10-18T00:19:59.457675+00:00",
+  "scope": "Frameless native browser-window resizing; desktop-only change",
+  "implementation": {
+    "controller": "apps/genez-desktop/src/window_chrome.rs",
+    "native_command": "ViewportCommand::BeginResize",
+    "edge_points": 6,
+    "corner_points": 14,
+    "minimum_window_points": [
+      900,
+      620
+    ],
+    "removed_foreground_resize_areas": 8,
+    "new_dependencies": [],
+    "timer_or_polling_added": false,
+    "web_viewport_margins_added": false,
+    "primary_button_press_only": true,
+    "latest_button_event_must_be_primary_press": true,
+    "disabled_when_maximized_or_fullscreen": true,
+    "resets_after_pointer_gone_or_focus_loss": true
+  },
+  "validation": {
+    "desktop_tests": {
+      "passed": 43,
+      "failed": 0,
+      "ignored": 1,
+      "ignored_reason": "Explicit CPU presentation microbenchmark"
+    },
+    "tests_added": {
+      "unit": 1,
+      "integration": 4
+    },
+    "resize_combinations": 72,
+    "directions": 8,
+    "scale_factors": [
+      1,
+      1.25,
+      2
+    ],
+    "panels": [
+      "none",
+      "navigation",
+      "privacy"
+    ],
+    "cases": [
+      "One native command on initial press without movement",
+      "Gesture and release never click through to the page or chrome",
+      "Secondary-button presses, existing page drags and completed press batches cannot start resize",
+      "An intervening secondary release invalidates a Wayland press serial",
+      "Maximized/fullscreen modes do not resize",
+      "PointerGone/focus loss and a subsequent normal page press recover correctly"
+    ],
+    "clippy": {
+      "all_targets": true,
+      "no_deps": true,
+      "deny_warnings": true,
+      "passed": true
+    },
+    "desktop_build": {
+      "profile": "browser",
+      "offline": true,
+      "locked": true,
+      "passed": true
+    },
+    "rustfmt": "5 modified Rust files parsed and formatted",
+    "diff_check": "passed",
+    "installed_internal_smoke": "Interface native vérifiée : 5 vues rendues, 32654 sommets tessellés, 240 commandes HTML/CSS peintes.",
+    "installed_servo_smoke": "Interface Servo vérifiée : 5 vues, 35312 sommets tessellés, 2 images réelles présentées, 1264×765 pixels, deux clics DOM : compteur=2."
+  },
+  "installed_desktop": {
+    "path": "target/debug/genez",
+    "sha256": "bc3def0260969b6c37b611476a84344a922429b65ce0f5e2c24fddcabf37a953"
+  },
+  "existing_servo": {
+    "path": ".tooling/servo-target/debug/genez-servo",
+    "sha256": "f19309001b2d5b81e846ce61bf3d37b7bb8ccaf8f724f9ac31aa7cac7e204f39",
+    "rebuilt": false
+  },
+  "logs": [
+    ".tooling/validation/window-resize-build.log",
+    ".tooling/validation/window-resize-clippy.log",
+    ".tooling/validation/window-resize-internal-smoke.log",
+    ".tooling/validation/window-resize-servo-smoke.log",
+    ".tooling/validation/window-resize-tests.log"
+  ],
+  "limits": [
+    "Tests verify native viewport commands and input ownership; no physical desktop window-manager drag was exercised",
+    "Wayland/X11 integration inspected in local upstream source; no physical Wayland, X11 or Windows desktop drag tested",
+    "No additional Internet navigation, hardware GPU or performance benchmark run"
+  ]
+}

@@ -1,0 +1,24 @@
+[package]
+name = "genez-media-gstreamer"
+version = "1.0.0"
+edition = "2021"
+license = "MPL-2.0"
+description = "Genez native Linux GStreamer audio/video adapter for Servo media traits"
+
+[dependencies]
+rustix = { version = "1.1.5", features = ["fs"] }
+libloading = "0.8.9"
+servo-base = "=0.7.0"
+servo-media = "=0.7.0"
+servo-media-audio = "=0.7.0"
+servo-media-player = "=0.7.0"
+servo-media-streams = "=0.7.0"
+servo-media-traits = "=0.7.0"
+servo-media-webrtc = "=0.7.0"
+ipc-channel = { version = "=0.23.0", features = ["force-inprocess"] }
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "deny"

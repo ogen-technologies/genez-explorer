@@ -1,0 +1,14 @@
+{
+  "target/debug/genez": {
+    "sha256": "b38c448c3c4fd598c1cba8ce8e83e7ebf7aab61ca9c426096a0359185df9d5b9",
+    "size_bytes": 31174232
+  },
+  "target/debug/genez-inspect": {
+    "sha256": "d57eaeaf854c0496cfebc46e9f96bacf8f58c462bbde57791b0af9ba58e9edc2",
+    "size_bytes": 17484672
+  },
+  ".tooling/servo-target/debug/genez-servo": {
+    "sha256": "f89c7b3c8ca891db8947a1f6139ef741b448c1de3410fc263bd7083ae837b182",
+    "size_bytes": 125771200
+  }
+}

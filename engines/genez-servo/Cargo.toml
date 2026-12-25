@@ -1,0 +1,75 @@
+[package]
+name = "genez-servo"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.89"
+license = "GPL-3.0-only"
+description = "Isolated Servo standards-engine adapter with a policy-controlled host network broker"
+
+# Deliberately separate: the default Genez build does not compile Servo.
+[workspace]
+
+[features]
+production = ["genez-sandbox/production"]
+default = ["runtime", "native-media", "webgl"]
+runtime = ["dep:servo", "dep:dpi", "dep:http", "dep:rustls", "dep:image", "dep:ipc-channel", "dep:genez-gpu"]
+native-media = ["runtime", "servo/media-native-gstreamer", "dep:genez-media-gstreamer"]
+webgl = ["runtime", "servo/webgl"]
+
+[dependencies]
+genez-worker = { version = "=1.0.0", path = "../../crates/genez-worker" }
+genez-sandbox = { version = "=1.0.0", path = "../../crates/genez-sandbox" }
+genez-domain = { version = "=1.0.0", path = "../../crates/genez-domain" }
+genez-gpu = { version = "=1.0.0", path = "../../crates/genez-gpu", optional = true }
+genez-media-gstreamer = { version = "=1.0.0", path = "media-backend", optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+zeroize = "1.9"
+url = "2.5"
+servo = { version = "=0.7.0", optional = true, default-features = false, features = ["bundled", "webcrypto", "js_jit"] }
+dpi = { version = "0.1", optional = true }
+http = { version = "1.4", optional = true }
+rustls = { version = "0.23", optional = true, default-features = false, features = ["aws_lc_rs", "std"] }
+base64 = "0.22"
+image = { version = "0.25", optional = true, default-features = false, features = ["png"] }
+# The JSONL worker is the process boundary. Servo's internal channels stay in
+# this process and need no Unix sockets or elevated socket-buffer permissions.
+ipc-channel = { version = "=0.23.0", optional = true, features = ["force-inprocess"] }
+
+[[bin]]
+name = "genez-servo"
+path = "src/main.rs"
+required-features = ["runtime"]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.browser]
+inherits = "release"
+opt-level = 3
+lto = false
+codegen-units = 16
+strip = "debuginfo"
+
+
+# Native enforcement hooks retain Fetch/CORS and make privacy policies explicit.
+[patch.crates-io]
+webdriver = { path = "vendor/webdriver" }
+sea-query-rusqlite = { path = "vendor/sea-query-rusqlite" }
+servo-net = { path = "vendor/servo-net" }
+servo-net-traits = { path = "vendor/servo-net-traits" }
+servo-config = { path = "vendor/servo-config" }
+servo-script = { path = "vendor/servo-script" }
+servo-storage = { path = "vendor/servo-storage" }
+servo = { path = "vendor/servo" }
+servo-paint = { path = "vendor/servo-paint" }
+servo-paint-api = { path = "vendor/servo-paint-api" }
+servo-script-bindings = { path = "vendor/servo-script-bindings" }
+servo-layout = { path = "vendor/servo-layout" }
+surfman = { path = "vendor/surfman" }
+stylo = { path = "vendor/stylo" }
+webrender = { path = "vendor/webrender" }

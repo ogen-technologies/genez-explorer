@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "target": "https://www.ogen-technologies.com/",
+  "binary": ".tooling/validation/image-motion/before-servo",
+  "binary_sha256": "742b3831a002015792778cdf240c2a571fd72fd36ee475364b25c62d59fbd3c7",
+  "scope": "Real HTTPS native navigation; read-only DOM and native scrolling; no timing benchmark.",
+  "requested_renderer": "software",
+  "settings": "Actual default Standard, GENEZ_SERVO_SETTINGS removed",
+  "hardware_drm_access": false,
+  "snapshots": [
+    {
+      "file": ".tooling/validation/image-motion/site-native-before-0.png",
+      "size": [
+        1280,
+        900
+      ],
+      "sha256": "0c54c208e82bf846fb04b3f33772e89e0a90eea6e9ed292c9f8c79ca3a1a5d41"
+    }
+  ],
+  "states": [
+    {
+      "url": "https://www.ogen-technologies.com/",
+      "title": "Error loading page",
+      "ready": "complete",
+      "viewport": [
+        1280,
+        900
+      ],
+      "scroll": [
+        0,
+        0
+      ],
+      "dimensions": [
+        1280,
+        54
+      ],
+      "bodyText": "Could not load the requested page: client error (Connect)",
+      "scripts": [],
+      "nuxtPresent": false,
+      "nuxtAppPresent": false,
+      "gsapType": "undefined",
+      "imageCount": 0,
+      "images": [],
+      "resources": [],
+      "api": {
+        "requestAnimationFrame": "function",
+        "imageDecode": "function"
+      },
+      "ua": "Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Servo/0.7.0 Firefox/153.0 Genez/0.1",
+      "hardwareConcurrency": 16
+    }
+  ],
+  "proxy_environment_names": [],
+  "ready": {
+    "event": "ready",
+    "engine": "Servo",
+    "version": "0.7.0",
+    "network": "native-servo",
+    "document_bytes": true,
+    "native_network": true,
+    "native_navigation": true,
+    "raw_frames": true,
+    "delta_frames": true,
+    "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+    "renderer_backend": "software",
+    "audio_backend": "gstreamer-native",
+    "media_source": true,
+    "webgl": true,
+    "web_animations": false,
+    "refresh_rate_hz": 60,
+    "focus_events": true,
+    "visibility_events": true,
+    "advanced_input": true,
+    "cursor_events": true,
+    "image_channel": false,
+    "gpu_frames": false,
+    "gpu_formats": [],
+    "external_begin_frame": true
+  },
+  "load_complete": {
+    "event": "load",
+    "tab": 1,
+    "status": "Complete"
+  },
+  "outcome": "NETWORK_ERROR_DOCUMENT",
+  "events": [
+    {
+      "event": "ready",
+      "engine": "Servo",
+      "version": "0.7.0",
+      "network": "native-servo",
+      "document_bytes": true,
+      "native_network": true,
+      "native_navigation": true,
+      "raw_frames": true,
+      "delta_frames": true,
+      "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+      "renderer_backend": "software",
+      "audio_backend": "gstreamer-native",
+      "media_source": true,
+      "webgl": true,
+      "web_animations": false,
+      "refresh_rate_hz": 60,
+      "focus_events": true,
+      "visibility_events": true,
+      "advanced_input": true,
+      "cursor_events": true,
+      "image_channel": false,
+      "gpu_frames": false,
+      "gpu_formats": [],
+      "external_begin_frame": true
+    },
+    {
+      "event": "accepted",
+      "id": 1,
+      "tab": 1
+    },
+    {
+      "event": "resource",
+      "tab": 1,
+      "url": "https://www.ogen-technologies.com/",
+      "kind": "Document",
+      "allowed": true,
+      "reason": "Native Servo request; response remains inside the page process",
+      "bytes": 0
+    },
+    {
+      "event": "navigation",
+      "tab": 1,
+      "url": "https://www.ogen-technologies.com/"
+    },
+    {
+      "event": "history",
+      "tab": 1,
+      "entries": [
+        "https://www.ogen-technologies.com/"
+      ],
+      "current": 0
+    },
+    {
+      "event": "title",
+      "tab": 1,
+      "title": ""
+    },
+    {
+      "event": "title",
+      "tab": 1,
+      "title": "Error loading page"
+    },
+    {
+      "event": "load",
+      "tab": 1,
+      "status": "HeadParsed"
+    },
+    {
+      "event": "frame",
+      "tab": 1
+    },
+    {
+      "event": "load",
+      "tab": 1,
+      "status": "Complete"
+    },
+    {
+      "event": "evaluation",
+      "id": 2,
+      "tab": 1
+    },
+    {
+      "event": "screenshot",
+      "id": 3,
+      "tab": 1,
+      "width": 1280,
+      "height": 900
+    }
+  ],
+  "stderr": [],
+  "worker_exit": 0,
+  "os_socket_preconditions": {
+    "AF_INET": {
+      "stream_socket_creation": "denied",
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted"
+    },
+    "AF_INET6": {
+      "stream_socket_creation": "denied",
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted"
+    },
+    "AF_UNIX": {
+      "stream_socket_creation": "allowed"
+    },
+    "AF_UNIX_socketpair": {
+      "socketpair": "allowed"
+    }
+  }
+}

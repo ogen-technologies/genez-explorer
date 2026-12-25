@@ -1,0 +1,221 @@
+{
+  "validated_at_utc": "2026-10-17T20:31:24.862382+00:00",
+  "rust": "1.99.1",
+  "platform": "Linux x86_64",
+  "engine": "Servo 0.7.0, native Standard transport, optional brokered profiles; six vendored patches",
+  "workspace_tests": 220,
+  "servo_browser_integration_tests": 11,
+  "servo_package_tests": 26,
+  "total_passed_tests": 258,
+  "workspace_ignored_servo_tests_executed_separately": 11,
+  "servo_protocol_tests_without_native_dependencies": 14,
+  "checks": {
+    "workspace_fmt": "passed",
+    "workspace_check": "passed",
+    "workspace_clippy": "passed: browser profile, all targets, -D warnings",
+    "workspace_build": "passed: browser optimized profile",
+    "servo_fmt": "passed",
+    "servo_check": "passed",
+    "servo_clippy": "passed: browser profile, all targets, -D warnings",
+    "servo_build": "passed: browser optimized profile",
+    "native_patch_reproduction": "passed: six archives, 1022 files, 22 modified",
+    "documentation_links": "passed: updated performance, architecture, validation and engine documents",
+    "captured_google_decoding": "passed",
+    "captured_google_servo_document_and_accented_form": "passed",
+    "git_diff_whitespace": "passed",
+    "retained_executables_after_cleanup": "passed: desktop Servo/internal smoke, CLI Servo demo and native PNG smoke after cleanup and strip",
+    "standard_native_memory_scenarios": "passed",
+    "standard_native_http_and_websocket_scenarios": "skipped: sandbox denies socket creation (EPERM), exit 77",
+    "native_ui_preview": "passed at three sizes; software rasterization of actual egui output",
+    "native_ui_pointer_and_unicode_search": "passed",
+    "servo_input_backpressure": "passed",
+    "presentation_microbenchmark": "passed: one ignored benchmark executed separately",
+    "engine_performance_benchmark": "passed: raw and PNG, 24 samples each on two fixtures, same installed executable SHA256"
+  },
+  "upstream_dependency_warnings": "Vendored Servo dependencies retain upstream warnings; primary Genez Clippy -D warnings passes.",
+  "desktop_servo_smoke": "Interface Servo vérifiée : 5 vues, 56508 sommets tessellés, 2 images réelles présentées, 1112×748 pixels, deux clics DOM : compteur=2.",
+  "desktop_internal_smoke": "Interface native vérifiée : 5 vues rendues, 51938 sommets tessellés, 240 commandes HTML/CSS peintes.",
+  "servo_broker_smoke": "Servo broker: binary PNG, redirected CSS base URL, ES modules/TLA, custom UA, CSP intersection, MIME/nosniff, privacy, navigation, fragment, scroll, ping, 64-resource bound/15s cancellation JavaScript policy and LockedDown local laboratory: OK (.tooling/validation/standard-servo-broker.png)",
+  "servo_offline_smoke": "Servo DOM, ES modules/TLA, CSS Grid/CSSOM, click/pointer, native cookie/storage denial, cookie/storage rejection, blocked third party, resize, two tabs and PNG: OK (docs/validation/servo-standards.png)",
+  "servo_privacy_smoke": [
+    "Servo native privacy/CORS (RejectAll): real origin, cookie rejection, native storage policy/metadata/clear, same-origin fetch, allowed/denied CORS, preflight, POST rejection: OK",
+    "Servo native privacy/CORS (PageMemory): real origin, cookie rejection, native storage policy/metadata/clear, same-origin fetch, allowed/denied CORS, preflight, POST rejection: OK",
+    "Servo native local-host storage (https://127.0.0.1): metadata, quota rejection and ordered purge acknowledgment: OK",
+    "Servo native local-host storage (https://localhost): metadata, quota rejection and ordered purge acknowledgment: OK",
+    "Servo native local-host storage (https://[::1]): metadata, quota rejection and ordered purge acknowledgment: OK"
+  ],
+  "artifacts": {
+    "internal-core.png": "0336bcd8b9bd5d13cc442fc3e0c99d67b5289b498ca55e8a37c5f237c0357931",
+    "internal-core.svg": "ed94ca35913b2b4b41cf948e470c0a80442bb83bd4c4a7aa4f0749f66c0b0af2",
+    "servo-browser-page.png": "e031d86cd1240437fc3008689891c5832b8c46fcd355d7a8cc6465516c9c91b0",
+    "servo-standards.png": "e7f299e9939ea5a33452c3e03d89e05af635d567febfa554512cc9fbd3bb0261",
+    "google-encoding.png": "865c2183bc8cea921c0a474928cff1616f6a51f791f9384af977beca2a7a1118",
+    "genez-home.png": "e8e84651fb50e83756ea40206e9510033499f4693652de01fbed3851f71ef5a9",
+    "genez-home-medium.png": "4b6af0c5f1f71ac899b94d418c6b72d0e1d4416d974365d4fa077fa2609d3095",
+    "genez-home-compact.png": "3e5b337917884d4382005f014bc7c8cc75709620c670ee6ff777ccbf6ad1656f",
+    "chrome-refined.png": "52f67ed088a5f80543fab0be4c527f6315b48e396959a6d22fcae7b7fa029eac",
+    "chrome-editing.png": "a626c72f51a27fd47497553c729c5b7aad5529622a2014682395abf962f38a72",
+    "perf-before.json": "65730d3ed68544dfc9142c7fbb27481b5630103dbe79d7cc57bb3dc17baf1483",
+    "perf-before-visible.json": "4c61b8f0a8d95024a469ae0974a1a628f3573f1cae0965dd84eb856421acd4cd",
+    "perf-after.json": "a284b6f294b8772f19910cc8ff0e5395a37e90a61214274c2ad58fd153a79a20",
+    "perf-after-png.json": "1cb1c469a7eb01f255742f88f7b3daceca1badf5185d8b4b45210fba87000f1f",
+    "perf-presentation.json": "09cef0bf183afaf76d3a28adbaa804e12b5a7c3b81dbac143c795f7ce4ddb3c1"
+  },
+  "native_patch_sha256": "753392949133bf372b7046238a1e5d799671b7f381042ef17aebdfc6ca351bfa",
+  "limitations": [
+    "Standard memory scenarios use real Servo/JS/cookies/storage with intercepted HTTP fixtures; real native TCP/HTTP/WebSocket tests are skipped due to sandbox EPERM.",
+    "Desktop views rendered offscreen; no interactive X11/Wayland session or full Internet browsing validated here.",
+    "Standard uses native request bodies and browser networking; optional protected profiles retain GET/HEAD/OPTIONS broker restrictions.",
+    "Standard cookies and site storage persist within one tab across navigation, but are not shared across tabs or persisted after process closure.",
+    "IndexedDB disabled due to incomplete native transactions; permissions, clipboard/IME, multimedia and GPU APIs remain incomplete.",
+    "Stop is best-effort window.stop(); complete SameSite/partitioning and an OS sandbox are not provided.",
+    "Standard request observations do not measure HTTP response success, volume or initial DOM inventory."
+  ],
+  "captured_google_decoding_tests": 1,
+  "workspace_ignored_capture_tests_executed_separately": 1,
+  "servo_forms_scenarios": 18,
+  "captured_google_validation": {
+    "source": "Actual HTTP response captured with curl from Google.fr, redirected to Google.com; replayed in real Servo.",
+    "content_type": "text/html; charset=ISO-8859-1",
+    "native_character_set": "windows-1252",
+    "french_accents": "passed",
+    "accented_get_query": "Rust café -> q=Rust+caf%E9 with ie=ISO-8859-1",
+    "live_browser_network_tested": false,
+    "uncaptured_subresources_denied": 6,
+    "capture": "google-encoding.png",
+    "input_bytes_sha256": "b1fb90002f0bdd8758773a3694672f5a8da1ddcf5028da1147bcee8c4cd1e51d"
+  },
+  "default_profile": "Standard",
+  "desktop_default_engine": "Servo required; internal laboratory is explicit",
+  "standard_native_memory_scenarios": [
+    "Standard native memory: default profile, initial fragment, real cookies/HttpOnly, local/session storage across POST/navigation/history/reload, opaque sandbox and ordinary frames, Blob Worker, eval, server CSP, and bounded native history: OK",
+    "Standard built-in local document: fetch, frames, images and HTTP/Blob worker attempts never authorize outbound networking: OK",
+    "Standard native JavaScript-off: page scripts disabled natively, pointer HTML POST remains functional: OK"
+  ],
+  "standard_native_network_scenarios": {
+    "status": "skipped",
+    "exit_code": 77,
+    "reason": "socket creation denied by execution sandbox; no native HTTP/WS success claimed",
+    "script": "engines/genez-servo/tests/standard_network_smoke.py"
+  },
+  "cleanup": {
+    "before_gib": 3.63,
+    "after_gib": 1.4,
+    "freed_gib": 2.23,
+    "kept": "Sources, UI assets and captures, runnable desktop/CLI/Servo executables, native libraries, local Rust and compressed dependency cache."
+  },
+  "native_ui": {
+    "status": "passed: actual egui meshes, fonts and textures rendered offscreen",
+    "sizes": [
+      [
+        1774,
+        887
+      ],
+      [
+        1320,
+        860
+      ],
+      [
+        900,
+        620
+      ]
+    ],
+    "new_tests": 14,
+    "new_tests_scope": "8 bounded Servo mailbox/writer tests, 2 CPU raster tests, 4 UI history/favorite/pointer/search regressions",
+    "servo_browser_integration_tests_rerun": 10,
+    "native_engine_validation": "Engine package and captured HTTP validations retained from prior lot; native engine source unchanged by UI redesign.",
+    "interactive_session_validated": false,
+    "unimplemented": [
+      "wallet connection/signing",
+      "local AI",
+      "extensions",
+      "download manager",
+      "live news feed"
+    ]
+  },
+  "chrome_refinements": {
+    "desktop_tests": 22,
+    "new_tests": 4,
+    "layout_widths_points": [
+      900,
+      1320,
+      1521,
+      1774
+    ],
+    "native_scales": [
+      1.0,
+      1.25,
+      2.0
+    ],
+    "url_states": [
+      "compact resting",
+      "full editing with selection",
+      "Escape cancellation",
+      "pointer blur cancellation"
+    ],
+    "geometry": "shared 56pt rows; 40pt address/tabs; aligned 36pt controls; centered arrow and lock outlines",
+    "captures": "actual egui chrome with long test URL/title; top 112 points only, no web page fixture claimed as real Internet browsing",
+    "real_servo_scroll": "confirmed: egui downward delta -96 converted to Servo +96 moves scrollY from 0 to 96",
+    "native_engine_sources_changed": false,
+    "clippy_all_targets": "passed: -D warnings",
+    "workspace_full_test_baseline": "209 tests from preceding redesign; only desktop package rerun for these presentation changes",
+    "cleanup": {
+      "before_gib": 3.07,
+      "after_gib": 1.4,
+      "freed_gib": 1.67
+    },
+    "retained_executable_smoke": "Interface Servo vérifiée : 5 vues, 56508 sommets tessellés, 2 images réelles présentées, 1112×748 pixels, deux clics DOM : compteur=2."
+  },
+  "workspace_ignored_tests": 13,
+  "build_profile": "browser (release, opt-level=3, no LTO)",
+  "performance": {
+    "report": "docs/performance.md",
+    "engine_raw": "docs/validation/perf-after.json",
+    "engine_png_same_optimized_binary": "docs/validation/perf-after-png.json",
+    "engine_before": "docs/validation/perf-before-visible.json",
+    "presentation": "docs/validation/perf-presentation.json",
+    "summary": {
+      "article": {
+        "before_changed_capture_p50_ms": 416.703,
+        "after_changed_capture_p50_ms": 15.457,
+        "after_changed_capture_p95_ms": 18.949,
+        "raw_snapshot_p50_ms": 3.338,
+        "shader_cache_disabled_nonblank_snapshot_ms": 650.63
+      },
+      "cards": {
+        "before_changed_capture_p50_ms": 864.171,
+        "after_changed_capture_p50_ms": 23.74,
+        "after_changed_capture_p95_ms": 28.658,
+        "raw_snapshot_p50_ms": 3.087,
+        "shader_cache_disabled_nonblank_snapshot_ms": 1230.848
+      }
+    },
+    "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+    "backend": "software",
+    "functional_test_count_excludes_presentation_microbenchmark": true,
+    "measurement_limits": "Offline deterministic fixtures, host-specific; no Internet, physical display or competing-browser timing. Production profile and code changed together. GPU uploads excluded."
+  },
+  "retained_executables": {
+    "target/debug/genez": {
+      "sha256": "6956e8ff8ecf90ff2095de0fd98a0850690182f5aa0b13052d3cc421c560de7c",
+      "bytes": 33573440,
+      "profile": "browser"
+    },
+    "target/debug/genez-inspect": {
+      "sha256": "978bf0634c8be4c4aa2219947735f15919aee5d1f512201a72ecd54be6612883",
+      "bytes": 17177544,
+      "profile": "browser"
+    },
+    ".tooling/servo-target/debug/genez-servo": {
+      "sha256": "20cc1bd5c645f4301a6408c84abde7b9d558f43a86a336bfc1251fd06bafd0f2",
+      "bytes": 118528768,
+      "profile": "browser"
+    }
+  },
+  "performance_cleanup": {
+    "before_gib": 7.62,
+    "after_gib": 1.27,
+    "freed_gib": 6.35,
+    "log": ".tooling/validation/perf-clean-local.log"
+  }
+}

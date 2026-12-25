@@ -1,0 +1,98 @@
+{
+  "adapter": "production ServoPageRuntime and native_fonts",
+  "engine_rebuilt": false,
+  "limits": "Installed Ubuntu fonts and software headless Servo; not the Google page or a Firefox comparison",
+  "measurements": {
+    "bodyFont": "Arial",
+    "faces": [
+      {
+        "arial": {
+          "canvas": 401,
+          "family": "\"Arial\"",
+          "height": 18.4,
+          "width": 401
+        },
+        "liberation": {
+          "canvas": 401,
+          "family": "\"Liberation Sans\"",
+          "height": 18.4,
+          "width": 401
+        },
+        "variant": ""
+      },
+      {
+        "arial": {
+          "canvas": 415,
+          "family": "\"Arial\"",
+          "height": 18.4,
+          "width": 415
+        },
+        "liberation": {
+          "canvas": 415,
+          "family": "\"Liberation Sans\"",
+          "height": 18.4,
+          "width": 415
+        },
+        "variant": "bold"
+      },
+      {
+        "arial": {
+          "canvas": 401,
+          "family": "\"Arial\"",
+          "height": 18.4,
+          "width": 401
+        },
+        "liberation": {
+          "canvas": 401,
+          "family": "\"Liberation Sans\"",
+          "height": 18.4,
+          "width": 401
+        },
+        "variant": "italic"
+      },
+      {
+        "arial": {
+          "canvas": 415,
+          "family": "\"Arial\"",
+          "height": 18.4,
+          "width": 415
+        },
+        "liberation": {
+          "canvas": 415,
+          "family": "\"Liberation Sans\"",
+          "height": 18.4,
+          "width": 415
+        },
+        "variant": "bold italic"
+      }
+    ],
+    "notoSans": {
+      "canvas": 412,
+      "family": "\"Noto Sans\"",
+      "height": 21.816666666666663,
+      "width": 412
+    },
+    "notoSerif": {
+      "canvas": 415,
+      "family": "\"Noto Serif\"",
+      "height": 21.816666666666663,
+      "width": 415
+    },
+    "sans": {
+      "canvas": 412,
+      "family": "sans-serif",
+      "height": 21.816666666666663,
+      "width": 412
+    },
+    "serif": {
+      "canvas": 415,
+      "family": "serif",
+      "height": 21.816666666666663,
+      "width": 415
+    },
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:153.0) Servo/0.7.0 Firefox/153.0 Genez/0.1"
+  },
+  "network": "none, local built-in document",
+  "schema": 1,
+  "status": "passed"
+}

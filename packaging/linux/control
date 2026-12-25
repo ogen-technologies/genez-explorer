@@ -1,0 +1,13 @@
+Source: genez-explorer
+Section: web
+Priority: optional
+Maintainer: genez-explorer contributors <ogensec@users.noreply.github.com>
+
+Package: genez-explorer
+Architecture: amd64
+Depends: ${shlibs:Depends}, python3-pyqt6.qtwebengine (>= 6.10), libqt6webenginecore6 (>= 6.10), libqt6positioning6-plugins, geoclue-2.0, libsecret-tools, ca-certificates, fontconfig, hicolor-icon-theme, libegl1, libgl1, libgbm1, libosmesa6, libx11-6, libxi6, libxcursor1, libxrandr2, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libwayland-cursor0, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good
+Recommends: gnome-keyring, fonts-liberation, gstreamer1.0-libav, libgl1-mesa-dri, pipewire-bin | pulseaudio-utils
+Description: Rust desktop browser with per-tab network routing
+ Uses Servo, SpiderMonkey and WebRender in a separate process. Includes
+ genez-inspect, a private GStreamer MSE library and a temporary Qt WebEngine
+ window for HTTPS calls and media access with explicit permission.

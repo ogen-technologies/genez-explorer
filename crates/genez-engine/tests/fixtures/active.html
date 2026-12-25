@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Page inerte</title>
+    <script src="https://tracker.example/tool.js">window.location = '/escaped';</script>
+    <script>throw new Error('must never run'); fetch('https://leak.example/');</script>
+    <link rel="stylesheet" href="/theme.css">
+    <style>body { display: none; }</style>
+    <meta http-equiv="refresh" content="0;url=https://leak.example/">
+  </head>
+  <body onload="alert(document.cookie)">
+    <p>Texte visible</p>
+    <script>document.write('secret script');</script>
+    <noscript>secret noscript</noscript>
+    <template><p>secret template</p></template>
+    <iframe src="https://frame.example/">secret frame</iframe>
+  </body>
+</html>

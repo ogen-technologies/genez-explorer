@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "scope": "Functional exact native RGBA and DOM regression, no performance measurement.",
+  "baseline_manifest": ".tooling/validation/image-motion/transforms-pointer/before/manifest.json",
+  "baseline_binary_sha256": "742b3831a002015792778cdf240c2a571fd72fd36ee475364b25c62d59fbd3c7",
+  "fixture_sha256": "240b25aa14dfe37a20b462648e037013e16b6b01c6fbf310966ec48dc4f1b6c8",
+  "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+  "after_manifest": ".tooling/validation/image-motion/installed/after/manifest.json",
+  "after_binary_sha256": "742b3831a002015792778cdf240c2a571fd72fd36ee475364b25c62d59fbd3c7",
+  "comparison": {
+    "passed": true,
+    "failures": [],
+    "stages": [
+      {
+        "name": "initial",
+        "pixels_equal": true,
+        "dom_equal": true
+      },
+      {
+        "name": "nested-47",
+        "pixels_equal": true,
+        "dom_equal": true
+      },
+      {
+        "name": "nested-130",
+        "pixels_equal": true,
+        "dom_equal": true
+      },
+      {
+        "name": "outer-151",
+        "pixels_equal": true,
+        "dom_equal": true
+      },
+      {
+        "name": "outer-593",
+        "pixels_equal": true,
+        "dom_equal": true
+      },
+      {
+        "name": "outer-bottom",
+        "pixels_equal": true,
+        "dom_equal": true
+      },
+      {
+        "name": "outer-top",
+        "pixels_equal": true,
+        "dom_equal": true
+      },
+      {
+        "name": "nested-top",
+        "pixels_equal": true,
+        "dom_equal": true
+      }
+    ]
+  },
+  "passed": true
+}

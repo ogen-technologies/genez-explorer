@@ -1,0 +1,18 @@
+[package]
+name = "genez-domain"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+sys-locale = "0.3.2"
+zeroize = "1.9"
+url.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

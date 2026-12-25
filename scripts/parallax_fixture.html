@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><title>loading</title>
+<style>
+html,body,main,.layer,.plane{margin:0;width:100%;height:100%}
+html,body,main{overflow:hidden}
+body{background:#0b1528;color:#d9f9ff;font:bold 3vw system-ui}
+main,.layer,.plane{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+main{transition:transform 1.4s}
+main.zoom{transform:scale(1.02)}
+.layer{pointer-events:none;will-change:transform}
+.plane{transition:transform 1s;overflow:visible}
+.zoom .plane{transform:scale(var(--zoom))}
+img{min-width:100%;min-height:100%;width:auto;height:auto}
+.logo{width:80px;min-width:0;min-height:0;margin-top:-160px}
+.ring{animation:spin 35s infinite linear}
+.strip{background-size:auto 80%;background-position:0 0;background-repeat:repeat-x;animation:drift 300s infinite linear}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes drift{to{background-position:600% 0}}
+</style>
+<main></main><!--CHECK_MARKER-->
+<script>
+"use strict";
+const scene=document.querySelector("main"), layers=[], pictures=[];
+const phases=["idle","move","zoom","combined"], duration=__SECONDS__*1000;
+const nativePointer=__NATIVE__, results=[];
+const contents=new Map([[0,0],[1,1],[2,6],[9,2],[10,8],[11,3],[12,4],[13,5],[14,5],[15,5],[22,10],[41,7],[45,9]]);
+const zooms=[1.08,1.105,1.14,1.2,1.18,1.1,1.1,1.09,1.125,1.19,1.14,1.14,1.14,1.5,1.5];
+const speeds=[65,45,40,35,25];
+let moves=0;
+for(let i=0;i<46;i++){
+  const layer=document.createElement("div");
+  layer.className="layer";
+  scene.appendChild(layer);
+  layers.push(layer);
+  if(!contents.has(i) && i!==25 && i!==28)continue;
+  const plane=document.createElement("div");
+  plane.className="plane";
+  plane.style.setProperty("--zoom",String(zooms.shift()));
+  layer.appendChild(plane);
+  if(i===25||i===28){
+    plane.textContent=i===25?"ORBIT":"GENEZ";
+    plane.style.top=i===25?"-6%":"5%";
+    continue;
+  }
+  const image=new Image();
+  pictures.push(new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=reject;}));
+  image.src="/layer/"+contents.get(i);
+  if(i===9 || i===10){
+    plane.style.top=i===9?"18%":"35%";
+    plane.classList.add("strip");
+    plane.style.backgroundImage="url("+image.src+")";
+    if(i===10)plane.style.animationDirection="reverse";
+  }else{
+    if(i===22)image.className="logo";
+    if(i>=11 && i<=15){
+      plane.style.transitionDuration="1.4s";
+      image.className="ring";
+      image.style.animationDuration=speeds.shift()+"s";
+      if(i===13)image.style.opacity=".6";
+    }
+    plane.appendChild(image);
+  }
+}
+function move(x,y){
+  const box=scene.getBoundingClientRect();
+  const dx=x-box.left-box.width/2, dy=y-box.top-box.height/2;
+  for(let i=0;i<layers.length;i++){
+    const scale=.05*(i+1)/layers.length;
+    layers[i].style.transform="translate3d("+dx*scale+"px,"+dy*scale+"px,0)";
+  }
+  moves++;
+}
+if(nativePointer)window.addEventListener("mousemove",e=>move(e.clientX,e.clientY));
+let phase=-1, start, previous, intervals=[];
+function frame(now){
+  if(start===undefined){
+    start=now;
+    document.title="warmup";
+    const marker=document.getElementById("marker");
+    if(marker)setTimeout(()=>marker.remove(),1000);
+  }
+  if(previous!==undefined && now>previous)intervals.push(now-previous);
+  previous=now;
+  const elapsed=now-start, t=elapsed/1000;
+  if(!nativePointer && (phase===1 || phase===3))
+    move(innerWidth*(.5+.43*Math.sin(t*2.7)),innerHeight*(.5+.38*Math.cos(t*3.3)));
+  scene.classList.toggle("zoom",phase>=2 && Math.floor(t/1.5)%2===0);
+  if(elapsed>=(phase<0?2000:duration)){
+    if(phase>=0){
+      intervals.sort((a,b)=>a-b);
+      const percentile=p=>intervals[Math.ceil(intervals.length*p)-1]||0;
+      results.push({phase:phases[phase],frames:intervals.length,ms:elapsed,moves,
+                    p50:percentile(.5),p95:percentile(.95),p99:percentile(.99)});
+    }
+    if(++phase===phases.length){
+      fetch("/report/__TOKEN__",{method:"POST",body:JSON.stringify({width:innerWidth,height:innerHeight,
+        dpr:devicePixelRatio,results})}).then(()=>document.title="done");
+      return;
+    }
+    document.title=phases[phase];
+    intervals=[];moves=0;start=now;
+  }
+  requestAnimationFrame(frame);
+}
+Promise.all(pictures).then(()=>requestAnimationFrame(frame));
+</script></html>

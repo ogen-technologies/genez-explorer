@@ -1,0 +1,78 @@
+{
+  "binary_sha256": "f4c7b4fee45171223bdaf316c109548504e6678ea023895bac9d641b86a6190d",
+  "physical_gpu_verified": false,
+  "physical_audio_verified": false,
+  "runs": [
+    {
+      "name": "text-controls",
+      "command": [
+        "python3",
+        "engines/genez-servo/tests/text_controls_smoke.py",
+        ".tooling/servo-target/browser/genez-servo",
+        "--output",
+        "docs/validation/render-shared/text-controls"
+      ],
+      "exit_code": 0,
+      "seconds": 1.468
+    },
+    {
+      "name": "webgl",
+      "command": [
+        "python3",
+        "engines/genez-servo/tests/webgl_smoke.py",
+        ".tooling/servo-target/browser/genez-servo",
+        "--require-webgl",
+        "--output",
+        "docs/validation/render-shared/webgl.json"
+      ],
+      "exit_code": 0,
+      "seconds": 0.816
+    },
+    {
+      "name": "mse-lifecycle",
+      "command": [
+        "python3",
+        "engines/genez-servo/tests/mse_playback_lifecycle_smoke.py",
+        ".tooling/servo-target/browser/genez-servo",
+        "--output",
+        "docs/validation/render-shared/mse-lifecycle.json"
+      ],
+      "exit_code": 0,
+      "seconds": 5.751
+    },
+    {
+      "name": "pointer",
+      "command": [
+        "python3",
+        "engines/genez-servo/tests/pointer_smoke.py",
+        ".tooling/servo-target/browser/genez-servo"
+      ],
+      "exit_code": 0,
+      "seconds": 1.266
+    },
+    {
+      "name": "delta",
+      "command": [
+        "python3",
+        "engines/genez-servo/tests/delta_smoke.py",
+        ".tooling/servo-target/browser/genez-servo",
+        "--output",
+        "docs/validation/render-shared/delta.json"
+      ],
+      "exit_code": 0,
+      "seconds": 2.674
+    },
+    {
+      "name": "media",
+      "command": [
+        "python3",
+        "engines/genez-servo/tests/media_smoke.py",
+        ".tooling/servo-target/browser/genez-servo",
+        "--output",
+        "docs/validation/render-shared/media.json"
+      ],
+      "exit_code": 0,
+      "seconds": 1.769
+    }
+  ]
+}

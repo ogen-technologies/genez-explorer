@@ -1,0 +1,927 @@
+--- a/zbus_xml/Cargo.toml
++++ b/zbus_xml/Cargo.toml
+@@ -32,7 +32,7 @@
+ targets = ["x86_64-unknown-linux-gnu"]
+
+ [dependencies.quick-xml]
+-version = "0.30"
++version = "0.41"
+ features = [
+     "serialize",
+     "overlapped-lists",
+--- a/zbus_xml/src/lib.rs
++++ b/zbus_xml/src/lib.rs
+@@ -292,7 +292,8 @@
+             }
+         }
+
+-        to_writer(Writer(writer), &self)?;
++        to_writer(Writer(writer), &self)
++            .map_err(|error| Error::QuickXml(quick_xml::de::DeError::Custom(error.to_string())))?;
+
+         Ok(())
+     }
+--- a/eframe/Cargo.toml
++++ b/eframe/Cargo.toml
+@@ -93,6 +93,16 @@
+ version = "1.0.16"
+ default-features = false
+
++[target.'cfg(target_os = "linux")'.dependencies.wayland-client]
++version = "0.31"
++features = ["system", "dlopen"]
++optional = true
++
++[target.'cfg(target_os = "linux")'.dependencies.wayland-protocols]
++version = "0.32"
++features = ["client"]
++optional = true
++
+ [dependencies.raw-window-handle]
+ version = "0.6.0"
+
+@@ -145,6 +155,8 @@
+     "serde",
+ ]
+ wayland = [
++    "dep:wayland-client",
++    "dep:wayland-protocols",
+     "egui-winit/wayland",
+     "egui-wgpu?/wayland",
+     "egui_glow?/wayland",
+--- /dev/null
++++ b/eframe/GENEZ.md
+@@ -0,0 +1,39 @@
++# Genez native presentation patch
++
++Upstream: eframe 0.31.1, crates.io release (MIT OR Apache-2.0), unmodified
++license retained. The local patch changes `Cargo.toml`, `src/epi.rs` and
++`src/native/glow_integration.rs` and adds `src/native/presentation.rs` and
++`src/native/retained.rs`.
++
++The additive `NativeOptions::glow_frame_callback` reports draw boundaries on
++the owning thread with the native context current. Callbacks must never block.
++The root viewport reports its physical output mode, index and output count.
++The active monitor is sampled once per draw. The full list is refreshed when
++moving between monitors or once per second. No output name or EDID is stored.
++All viewports report paint boundaries. The root reports resource destruction.
++
++EGL is preferred, preserving glutin's fallback, and every successful window
++submission calls winit's `pre_present_notify` before buffer swap. `AfterSwap`
++means the submission returned. On Wayland, the window frame callback paces
++the opted-in application, avoiding a second wait in EGL.
++
++On Linux with Wayland, the root surface can also provide `wp_presentation`
++feedback. A private event queue on the existing display requests feedback
++before swap and dispatches pending events without a round trip. The window
++outlives the borrowed handles. At most eight callbacks are outstanding.
++`Queued` associates a serial with the submission. `Feedback` carries the
++compositor timestamp, refresh period or a discard. Unsupported backends keep reporting only
++the existing draw and swap events.
++
++The application never registers imported GL names as egui-owned textures.
++Native resource ownership and fences remain in the isolated `genez-gpu` crate.
++
++
++With `NativeOptions::glow_reuse_frame` the root can keep its last Wayland
++commit when the application agrees. Exactly one immutable callback must have
++the same Arc identity and clipping. Managed meshes, clear color, scale and
++framebuffer dimensions must be unchanged. Texture changes, additional
++viewports and platform actions force a paint. The cached primitives have
++a 2 MiB allocation budget and hold at most one existing external frame.
++A retained iteration still processes input, feedback and window actions.
++It emits `Retained` and never reports a swap or a new presentation.
+--- a/eframe/src/epi.rs
++++ b/eframe/src/epi.rs
+@@ -262,6 +262,62 @@
+     Off,
+ }
+
++/// Native Glow draw boundaries. Every callback runs on the owning window
++/// thread with its GL context current; it must never wait for another thread.
++#[cfg(all(not(target_arch = "wasm32"), feature = "glow"))]
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum GlowFrameStage {
++    /// The window context is current, immediately before egui paints.
++    BeforePaint,
++    /// Wayland retained an unchanged root surface without a new commit.
++    Retained,
++    /// All egui callbacks finished; export release fences before buffer swap.
++    AfterPaintBeforeSwap,
++    /// Buffer submission returned; this is not a monitor presentation timestamp.
++    AfterSwap,
++    /// An optional presentation request was attached to the next root commit.
++    Queued(u64),
++    /// Commit serial, presentation timestamp (None if discarded) and
++    /// compositor refresh period in nanoseconds (zero when not specified).
++    Feedback(u64, Option<std::time::Duration>, u32),
++    /// The root context is current before application and painter destruction.
++    Destroying,
++}
++
++/// Active output. No platform name, connector or persistent identifier.
++#[cfg(all(not(target_arch = "wasm32"), feature = "glow"))]
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub struct GlowMonitor {
++    /// One-based index among currently available outputs, if known.
++    pub index: Option<usize>,
++    /// Number of outputs reported by the window system.
++    pub count: usize,
++    /// Active mode in physical pixels, independent of window dimensions.
++    pub size_px: [u32; 2],
++    /// Nominal mode refresh rate in millihertz.
++    pub refresh_millihertz: Option<u32>,
++}
++
++/// Presentation information belongs to the actual window's current monitor.
++#[cfg(all(not(target_arch = "wasm32"), feature = "glow"))]
++#[derive(Clone, Copy, Debug)]
++pub struct GlowFrameEvent {
++    /// The boundary reached by this callback.
++    pub stage: GlowFrameStage,
++    /// The egui viewport owning the native surface.
++    pub viewport_id: egui::ViewportId,
++    /// Current framebuffer dimensions in physical pixels.
++    pub screen_size_px: [u32; 2],
++    /// Scale used by egui when painting logical point coordinates.
++    pub pixels_per_point: f32,
++    /// One consistent root monitor snapshot for all stages of a draw.
++    pub monitor: Option<GlowMonitor>,
++}
++
++/// A nonblocking native GL callback invoked on the context's owner thread.
++#[cfg(all(not(target_arch = "wasm32"), feature = "glow"))]
++pub type GlowFrameCallback = std::sync::Arc<dyn Fn(GlowFrameEvent) + Send + Sync>;
++
+ /// Options controlling the behavior of a native window.
+ ///
+ /// Additional windows can be opened using (egui viewports)[`egui::viewport`].
+@@ -289,6 +345,16 @@
+     ///
+     /// The default is `true`.
+     pub vsync: bool,
++
++    /// Genez native interop and presentation-clock boundaries (Glow only).
++    #[cfg(feature = "glow")]
++    pub glow_frame_callback: Option<GlowFrameCallback>,
++
++    /// Opt in to retaining an identical root surface under Wayland. The
++    /// application must use immutable paint callbacks and no custom GL
++    /// during update. Called only for equivalent meshes and callback Arcs.
++    #[cfg(feature = "glow")]
++    pub glow_reuse_frame: Option<fn() -> bool>,
+
+     /// Set the level of the multisampling anti-aliasing (MSAA).
+     ///
+@@ -404,6 +470,11 @@
+         Self {
+             viewport: self.viewport.clone(),
+
++            #[cfg(feature = "glow")]
++            glow_frame_callback: self.glow_frame_callback.clone(),
++            #[cfg(feature = "glow")]
++            glow_reuse_frame: self.glow_reuse_frame,
++
+             #[cfg(any(feature = "glow", feature = "wgpu"))]
+             event_loop_builder: None, // Skip any builder callbacks if cloning
+
+@@ -430,6 +501,10 @@
+             viewport: Default::default(),
+
+             vsync: true,
++            #[cfg(feature = "glow")]
++            glow_frame_callback: None,
++            #[cfg(feature = "glow")]
++            glow_reuse_frame: None,
+             multisampling: 0,
+             depth_buffer: 0,
+             stencil_buffer: 0,
+--- a/eframe/src/native/glow_integration.rs
++++ b/eframe/src/native/glow_integration.rs
+@@ -6,6 +6,13 @@
+ //! like removing a bunch of `unwraps`.
+
+ #![allow(clippy::undocumented_unsafe_blocks)]
++
++#[cfg(all(target_os = "linux", feature = "wayland"))]
++#[path = "presentation.rs"]
++mod presentation;
++
++#[path = "retained.rs"]
++mod retained;
+
+ use std::{cell::RefCell, num::NonZeroU32, rc::Rc, sync::Arc, time::Instant};
+
+@@ -60,6 +67,11 @@
+ /// a Resumed event. On Android this ensures that any graphics state is only
+ /// initialized once the application has an associated `SurfaceView`.
+ struct GlowWinitRunning<'app> {
++    #[cfg(all(target_os = "linux", feature = "wayland"))]
++    presentation: Option<Option<presentation::Presentation>>,
++    reuse_frame: Option<fn() -> bool>,
++    last_draw: Option<retained::Draw>,
++    monitors: Monitors,
+     integration: EpiIntegration,
+     app: Box<dyn 'app + App>,
+
+@@ -68,6 +80,38 @@
+
+     // NOTE: one painter shared by all viewports.
+     painter: Rc<RefCell<egui_glow::Painter>>,
++}
++
++#[derive(Default)]
++struct Monitors {
++    active: Option<winit::monitor::MonitorHandle>,
++    scanned: Option<Instant>,
++    snapshot: crate::GlowMonitor,
++}
++
++impl Monitors {
++    fn sample(&mut self, window: &Window) -> Option<crate::GlowMonitor> {
++        let current = window.current_monitor()?;
++        // Always sample the active mode. Enumerate the desktop only on a
++        // transition or once a second to pick up hot-plugs on other outputs.
++        if self.active.as_ref() != Some(&current)
++            || self.scanned.is_none_or(|at| at.elapsed().as_secs() > 0)
++        {
++            self.snapshot.index = None;
++            self.snapshot.count = 0;
++            for monitor in window.available_monitors() {
++                self.snapshot.count += 1;
++                if monitor == current {
++                    self.snapshot.index = Some(self.snapshot.count);
++                }
++            }
++            self.active = Some(current.clone());
++            self.scanned = Some(Instant::now());
++        }
++        self.snapshot.size_px = current.size().into();
++        self.snapshot.refresh_millihertz = current.refresh_rate_millihertz();
++        Some(self.snapshot)
++    }
+ }
+
+ /// This struct will contain both persistent and temporary glutin state.
+@@ -86,6 +130,7 @@
+ struct GlutinWindowContext {
+     egui_ctx: egui::Context,
+
++    frame_callback: Option<crate::GlowFrameCallback>,
+     swap_interval: glutin::surface::SwapInterval,
+     gl_config: glutin::config::Config,
+
+@@ -336,6 +381,11 @@
+         }
+
+         Ok(self.running.insert(GlowWinitRunning {
++            #[cfg(all(target_os = "linux", feature = "wayland"))]
++            presentation: None,
++            reuse_frame: self.native_options.glow_reuse_frame,
++            last_draw: None,
++            monitors: Monitors::default(),
+             glutin,
+             painter,
+             integration,
+@@ -388,6 +438,31 @@
+                 running.app.as_mut(),
+                 Some(&running.glutin.borrow().window(ViewportId::ROOT)),
+             );
++            {
++                let mut glutin = running.glutin.borrow_mut();
++                let callback = glutin.frame_callback.clone();
++                let GlutinWindowContext {
++                    current_gl_context,
++                    not_current_gl_context,
++                    viewports,
++                    ..
++                } = &mut *glutin;
++                if let Some(viewport) = viewports.get(&ViewportId::ROOT) {
++                    if let (Some(window), Some(surface)) = (&viewport.window, &viewport.gl_surface)
++                    {
++                        change_gl_context(current_gl_context, not_current_gl_context, surface);
++                        if let Some(callback) = callback {
++                            callback(crate::GlowFrameEvent {
++                                stage: crate::GlowFrameStage::Destroying,
++                                viewport_id: ViewportId::ROOT,
++                                screen_size_px: window.inner_size().into(),
++                                pixels_per_point: window.scale_factor() as f32,
++                                monitor: None,
++                            });
++                        }
++                    }
++                }
++            }
+             running.app.on_exit(Some(running.painter.borrow().gl()));
+             running.painter.borrow_mut().destroy();
+         }
+@@ -566,7 +641,16 @@
+             .clear_color(&self.integration.egui_ctx.style().visuals);
+
+         let has_many_viewports = self.glutin.borrow().viewports.len() > 1;
+-        let clear_before_update = !has_many_viewports; // HACK: for some reason, an early clear doesn't "take" on Mac with multiple viewports.
++        #[cfg(all(target_os = "linux", feature = "wayland"))]
++        let retain_root = self.reuse_frame.is_some()
++            && !has_many_viewports
++            && viewport_id == ViewportId::ROOT
++            && self.presentation.as_ref().is_some_and(Option::is_some);
++        #[cfg(not(all(target_os = "linux", feature = "wayland")))]
++        let retain_root = false;
++        // Delay clearing until after the comparison. Multiple viewports also
++        // need a late clear on macOS, as an earlier clear may be lost.
++        let clear_before_update = !has_many_viewports && !retain_root;
+
+         if clear_before_update {
+             // clear before we call update, so users can paint between clear-color and egui windows:
+@@ -630,6 +714,8 @@
+
+         glutin.remove_viewports_not_in(&viewport_output);
+
++        let frame_callback = glutin.frame_callback.clone();
++
+         let GlutinWindowContext {
+             viewports,
+             current_gl_context,
+@@ -659,66 +745,134 @@
+
+         let screen_size_in_pixels: [u32; 2] = window.inner_size().into();
+
+-        if !clear_before_update {
+-            painter.clear(screen_size_in_pixels, clear_color);
+-        }
+-
+-        painter.paint_and_update_textures(
+-            screen_size_in_pixels,
++        let monitor = if viewport_id == ViewportId::ROOT && frame_callback.is_some() {
++            self.monitors.sample(&window)
++        } else {
++            None
++        };
++        let frame_event = |stage| crate::GlowFrameEvent {
++            stage,
++            viewport_id,
++            screen_size_px: screen_size_in_pixels,
+             pixels_per_point,
+-            &clipped_primitives,
+-            &textures_delta,
+-        );
+-
+-        {
+-            for action in viewport.actions_requested.drain() {
+-                match action {
+-                    ActionRequested::Screenshot(user_data) => {
+-                        let screenshot = painter.read_screen_rgba(screen_size_in_pixels);
+-                        egui_winit
+-                            .egui_input_mut()
+-                            .events
+-                            .push(egui::Event::Screenshot {
+-                                viewport_id,
+-                                user_data,
+-                                image: screenshot.into(),
+-                            });
+-                    }
+-                    ActionRequested::Cut => {
+-                        egui_winit.egui_input_mut().events.push(egui::Event::Cut);
+-                    }
+-                    ActionRequested::Copy => {
+-                        egui_winit.egui_input_mut().events.push(egui::Event::Copy);
+-                    }
+-                    ActionRequested::Paste => {
+-                        if let Some(contents) = egui_winit.clipboard_text() {
+-                            let contents = contents.replace("\r\n", "\n");
+-                            if !contents.is_empty() {
+-                                egui_winit
+-                                    .egui_input_mut()
+-                                    .events
+-                                    .push(egui::Event::Paste(contents));
++            monitor,
++        };
++        // Wayland retains the committed buffer. Avoid a second composite
++        // of the very same page while a different image is still rendering.
++        // The input/platform pass above and viewport output below always run.
++        let key = retained::Key {
++            size: screen_size_in_pixels,
++            scale: pixels_per_point,
++            clear: clear_color,
++        };
++        let cache = retain_root
++            && viewport_output.len() == 1
++            && viewport.actions_requested.is_empty()
++            && textures_delta.is_empty()
++            && retained::eligible(&clipped_primitives);
++        let reuse = cache
++            && self.reuse_frame.is_some_and(|allowed| allowed())
++            && self
++                .last_draw
++                .as_ref()
++                .is_some_and(|last| last.matches(key, &clipped_primitives));
++        if reuse {
++            #[cfg(all(target_os = "linux", feature = "wayland"))]
++            if let (Some(Some(presentation)), Some(callback)) =
++                (self.presentation.as_mut(), &frame_callback)
++            {
++                presentation.dispatch(|stage| callback(frame_event(stage)));
++                callback(frame_event(crate::GlowFrameStage::Retained));
++            }
++        } else {
++            if !clear_before_update {
++                painter.clear(screen_size_in_pixels, clear_color);
++            }
++            if let Some(callback) = &frame_callback {
++                callback(frame_event(crate::GlowFrameStage::BeforePaint));
++            }
++
++            painter.paint_and_update_textures(
++                screen_size_in_pixels,
++                pixels_per_point,
++                &clipped_primitives,
++                &textures_delta,
++            );
++
++            {
++                for action in viewport.actions_requested.drain() {
++                    match action {
++                        ActionRequested::Screenshot(user_data) => {
++                            let screenshot = painter.read_screen_rgba(screen_size_in_pixels);
++                            egui_winit
++                                .egui_input_mut()
++                                .events
++                                .push(egui::Event::Screenshot {
++                                    viewport_id,
++                                    user_data,
++                                    image: screenshot.into(),
++                                });
++                        }
++                        ActionRequested::Cut => {
++                            egui_winit.egui_input_mut().events.push(egui::Event::Cut);
++                        }
++                        ActionRequested::Copy => {
++                            egui_winit.egui_input_mut().events.push(egui::Event::Copy);
++                        }
++                        ActionRequested::Paste => {
++                            if let Some(contents) = egui_winit.clipboard_text() {
++                                let contents = contents.replace("\r\n", "\n");
++                                if !contents.is_empty() {
++                                    egui_winit
++                                        .egui_input_mut()
++                                        .events
++                                        .push(egui::Event::Paste(contents));
++                                }
+                             }
+                         }
+                     }
+                 }
+-            }
+-
+-            integration.post_rendering(&window);
+-        }
+-
+-        {
+-            // vsync - don't count as frame-time:
+-            frame_timer.pause();
+-            profiling::scope!("swap_buffers");
+-            let context = current_gl_context
+-                .as_ref()
+-                .ok_or(egui_glow::PainterError::from(
+-                    "failed to get current context to swap buffers".to_owned(),
+-                ))?;
+-
+-            gl_surface.swap_buffers(context)?;
+-            frame_timer.resume();
++
++                integration.post_rendering(&window);
++            }
++
++            if let Some(callback) = &frame_callback {
++                callback(frame_event(crate::GlowFrameStage::AfterPaintBeforeSwap));
++            }
++
++            {
++                // vsync - don't count as frame-time:
++                frame_timer.pause();
++                profiling::scope!("swap_buffers");
++                let context = current_gl_context
++                    .as_ref()
++                    .ok_or(egui_glow::PainterError::from(
++                        "failed to get current context to swap buffers".to_owned(),
++                    ))?;
++
++                #[cfg(all(target_os = "linux", feature = "wayland"))]
++                if viewport_id == ViewportId::ROOT {
++                    if let Some(callback) = &frame_callback {
++                        if let Some(presentation) = self
++                            .presentation
++                            .get_or_insert_with(|| presentation::Presentation::new(&window))
++                        {
++                            presentation.before_swap(|stage| callback(frame_event(stage)));
++                        }
++                    }
++                }
++                window.pre_present_notify();
++                gl_surface.swap_buffers(context)?;
++                if let Some(callback) = &frame_callback {
++                    callback(frame_event(crate::GlowFrameStage::AfterSwap));
++                }
++                frame_timer.resume();
++            }
++
++            self.last_draw = cache.then_some(retained::Draw {
++                key,
++                primitives: clipped_primitives,
++            });
+         }
+
+         // give it time to settle:
+@@ -770,6 +924,14 @@
+         // to resizes anyway, as doing so avoids dropping frames.
+         //
+         // See: https://github.com/emilk/egui/issues/903
++        if matches!(
++            event,
++            winit::event::WindowEvent::Resized(_)
++                | winit::event::WindowEvent::ScaleFactorChanged { .. }
++                | winit::event::WindowEvent::Occluded(_)
++        ) {
++            self.last_draw = None;
++        }
+         let mut repaint_asap = false;
+
+         match event {
+@@ -953,10 +1115,9 @@
+
+         // Create GL display. This may probably create a window too on most platforms. Definitely on `MS windows`. Never on Android.
+         let display_builder = glutin_winit::DisplayBuilder::new()
+-            // we might want to expose this option to users in the future. maybe using an env var or using native_options.
+-            //
+-            // The justification for FallbackEgl over PreferEgl is at https://github.com/emilk/egui/pull/2526#issuecomment-1400229576 .
+-            .with_preference(glutin_winit::ApiPreference::FallbackEgl)
++            // Linux DMA-BUF/native-fence interop requires EGL. Prefer it while
++            // retaining glutin's platform fallback for other configurations.
++            .with_preference(glutin_winit::ApiPreference::PreferEgl)
+             .with_window_attributes(Some(egui_winit::create_winit_window_attributes(
+                 egui_ctx,
+                 event_loop,
+@@ -1061,6 +1222,7 @@
+         // https://github.com/emilk/egui/pull/2541#issuecomment-1370767582
+
+         let mut slf = Self {
++            frame_callback: native_options.glow_frame_callback.clone(),
+             egui_ctx: egui_ctx.clone(),
+             swap_interval,
+             gl_config,
+@@ -1187,8 +1349,19 @@
+
+             // try setting swap interval. but its not absolutely necessary, so don't panic on failure.
+             log::trace!("made context current. setting swap interval for surface");
+-            if let Err(err) = gl_surface.set_swap_interval(&current_gl_context, self.swap_interval)
+-            {
++            // The Wayland window already requests wl_surface.frame before
++            // every commit. Waiting for a second refresh in EGL can halve
++            // throughput on PRIME systems. Keep EGL pacing on other backends.
++            let interval = if self.frame_callback.is_some()
++                && matches!(
++                    window.window_handle().map(|h| h.as_raw()),
++                    Ok(raw_window_handle::RawWindowHandle::Wayland(_))
++                ) {
++                glutin::surface::SwapInterval::DontWait
++            } else {
++                self.swap_interval
++            };
++            if let Err(err) = gl_surface.set_swap_interval(&current_gl_context, interval) {
+                 log::warn!("Failed to set swap interval due to error: {err}");
+             }
+
+@@ -1481,6 +1654,8 @@
+
+     let mut glutin = glutin.borrow_mut();
+
++    let frame_callback = glutin.frame_callback.clone();
++
+     let GlutinWindowContext {
+         current_gl_context,
+         not_current_gl_context,
+@@ -1522,6 +1697,17 @@
+         [0.0, 0.0, 0.0, 0.0],
+     );
+
++    let frame_event = |stage| crate::GlowFrameEvent {
++        stage,
++        viewport_id,
++        screen_size_px: screen_size_in_pixels,
++        pixels_per_point,
++        monitor: None,
++    };
++    if let Some(callback) = &frame_callback {
++        callback(frame_event(crate::GlowFrameStage::BeforePaint));
++    }
++
+     painter.borrow_mut().paint_and_update_textures(
+         screen_size_in_pixels,
+         pixels_per_point,
+@@ -1529,10 +1715,16 @@
+         &textures_delta,
+     );
+
++    if let Some(callback) = &frame_callback {
++        callback(frame_event(crate::GlowFrameStage::AfterPaintBeforeSwap));
++    }
+     {
+         profiling::scope!("swap_buffers");
++        window.pre_present_notify();
+         if let Err(err) = gl_surface.swap_buffers(current_gl_context) {
+             log::error!("swap_buffers failed: {err}");
++        } else if let Some(callback) = &frame_callback {
++            callback(frame_event(crate::GlowFrameStage::AfterSwap));
+         }
+     }
+
+--- /dev/null
++++ b/eframe/src/native/presentation.rs
+@@ -0,0 +1,142 @@
++//! wp_presentation feedback on winit's connection. Never read or round-trip
++//! the display here. winit owns that responsibility and all window events.
++use crate::GlowFrameStage;
++use raw_window_handle::{HasDisplayHandle, HasWindowHandle, RawDisplayHandle, RawWindowHandle};
++use std::{sync::Arc, time::Duration};
++use wayland_client::{
++    backend::{Backend, ObjectId},
++    protocol::{wl_registry, wl_surface::WlSurface},
++    Connection, Dispatch, EventQueue, Proxy, QueueHandle,
++};
++use wayland_protocols::wp::presentation_time::client::{wp_presentation, wp_presentation_feedback};
++use winit::window::Window;
++
++#[derive(Default)]
++struct State {
++    presentation: Option<wp_presentation::WpPresentation>,
++    pending: usize,
++    events: Vec<GlowFrameStage>,
++}
++
++impl Dispatch<wl_registry::WlRegistry, ()> for State {
++    fn event(
++        state: &mut Self,
++        registry: &wl_registry::WlRegistry,
++        event: wl_registry::Event,
++        _: &(),
++        _: &Connection,
++        qh: &QueueHandle<Self>,
++    ) {
++        if let wl_registry::Event::Global {
++            name, interface, ..
++        } = event
++        {
++            if interface == "wp_presentation" && state.presentation.is_none() {
++                state.presentation = Some(registry.bind(name, 1, qh, ()));
++            }
++        }
++    }
++}
++
++wayland_client::delegate_noop!(State: ignore wp_presentation::WpPresentation);
++
++impl Dispatch<wp_presentation_feedback::WpPresentationFeedback, u64> for State {
++    fn event(
++        state: &mut Self,
++        _: &wp_presentation_feedback::WpPresentationFeedback,
++        event: wp_presentation_feedback::Event,
++        serial: &u64,
++        _: &Connection,
++        _: &QueueHandle<Self>,
++    ) {
++        let (timestamp, period_ns) = match event {
++            wp_presentation_feedback::Event::Presented {
++                tv_sec_hi,
++                tv_sec_lo,
++                tv_nsec,
++                refresh,
++                ..
++            } if tv_nsec < 1_000_000_000 => {
++                let seconds = (u64::from(tv_sec_hi) << 32) | u64::from(tv_sec_lo);
++                (Some(Duration::new(seconds, tv_nsec)), refresh)
++            }
++            wp_presentation_feedback::Event::Discarded => (None, 0),
++            _ => return,
++        };
++        state.pending = state.pending.saturating_sub(1);
++        state
++            .events
++            .push(GlowFrameStage::Feedback(*serial, timestamp, period_ns));
++    }
++}
++
++pub(super) struct Presentation {
++    queue: EventQueue<State>,
++    state: State,
++    surface: WlSurface,
++    serial: u64,
++    // Drop the guest backend and borrowed surface before the owning window.
++    _owner: Arc<Window>,
++}
++
++impl Presentation {
++    #[allow(unsafe_code)]
++    pub(super) fn new(window: &Arc<Window>) -> Option<Self> {
++        let RawDisplayHandle::Wayland(display) = window.display_handle().ok()?.as_raw() else {
++            return None;
++        };
++        let RawWindowHandle::Wayland(handle) = window.window_handle().ok()?.as_raw() else {
++            return None;
++        };
++        // SAFETY: both handles belong to this window on the event-loop
++        // thread. _owner outlives every proxy. Neither handle is destroyed
++        // by the guest connection, which owns only its private event queue.
++        let backend = unsafe { Backend::from_foreign_display(display.display.as_ptr().cast()) };
++        let conn = Connection::from_backend(backend);
++        let id =
++            unsafe { ObjectId::from_ptr(WlSurface::interface(), handle.surface.as_ptr().cast()) }
++                .ok()?;
++        let surface = WlSurface::from_id(&conn, id).ok()?;
++        let queue = conn.new_event_queue::<State>();
++        conn.display().get_registry(&queue.handle(), ());
++        Some(Self {
++            queue,
++            state: State::default(),
++            surface,
++            serial: 0,
++            _owner: window.clone(),
++        })
++    }
++
++    pub(super) fn dispatch(&mut self, mut notify: impl FnMut(GlowFrameStage)) -> bool {
++        if self.queue.dispatch_pending(&mut self.state).is_err() {
++            return false;
++        }
++        for event in self.state.events.drain(..) {
++            notify(event);
++        }
++        true
++    }
++
++    pub(super) fn before_swap(&mut self, mut notify: impl FnMut(GlowFrameStage)) {
++        if !self.dispatch(&mut notify) {
++            return;
++        }
++        if let Some(presentation) = &self.state.presentation {
++            if self.state.pending < 8 {
++                self.serial = self.serial.wrapping_add(1);
++                presentation.feedback(&self.surface, &self.queue.handle(), self.serial);
++                self.state.pending += 1;
++                notify(GlowFrameStage::Queued(self.serial));
++            }
++        }
++    }
++}
++
++impl Drop for Presentation {
++    fn drop(&mut self) {
++        if let Some(presentation) = self.state.presentation.take() {
++            presentation.destroy();
++        }
++    }
++}
+--- /dev/null
++++ b/eframe/src/native/retained.rs
+@@ -0,0 +1,142 @@
++//! Exact equality for opt-in applications using immutable GL callbacks.
++use egui::epaint::{ClippedPrimitive, Primitive};
++
++#[derive(Clone, Copy, PartialEq)]
++pub(super) struct Key {
++    pub size: [u32; 2],
++    pub scale: f32,
++    pub clear: [f32; 4],
++}
++
++pub(super) struct Draw {
++    pub key: Key,
++    pub primitives: Vec<ClippedPrimitive>,
++}
++
++pub(super) fn eligible(items: &Vec<ClippedPrimitive>) -> bool {
++    // No cache for mesh-only views, extra passes (e.g. glass panels),
++    // user-managed textures, or unusually large UI geometry.
++    let mut callback = false;
++    const LIMIT: usize = 2 * 1024 * 1024;
++    let Some(mut budget) =
++        LIMIT.checked_sub(items.capacity() * std::mem::size_of::<ClippedPrimitive>())
++    else {
++        return false;
++    };
++    for item in items {
++        let bytes = match &item.primitive {
++            Primitive::Callback(_) if !callback => {
++                callback = true;
++                0
++            }
++            Primitive::Mesh(mesh) if matches!(mesh.texture_id, egui::TextureId::Managed(_)) => {
++                mesh.vertices.capacity() * std::mem::size_of::<egui::epaint::Vertex>()
++                    + mesh.indices.capacity() * std::mem::size_of::<u32>()
++            }
++            _ => return false,
++        };
++        let Some(left) = budget.checked_sub(bytes) else {
++            return false;
++        };
++        budget = left;
++    }
++    callback
++}
++
++impl Draw {
++    pub fn matches(&self, key: Key, items: &[ClippedPrimitive]) -> bool {
++        self.key == key
++            && self.primitives.len() == items.len()
++            && self.primitives.iter().zip(items).all(|(a, b)| {
++                a.clip_rect == b.clip_rect
++                    && match (&a.primitive, &b.primitive) {
++                        (Primitive::Mesh(a), Primitive::Mesh(b)) => a == b,
++                        (Primitive::Callback(a), Primitive::Callback(b)) => a == b,
++                        _ => false,
++                    }
++            })
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use egui::{
++        epaint::{Mesh, PaintCallback},
++        Rect, TextureId,
++    };
++    use std::sync::Arc;
++
++    fn callback() -> ClippedPrimitive {
++        ClippedPrimitive {
++            clip_rect: Rect::EVERYTHING,
++            primitive: Primitive::Callback(PaintCallback {
++                rect: Rect::EVERYTHING,
++                callback: Arc::new(42_u32),
++            }),
++        }
++    }
++
++    fn mesh(mesh: Mesh) -> ClippedPrimitive {
++        ClippedPrimitive {
++            clip_rect: Rect::EVERYTHING,
++            primitive: Primitive::Mesh(mesh),
++        }
++    }
++
++    #[test]
++    fn only_one_callback_with_bounded_managed_geometry_is_eligible() {
++        let mut items = vec![mesh(Mesh::default())];
++        assert!(!eligible(&items));
++        items.push(callback());
++        assert!(eligible(&items));
++        items.push(callback());
++        assert!(!eligible(&items));
++        items.pop();
++        items.push(mesh(Mesh::with_texture(TextureId::User(1))));
++        assert!(!eligible(&items));
++        items.pop();
++        let mut huge = Mesh::default();
++        huge.indices.reserve(600_000);
++        items.push(mesh(huge));
++        assert!(!eligible(&items));
++    }
++
++    #[test]
++    fn same_callback_clip_mesh_and_framebuffer_required() {
++        let key = Key {
++            size: [800, 600],
++            scale: 1.,
++            clear: [0.; 4],
++        };
++        let mut items = vec![callback(), mesh(Mesh::default())];
++        let draw = Draw {
++            key,
++            primitives: items.clone(),
++        };
++        assert!(draw.matches(key, &items));
++        assert!(!draw.matches(
++            Key {
++                size: [801, 600],
++                ..key
++            },
++            &items
++        ));
++        assert!(!draw.matches(Key { scale: 1.25, ..key }, &items));
++        assert!(!draw.matches(
++            Key {
++                clear: [1.; 4],
++                ..key
++            },
++            &items
++        ));
++        items[0].clip_rect = Rect::ZERO;
++        assert!(!draw.matches(key, &items));
++        items[0].clip_rect = Rect::EVERYTHING;
++        items[1] = mesh(Mesh::with_texture(TextureId::Managed(2)));
++        assert!(!draw.matches(key, &items));
++        items[1] = mesh(Mesh::default());
++        items[0] = callback();
++        assert!(!draw.matches(key, &items));
++    }
++}

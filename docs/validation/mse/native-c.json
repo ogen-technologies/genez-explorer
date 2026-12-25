@@ -1,0 +1,90 @@
+{
+  "result": "PASS",
+  "recorded_at": "2026-10-18T19:40:22.969723+00:00",
+  "test_log_completed_at": "2026-10-18T19:39:20.004509+00:00",
+  "command": "sh engines/genez-servo/media-backend/native-mse/build-local.sh --offline --test",
+  "scope": "Real native C parser/sample-buffer tests. Does not establish DOM conformance, audible physical output, DRM or online YouTube compatibility.",
+  "library": {
+    "path": ".tooling/servo-sysroot/usr/lib/x86_64-linux-gnu/libgstmse-genez-1.0.so.0",
+    "soname": "libgstmse-genez-1.0.so.0",
+    "sha256": "5b1666a64dbbef303e9e70744e4c0f90ae00d7e474c156bfd2df98f4373be703",
+    "patch_abi": 1
+  },
+  "source": {
+    "upstream": "https://github.com/GStreamer/gstreamer",
+    "tag": "1.28.2",
+    "manifest": "engines/genez-servo/media-backend/native-mse/upstream.json",
+    "manifest_sha256": "6c5ff982e2a4ccffda4799662c6ae6a8c2e04ceb32c59ba2647a3eea29c71956",
+    "patch": "engines/genez-servo/media-backend/native-mse/genez.patch",
+    "patch_sha256": "e86f91226f25f75bf58b076abf8026727778b5a08235fc67ed13b34316f1360c",
+    "test_source_sha256": "adf66427fe540a399d7db7ae4b977ac9c58153f81b8ec98e03c6f4d997dcecdf",
+    "upstream_files": 29,
+    "verification": "Offline reverse patch, 29 upstream SHA-256 checks, forward patch and local SHA-256 checks passed. Generated enum types regenerated identically."
+  },
+  "tools": {
+    "compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+    "gstreamer": "gst-launch-1.0 version 1.28.2",
+    "glib_runtime": "2.88.0",
+    "enum_generator": "GLib glib-mkenums 2.88.0",
+    "compiler_options": "-std=gnu11 -O2; shared library additionally -fPIC -fvisibility=hidden -Wl,-z,defs",
+    "cargo_executed": false
+  },
+  "tests": [
+    {
+      "name": "/mse/remove/partial-gop",
+      "result": "PASS"
+    },
+    {
+      "name": "/mse/remove/reordered-dependencies",
+      "result": "PASS"
+    },
+    {
+      "name": "/mse/remove/public-updating-abort",
+      "result": "PASS"
+    },
+    {
+      "name": "/mse/remove/real-webm-buffered",
+      "result": "PASS"
+    },
+    {
+      "name": "/mse/append/fragmented-two-source-buffers",
+      "result": "PASS"
+    },
+    {
+      "name": "/mse/abort/immediate-replacement-with-pending-old-end",
+      "result": "PASS"
+    }
+  ],
+  "test_assertions": [
+    "Partial GOP removal releases coded storage and changes real buffered ranges.",
+    "Reordered presentation/decode timestamps remove dependent frames.",
+    "Public remove rejects invalid range and completes; idle abort resets without hanging.",
+    "Real VP8 append, EOS, removal, abort/reappend, signed offsets +0.5/-0.5 seconds and same-GOP coverage.",
+    "Independent VP8/Opus SourceBuffers accept 701-byte fragments and expose both tracks and real buffered ranges.",
+    "Abort makes public updating false immediately; a replacement append is admitted before the old end dispatch, preserves its post-abort window/offset and produces exactly two ordered end events and real buffered [0.5,2.9]."
+  ],
+  "offline_missing_cache": {
+    "result": "PASS",
+    "exit_code": 1,
+    "network_fetch": false,
+    "diagnostic": "Offline GstMSE headers unavailable: libgstreamer1.0-dev.deb; run native-mse/build-local.sh once to provision them."
+  },
+  "fixtures": {
+    "video": {
+      "bytes": 8493,
+      "sha256": "840eba63d750664fe0f75a3d1f79a3e50cdb11dc4237d8296c56c738baf6704b"
+    },
+    "audio": {
+      "bytes": 30610,
+      "sha256": "94afe2b3e1f80d4c1b0f91ca548b21d24a6720a64bbf2895ffb1bccbc0edc5bf"
+    }
+  },
+  "race_repetitions": {
+    "test": "/mse/abort/immediate-replacement-with-pending-old-end",
+    "passed": 20,
+    "attempted": 20,
+    "result": "PASS",
+    "library_sha256": "87f160841b9ab6a0412bacbcb2d806037460fc2f64f245ef3621bc28f0c5789a"
+  }
+}
