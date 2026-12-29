@@ -1,0 +1,104 @@
+{
+  "order": "ABBA",
+  "host": "same optimized host test executable for all runs; old worker uses legacy RAW fallback; after worker negotiates delta",
+  "host_executable_sha256": "4aa0d8251bf17fb2613d9d5dd0880e6ee5ffa070d955c84fa463d61ba1979db9",
+  "own_builds_running": false,
+  "runs": [
+    {
+      "name": "host-0-before",
+      "worker": "before",
+      "command": [
+        "target/browser/deps/genez-cb65d49a91c3b983",
+        "render_pipeline_benchmark",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "worker_sha256": "b3168432afcd8f82bf9ae578a9f793c5e1b79d64240bb0265bd345fd77558b8e",
+      "started_at_utc": "2026-10-18T06:03:04Z",
+      "load_before": [
+        1.91748046875,
+        4.34619140625,
+        4.36376953125
+      ],
+      "load_after": [
+        2.0712890625,
+        4.30126953125,
+        4.3486328125
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "host-1-after",
+      "worker": "after",
+      "command": [
+        "target/browser/deps/genez-cb65d49a91c3b983",
+        "render_pipeline_benchmark",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "worker_sha256": "f7dc71952ccbeb7c9a398983790e08581ab5eab214d86a6faba0ea04becbdd2d",
+      "started_at_utc": "2026-10-18T06:03:16Z",
+      "load_before": [
+        2.0712890625,
+        4.30126953125,
+        4.3486328125
+      ],
+      "load_after": [
+        1.759765625,
+        4.12255859375,
+        4.2890625
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "host-2-after",
+      "worker": "after",
+      "command": [
+        "target/browser/deps/genez-cb65d49a91c3b983",
+        "render_pipeline_benchmark",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "worker_sha256": "f7dc71952ccbeb7c9a398983790e08581ab5eab214d86a6faba0ea04becbdd2d",
+      "started_at_utc": "2026-10-18T06:03:29Z",
+      "load_before": [
+        1.759765625,
+        4.12255859375,
+        4.2890625
+      ],
+      "load_after": [
+        1.642578125,
+        4.01904296875,
+        4.25341796875
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "host-3-before",
+      "worker": "before",
+      "command": [
+        "target/browser/deps/genez-cb65d49a91c3b983",
+        "render_pipeline_benchmark",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "worker_sha256": "b3168432afcd8f82bf9ae578a9f793c5e1b79d64240bb0265bd345fd77558b8e",
+      "started_at_utc": "2026-10-18T06:03:41Z",
+      "load_before": [
+        1.642578125,
+        4.01904296875,
+        4.25341796875
+      ],
+      "load_after": [
+        2.7587890625,
+        4.14892578125,
+        4.2919921875
+      ],
+      "exit_code": 0
+    }
+  ]
+}

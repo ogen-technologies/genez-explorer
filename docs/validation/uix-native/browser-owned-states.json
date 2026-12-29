@@ -1,0 +1,12 @@
+{
+  "captures": [
+    "browser-ui-home-rail-1024x620.png",
+    "browser-ui-loading-1024x620.png",
+    "browser-ui-error-1024x620.png",
+    "browser-ui-missing-image-1024x620.png"
+  ],
+  "limits": "UI state fixtures only; no website content, native worker or HTTP exercised",
+  "renderer": "real egui browser-owned surfaces",
+  "site_rendering_or_network_success_claimed": false,
+  "state_injected_for_ui_validation": true
+}

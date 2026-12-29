@@ -1,0 +1,777 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-10-18T03:07:39.238263+00:00",
+  "scope": "Analyse visuelle et statique du kit local UIX pour Genez desktop Rust/egui ; aucune modification de production ni compilation.",
+  "git_head_at_review": "0579772a1fa062795cebe045bd3d61a39905b512",
+  "inputs": [
+    {
+      "path": "uix/AGENTS.md",
+      "bytes": 3390,
+      "sha256": "b0a32f7752535f959ea8679c474ff2cb9550f1c1bdf26f174b256b04b93a2906"
+    },
+    {
+      "path": "uix/README.md",
+      "bytes": 4957,
+      "sha256": "60fcbfa6bfc5505633c9790937cfd00aadcde9a908688dcb1b00c12610714acf"
+    },
+    {
+      "path": "uix/guides/01-language.md",
+      "bytes": 4819,
+      "sha256": "ddd241aa65609acd21f3a220ab6466c50fca8c88aaefc4123b1dc24be8bf0bf9"
+    },
+    {
+      "path": "uix/guides/02-architecture.md",
+      "bytes": 6316,
+      "sha256": "b34c39f1720903aa1e1f0dd2be8a04e83262e4bda38da2941f8cdc4433c22b9e"
+    },
+    {
+      "path": "uix/guides/03-components.md",
+      "bytes": 9421,
+      "sha256": "31e6403861aa18899e2608285af265dfab447177a557e52d0446aa279b06e41d"
+    },
+    {
+      "path": "uix/guides/04-motion.md",
+      "bytes": 5010,
+      "sha256": "6a3372c3003799dbd7969332b02d44edf4da5f422e0d1ed44a51c0bc0edadcb9"
+    },
+    {
+      "path": "uix/guides/05-responsive.md",
+      "bytes": 5561,
+      "sha256": "63d41752ad45f67a5514ec3b8d698d80fe0054a823aae2996a2324dcd4d2741f"
+    },
+    {
+      "path": "uix/guides/06-integration.md",
+      "bytes": 4309,
+      "sha256": "11473885e85c205bf9951823f24365f09ca9dee7cdd8e44f5bdfeb235b7bbd3a"
+    },
+    {
+      "path": "uix/guides/07-verification.md",
+      "bytes": 4879,
+      "sha256": "df4e01c868aed99bd5f66c09750dd12251fff48fc9c9bc7ca1f4a89010ca00c7"
+    },
+    {
+      "path": "uix/preview/index.html",
+      "bytes": 46968,
+      "sha256": "7f3e852e271114f63267e378be69056020d1291e2d5ba55651128af35dfc7c9e"
+    },
+    {
+      "path": "uix/preview/preview.js",
+      "bytes": 16474,
+      "sha256": "4fd1ff4fdbf8feb14dca915542dfa8dff10a167fc01eb0f64b4247b4b2dcea92"
+    },
+    {
+      "path": "uix/styles/foundation/_tokens.scss",
+      "bytes": 11217,
+      "sha256": "96b7b7de8cb7f214a53f3e2fdee36d0e11d4793536c835d7ea3ea35dd6a9ee1b"
+    },
+    {
+      "path": "uix/manifests/tokens.json",
+      "bytes": 20759,
+      "sha256": "34b5addcfd63f984c9c17951385ded818f908305edf5ae09120d723932c6209f"
+    },
+    {
+      "path": "uix/manifests/components.json",
+      "bytes": 5199,
+      "sha256": "512f902280face6ee095d5799f8235062d1089c7bbb82cb415e27c2505a12ea7"
+    },
+    {
+      "path": "uix/preview/screenshots/desktop.png",
+      "bytes": 477696,
+      "sha256": "95a05a325aef9018cefb94982ed42c435641ebc621e1b4ee1f4514cab1412c0b"
+    },
+    {
+      "path": "uix/preview/screenshots/mobile.png",
+      "bytes": 197663,
+      "sha256": "b648c708c468fe1920fe81ad391b52a38f1246074bc08abac212616b9a07e384"
+    },
+    {
+      "path": "uix/video-showroom.mp4",
+      "bytes": 12167252,
+      "sha256": "a2d24de94fd0bc8f9b264f20752289e7d99a8d0987de3671364b3e35e816ef18"
+    },
+    {
+      "path": "apps/genez-desktop/src/theme.rs",
+      "bytes": 6235,
+      "sha256": "65aafcb4c08aa75f8a69b8cf19280307c99098798cfb4a116cd2ae8042c31517"
+    },
+    {
+      "path": "apps/genez-desktop/src/widgets.rs",
+      "bytes": 17191,
+      "sha256": "28e836209a9ff0c192a93b8d8b42b7780f5b4cadeeb4407e0bba4edf11a7b9cf"
+    },
+    {
+      "path": "apps/genez-desktop/src/app.rs",
+      "bytes": 55631,
+      "sha256": "7872a5a0f228f27cf10ac5ac81d7dfe0b0d3bee6e45d274dd657878b96fb543f"
+    },
+    {
+      "path": "apps/genez-desktop/src/shell.rs",
+      "bytes": 62173,
+      "sha256": "c85371082b90faddb6b17bc4291725621880b3c0f7ef152f784bf124edb355cd"
+    },
+    {
+      "path": "docs/validation/profiles-launcher.png",
+      "bytes": 73079,
+      "sha256": "61ffdd1d00bbc8ee4a21fe2fc71becb4ac6194326e190a5aa593f1d9fd41d843"
+    },
+    {
+      "path": "docs/validation/profiles-integrated.png",
+      "bytes": 69844,
+      "sha256": "f6ccfd01f9cade39076d367352add237ae23ced136a50022c90dae16d5014e93"
+    },
+    {
+      "path": "docs/validation/profiles-home.png",
+      "bytes": 91076,
+      "sha256": "4fc3b17065fab474026d873fc9977977a848b9897708e0eaa243039319890c95"
+    }
+  ],
+  "method": {
+    "guides_read": [
+      "uix/AGENTS.md",
+      "uix/README.md",
+      "uix/guides/01-language.md",
+      "uix/guides/02-architecture.md",
+      "uix/guides/03-components.md",
+      "uix/guides/04-motion.md",
+      "uix/guides/05-responsive.md",
+      "uix/guides/06-integration.md",
+      "uix/guides/07-verification.md"
+    ],
+    "preview_inspection": "HTML local inspecté, liens locaux DM Sans/Manrope + system.css/preview.css + preview.js relevés ; captures desktop/mobile livrées examinées. Galerie non exécutée interactivement dans ce sous-lot.",
+    "video": {
+      "path": "uix/video-showroom.mp4",
+      "duration_seconds": 55.9,
+      "width_pixels": 592,
+      "height_pixels": 1288,
+      "fps": 30,
+      "audio_track_present": true,
+      "audio_track_reviewed": false,
+      "css_viewport_or_dpr_known": false
+    },
+    "frame_sampling": "14 images natives tous les4s, 38 points supplémentaires, burst10images/s autour de33–34,6s ; planches de contact réduites pour comparaison.",
+    "pixel_dimensions_limit": "Aucune mesure CSS de cible, durée exacte du geste, contraste final ou performance du produit ne se déduit des pixels compressés de la vidéo.",
+    "runtime_or_build_checks_executed": false,
+    "internet_used": false
+  },
+  "video_observations": [
+    {
+      "seconds": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "observation": "Le repos et les réglages utilisent une base presque noire, des groupes arrondis espacés, une hiérarchie titre/libellé/aide et des contours discrets. Les interrupteurs de statut restent verts, distincts de l’accent bleu.",
+      "frames": [
+        "frames/frame-01.png",
+        "frames/frame-02.png",
+        "frames/frame-03.png",
+        "frames/frame-04.png"
+      ],
+      "browser_application": "Regrouper les préférences et aides par sujet, avec une seule surface par groupe et des couleurs sémantiques distinctes."
+    },
+    {
+      "seconds": [
+        1,
+        2,
+        3
+      ],
+      "observation": "Les actions du header sont regroupées dans une capsule étroite ; un tray ouvert expose les outils à côté du déclencheur sans ajouter de barre permanente.",
+      "frames": [
+        "frames/at-001.0.png",
+        "frames/at-002.0.png",
+        "frames/at-003.0.png"
+      ],
+      "browser_application": "Réutiliser la divulgation progressive pour outils secondaires ; garder les onglets et l’adresse du navigateur."
+    },
+    {
+      "seconds": [
+        13,
+        14,
+        15
+      ],
+      "observation": "À 13 s la ligne de collection conserve son nom pendant un loader local ; à 14–15 s le cadre d’appel existe et ses commandes sont déjà visibles.",
+      "frames": [
+        "frames/at-013.0.png",
+        "frames/at-014.0.png",
+        "frames/at-015.0.png"
+      ],
+      "browser_application": "Une ouverture de profil ou navigation affiche immédiatement son cadre et un état d’attente local, sans faire clignoter les données stables."
+    },
+    {
+      "seconds": [
+        18,
+        26,
+        32,
+        40
+      ],
+      "observation": "Une alerte microphone apparaît avec icône, texte et surface rouge/brune. L’erreur reste ensuite dans le groupe audio et conserve une action de récupération ; elle ne transforme pas l’accent général en rouge.",
+      "frames": [
+        "frames/at-018.0.png",
+        "frames/at-026.0.png",
+        "frames/frame-09.png",
+        "frames/frame-11.png"
+      ],
+      "browser_application": "Les vraies erreurs réseau/moteur/profil restent lisibles avec cause et action ; aucun succès ou diagnostic de sécurité ne découle de la couleur."
+    },
+    {
+      "seconds": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "observation": "Un petit groupe d’outils secondaires se déploie autour du contrôle central puis se replie. Les commandes principales restent à leur place.",
+      "frames": [
+        "frames/frame-06.png",
+        "frames/at-021.0.png",
+        "frames/at-022.0.png",
+        "frames/at-023.0.png"
+      ],
+      "browser_application": "Transférer le principe de contrôles secondaires à la demande, sans reprendre l’orbite ou le dock d’appel."
+    },
+    {
+      "seconds": [
+        24,
+        26,
+        28,
+        32
+      ],
+      "observation": "Les réglages et sous-sections se remplacent sous un header stable ; le contexte d’appel reste représenté dans la capsule du haut. Le corps de réglages défile séparément.",
+      "frames": [
+        "frames/frame-07.png",
+        "frames/at-026.0.png",
+        "frames/frame-08.png",
+        "frames/frame-09.png"
+      ],
+      "browser_application": "Header/URL/onglets stables, corps d’outils avec scroll explicite, footer de formulaire atteignable ; une vue d’outil ne modifie pas la page visitée."
+    },
+    {
+      "seconds": [
+        33.2,
+        33.3,
+        33.4,
+        33.5,
+        33.6
+      ],
+      "observation": "La feuille de partage devient visible par déplacement vertical et variation d’opacité ; le fond est atténué et le contenu sous-jacent garde son emplacement.",
+      "frames": [
+        "burst-sheet/frame-03.png",
+        "burst-sheet/frame-04.png",
+        "burst-sheet/frame-05.png",
+        "burst-sheet/frame-06.png",
+        "burst-sheet/frame-07.png"
+      ],
+      "sampling_ms": 100,
+      "timing_limit": "Repères approximatifs du filtre fps, précision de l’ordre d’une image source (33 ms) en plus de l’échantillonnage ; le geste n’est pas horodaté, donc aucune latence ni durée exacte n’est déduite.",
+      "browser_application": "Popover de bureau à mouvement très court ou fade ; réserver la translation depuis le bas aux feuilles si le produit en possède."
+    },
+    {
+      "seconds": [
+        34,
+        35,
+        36
+      ],
+      "observation": "La feuille constitue une surface flottante unique : titre et fermeture en haut, lignes d’actions légères à l’intérieur, coins souples et séparation du fond par matière.",
+      "frames": [
+        "frames/at-034.0.png",
+        "frames/at-035.0.png",
+        "frames/frame-10.png"
+      ],
+      "browser_application": "Confidentialité, favoris et téléchargement utilisent une surface de panneau commune, sans cadre lumineux ni flou par ligne."
+    },
+    {
+      "seconds": [
+        37,
+        38,
+        39
+      ],
+      "observation": "Après fermeture de la feuille, un feedback compact apparaît en bas sans remplacer les réglages ni effacer leur erreur persistante.",
+      "frames": [
+        "frames/at-037.0.png",
+        "frames/at-038.0.png",
+        "frames/at-039.0.png"
+      ],
+      "browser_application": "Feedback court pour une action réellement terminée ; erreur durable conservée dans son contexte."
+    },
+    {
+      "seconds": [
+        41,
+        42,
+        43,
+        44
+      ],
+      "observation": "Le détail QR agrandit le contenu de la même feuille ; le titre, la fermeture et le contexte restent présents. Le détail peut se replier.",
+      "frames": [
+        "frames/at-041.0.png",
+        "frames/at-042.0.png",
+        "frames/at-043.0.png",
+        "frames/frame-12.png"
+      ],
+      "browser_application": "Détails techniques et permissions via sections progressives, sans nouvelle route ou changement de site."
+    },
+    {
+      "seconds": [
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "observation": "Le même vocabulaire de cartes et feuilles est réutilisé pour plusieurs contextes ; la navigation peut revenir à l’appel puis aux réglages, avec indication d’un contexte actif.",
+      "frames": [
+        "frames/at-046.0.png",
+        "frames/at-047.0.png",
+        "frames/frame-13.png",
+        "frames/at-049.0.png",
+        "frames/at-050.0.png",
+        "frames/at-051.0.png",
+        "frames/frame-14.png"
+      ],
+      "browser_application": "Réutiliser des composants visuels ; ne pas importer la logique d’appel, P2P ou de niveaux de chiffrement."
+    },
+    {
+      "seconds": [
+        55.8
+      ],
+      "observation": "La fin revient à la collection initiale avec un feedback de fin ; aucune structure de dashboard supplémentaire n’est nécessaire.",
+      "frames": [
+        "frames/at-055.8.png"
+      ],
+      "browser_application": "La fin d’une action rend le contexte réel au propriétaire de l’état ; ne pas ajouter des écrans ou compteurs décoratifs."
+    }
+  ],
+  "applicable_rules": [
+    {
+      "id": "layout-owned-by-browser",
+      "rule": "Le produit conserve son layout, ses routes et son scroll. Le langage partagé porte sur les tokens, polices, contrôles, matières et états.",
+      "sources": [
+        {
+          "path": "uix/AGENTS.md",
+          "line": 8
+        },
+        {
+          "path": "uix/guides/02-architecture.md",
+          "line": 3
+        },
+        {
+          "path": "uix/guides/06-integration.md",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "native-rust-adaptation",
+      "rule": "Dans Genez egui, centraliser tokens et primitives Rust équivalents ; ne pas introduire Vue/SCSS ou un composant web pour styler le chrome. Copier seulement les assets nécessaires avec leurs licences, sans dépendance de production au dossier uix.",
+      "sources": [
+        {
+          "path": "uix/AGENTS.md",
+          "line": 32
+        },
+        {
+          "path": "uix/guides/06-integration.md",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "id": "typography",
+      "rule": "DM Sans pour corps 14 px (poids usuels 400–600), Manrope pour titres 600–650, vrais glyphes monospace pour les identifiants techniques. Polices locales sans CDN.",
+      "sources": [
+        {
+          "path": "uix/guides/01-language.md",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "id": "geometry",
+      "rule": "Pas 4/8/12/16/20/24/32/40/48 ; champs rayon14, panneaux24, dialogues28 ; actions textuelles en capsule ; CTA principal52 de haut, cible icône44 avec glyphe18–22. Adapter explicitement le chrome desktop compact.",
+      "sources": [
+        {
+          "path": "uix/guides/01-language.md",
+          "line": 45
+        },
+        {
+          "path": "uix/guides/03-components.md",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "id": "semantics-before-accent",
+      "rule": "Les tons activité, erreur, danger et avertissement gardent leur sens indépendamment de l’accent ; ajouter texte/icône. Une ambiance ne modifie pas le niveau de protection.",
+      "sources": [
+        {
+          "path": "uix/guides/01-language.md",
+          "line": 20
+        },
+        {
+          "path": "uix/guides/01-language.md",
+          "line": 26
+        },
+        {
+          "path": "uix/guides/01-language.md",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "id": "group-surfaces",
+      "rule": "Une surface par groupe, faible reflet et bordure discrète ; éviter les cartes imbriquées, bordures brillantes et plusieurs filtres sur une collection.",
+      "sources": [
+        {
+          "path": "uix/AGENTS.md",
+          "line": 18
+        },
+        {
+          "path": "uix/guides/01-language.md",
+          "line": 5
+        },
+        {
+          "path": "uix/guides/05-responsive.md",
+          "line": 46
+        }
+      ]
+    },
+    {
+      "id": "motion",
+      "rule": "Référence : hover160 ms, contenu260 ms, feuille entrée360/sortie220 ms ; privilégier opacité/translation et conserver les dimensions stables. L’action est immédiate et n’attend pas l’animation.",
+      "sources": [
+        {
+          "path": "uix/guides/04-motion.md",
+          "line": 7
+        },
+        {
+          "path": "uix/guides/04-motion.md",
+          "line": 16
+        },
+        {
+          "path": "uix/guides/04-motion.md",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "id": "dismiss-and-focus",
+      "rule": "Le contenu sortant devient inerte et décoratif ; libérer la modalité immédiatement, restituer le focus au déclencheur encore présent. Titre ou champ utile au focus initial, fermeture et Échap accessibles.",
+      "sources": [
+        {
+          "path": "uix/guides/04-motion.md",
+          "line": 36
+        },
+        {
+          "path": "uix/guides/04-motion.md",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "id": "real-state",
+      "rule": "Le propriétaire applicatif conserve données et opérations. Une livraison asynchrone périmée ne navigue pas et ne vole pas le focus ; pas de faux succès, permission ou sécurité.",
+      "sources": [
+        {
+          "path": "uix/AGENTS.md",
+          "line": 26
+        },
+        {
+          "path": "uix/AGENTS.md",
+          "line": 30
+        },
+        {
+          "path": "uix/guides/04-motion.md",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "id": "performance-and-motion-accessibility",
+      "rule": "Mouvement réduit et repli opaque lisible préservent tous les états. Aucun fond animé en permanence ni effets qui forcent le rafraîchissement des sites.",
+      "sources": [
+        {
+          "path": "uix/guides/04-motion.md",
+          "line": 52
+        },
+        {
+          "path": "uix/guides/05-responsive.md",
+          "line": 42
+        },
+        {
+          "path": "uix/guides/05-responsive.md",
+          "line": 46
+        }
+      ]
+    },
+    {
+      "id": "verification",
+      "rule": "Vérifier clavier, noms longs, erreurs/lent/vides, échelle200 %, dernière action visible, thèmes et contraste sur surfaces finales. Les captures kit ne prouvent pas la conformité du produit.",
+      "sources": [
+        {
+          "path": "uix/guides/07-verification.md",
+          "line": 18
+        },
+        {
+          "path": "uix/guides/07-verification.md",
+          "line": 40
+        }
+      ]
+    }
+  ],
+  "baseline_gaps_and_recommendations": [
+    {
+      "priority": 1,
+      "id": "fonts-and-mono",
+      "baseline": "Le thème utilise FontDefinitions::default() et affecte aussi TextStyle::Monospace à FontFamily::Proportional. Les captures de profils présentent une hiérarchie typographique uniforme.",
+      "sources": [
+        {
+          "path": "apps/genez-desktop/src/theme.rs",
+          "line": 33
+        },
+        {
+          "path": "apps/genez-desktop/src/theme.rs",
+          "line": 83
+        }
+      ],
+      "recommendation": "Installer DM Sans et Manrope dans le propriétaire du thème, distinguer titres/corps et conserver une famille monospace réelle pour les valeurs techniques."
+    },
+    {
+      "priority": 1,
+      "id": "outgoing-panel-input",
+      "baseline": "Le backdrop et le blocage brut restent actifs tant que closing_panel existe, jusqu’à la fin du fade. L’état sortant est désactivé mais demeure un calque d’interaction.",
+      "sources": [
+        {
+          "path": "apps/genez-desktop/src/app.rs",
+          "line": 768
+        },
+        {
+          "path": "apps/genez-desktop/src/shell.rs",
+          "line": 1115
+        }
+      ],
+      "recommendation": "Conserver le blocage complet de la frame du geste de fermeture pour empêcher sa propagation au site ; dès la frame suivante, ne peindre que la représentation sortante sans hit test/focus, tout en permettant une nouvelle interaction."
+    },
+    {
+      "priority": 1,
+      "id": "shared-controls",
+      "baseline": "La primitive icône emploie une cible carrée32 et rayon8 ; les formulaires et CTA reprennent les mesures compactes de l’ensemble egui.",
+      "sources": [
+        {
+          "path": "apps/genez-desktop/src/theme.rs",
+          "line": 21
+        },
+        {
+          "path": "apps/genez-desktop/src/widgets.rs",
+          "line": 64
+        }
+      ],
+      "recommendation": "Séparer primitives de contenu/panneau (cercle44, action textuelle capsule, CTA52) et commandes de chrome compactes documentées, sans agrandir des hitboxes jusqu’à les superposer."
+    },
+    {
+      "priority": 2,
+      "id": "group-material",
+      "baseline": "Le thème générique pose une bordure opaque sur chaque card et rayon10, produisant des cadres plus rigides que les groupes du kit. La capture launcher a des groupes/actions denses.",
+      "sources": [
+        {
+          "path": "apps/genez-desktop/src/theme.rs",
+          "line": 22
+        },
+        {
+          "path": "apps/genez-desktop/src/theme.rs",
+          "line": 121
+        },
+        {
+          "path": "docs/validation/profiles-launcher.png"
+        }
+      ],
+      "recommendation": "Créer des niveaux de surface/rayon par rôle ; réduire la force des bordures, donner du rythme 16/24 entre groupes, employer une surface de lecture stable par contexte."
+    },
+    {
+      "priority": 2,
+      "id": "initial-reading-focus",
+      "baseline": "À l’ouverture d’un outil, le code place systématiquement le focus sur la croix.",
+      "sources": [
+        {
+          "path": "apps/genez-desktop/src/shell.rs",
+          "line": 1199
+        }
+      ],
+      "recommendation": "Choisir explicitement une ancre de lecture nommée ou le premier champ utile ; garder Échap, la croix et la restitution du focus. Ne pas changer le rôle du titre en faux bouton."
+    }
+  ],
+  "intentional_adaptations": [
+    {
+      "id": "browser-layout",
+      "decision": "Conserver onglets, barre d’adresse, rail56 et viewport Servo ; aucun dock d’appel, orbite de participants, chat ou logique P2P.",
+      "reason": "Le navigateur appartient à son propre métier ; les recettes de composition du kit sont facultatives.",
+      "sources": [
+        {
+          "path": "uix/guides/06-integration.md",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "id": "native-styles",
+      "decision": "Traduire le contrat visuel en tokens/primitives egui Rust, sans intégrer de moteur CSS/Vue au chrome.",
+      "reason": "Réutilisation de l’architecture et des contrôles natifs existants ; une seule autorité pour thème et interaction.",
+      "sources": [
+        {
+          "path": "uix/AGENTS.md",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "id": "compact-desktop",
+      "decision": "Le chrome peut conserver une densité desktop : contrôle32 et fermeture d’onglet24 si retenus et vérifiés ; les actions ordinaires de contenu doivent suivre44.",
+      "reason": "Écart intentionnel à la mesure tactile du kit, à documenter comme tel, sans déclarer le chrome conforme à44. Vérifier espacement, accès clavier et absence de hitboxes superposées.",
+      "sources": [
+        {
+          "path": "uix/AGENTS.md",
+          "line": 17
+        },
+        {
+          "path": "uix/guides/05-responsive.md",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "id": "chrome-motion",
+      "decision": "Le rythme existant150–180ms du chrome peut rester plus court que les feuilles mobiles360/220ms du kit.",
+      "reason": "La navigation desktop doit garder une réponse immédiate ; pas de grande translation de contenu Web.",
+      "sources": [
+        {
+          "path": "uix/guides/04-motion.md",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "id": "opaque-native-surface",
+      "decision": "Une approximation opaque lisible des matières est acceptable pour le rendu natif/performance ; pas de flou plein écran, de capture supplémentaire du site ou de filtres empilés.",
+      "reason": "Le kit exige un repli lisible sans backdrop-filter ; le coût de rendu ne doit pas augmenter celui de la page visitée.",
+      "sources": [
+        {
+          "path": "uix/guides/01-language.md",
+          "line": 51
+        },
+        {
+          "path": "uix/guides/05-responsive.md",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "id": "desktop-scope",
+      "decision": "Le produit actuel est desktop avec fenêtre minimale ; les largeurs320/390 sont des références kit pour futures cibles, sans promettre une version mobile déjà livrée.",
+      "reason": "La conformité de la plateforme réelle exige ses propres essais ; conserver les contrôles à échelle200% et en fenêtre courte est applicable maintenant.",
+      "sources": [
+        {
+          "path": "uix/guides/07-verification.md",
+          "line": 18
+        },
+        {
+          "path": "uix/guides/07-verification.md",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "id": "branding-and-appearance",
+      "decision": "Conserver marque Genez et accent produit si voulu ; les quatre ambiances restent une référence de palette, sans créer quatre profils de sécurité fictifs.",
+      "reason": "Le kit autorise l’accent et la marque du produit ; aucune couleur ne prouve une protection.",
+      "sources": [
+        {
+          "path": "uix/guides/01-language.md",
+          "line": 20
+        },
+        {
+          "path": "uix/guides/06-integration.md",
+          "line": 48
+        }
+      ]
+    }
+  ],
+  "required_product_validation": [
+    "Écran de profils, accueil, collection de favoris et un popover ; états vides, en cours et erreur réelle.",
+    "Tab/Entrée/Espace/Échap, nom accessible de chaque icône, focus de retour et aucun contrôle caché focusable.",
+    "Fermer une feuille puis cliquer dès la frame suivante sans activation traversante du geste précédent ni perte de pixels du site.",
+    "Échelles1x/1,5x/2x, zoom200%, fenêtre courte, libellés longs et dernier champ/footer atteignables.",
+    "Mouvement réduit, contraste mesuré sur les surfaces finales et rendu opaque sans rafraîchissement permanent.",
+    "Aucune modification du DOM/CSS/pixels/viewport du site par le design system de Genez ; pas de garantie de sécurité simulée."
+  ],
+  "temporary_review_artifacts": [
+    {
+      "temporary_path": "/tmp/genez-uix-reference/overview.png",
+      "sha256": "b051c1c501a98b2e9c1eada538b0d4cf163a46b143ec6389137e55eddac07970",
+      "purpose": "Planche de revue visuelle temporaire, non copiée dans le produit."
+    },
+    {
+      "temporary_path": "/tmp/genez-uix-reference/start.png",
+      "sha256": "b0aab68d6960d0714634d3237fa3ce4c1af183c536fca0e849abd27cead8eb16",
+      "purpose": "Planche de revue visuelle temporaire, non copiée dans le produit."
+    },
+    {
+      "temporary_path": "/tmp/genez-uix-reference/controls.png",
+      "sha256": "0fcd20a5d651164811fe1b6ea947dc5d3c7b0c66b27976943780d3810ff205c4",
+      "purpose": "Planche de revue visuelle temporaire, non copiée dans le produit."
+    },
+    {
+      "temporary_path": "/tmp/genez-uix-reference/sheets.png",
+      "sha256": "fd6cb45cc12043fd7788977fac972060882c0f11eb996df8d2195f60225d40bd",
+      "purpose": "Planche de revue visuelle temporaire, non copiée dans le produit."
+    },
+    {
+      "temporary_path": "/tmp/genez-uix-reference/burst-sheet/sheet.png",
+      "sha256": "6b228b034c604de69336e0875cfa74af606db8505168cf1836125bc5b5fbcd36",
+      "purpose": "Planche de revue visuelle temporaire, non copiée dans le produit."
+    }
+  ],
+  "reproduction": {
+    "overview_extraction": [
+      "ffmpeg",
+      "-i",
+      "uix/video-showroom.mp4",
+      "-vf",
+      "select=not(mod(n\\,120))",
+      "-fps_mode",
+      "vfr",
+      "/tmp/genez-uix-reference/frames/frame-%02d.png"
+    ],
+    "single_frame": [
+      "ffmpeg",
+      "-ss",
+      "35",
+      "-i",
+      "uix/video-showroom.mp4",
+      "-frames:v",
+      "1",
+      "-update",
+      "1",
+      "/tmp/genez-uix-reference/frame-35.png"
+    ],
+    "entry_burst": [
+      "ffmpeg",
+      "-ss",
+      "33",
+      "-t",
+      "1.6",
+      "-i",
+      "uix/video-showroom.mp4",
+      "-vf",
+      "fps=10",
+      "-fps_mode",
+      "vfr",
+      "/tmp/genez-uix-reference/burst-sheet/frame-%02d.png"
+    ]
+  },
+  "limits": "Rapport de référence et recommandations sur le baseline identifié par empreintes ; les agents modifient la production en parallèle. Ne constitue ni capture du résultat final, ni test de lecteurs d’écran, ni qualification mobile/contraste/performance.",
+  "implementation_followup": {
+    "report": "docs/validation/uix-native-design.json",
+    "video_contact_sheet": "docs/validation/uix-reference-video.png",
+    "note": "This document records the baseline audit. Final dimensions, behavior, proofs and deliberate adaptations are in the implementation report."
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "observed_at_utc": "2026-10-19T01:59:16.682492+00:00",
+  "page": "https://www.ogen-technologies.com/",
+  "method": "Read-only inspection of public HTML and its public route JavaScript/CSS. No browser execution or physical GPU measurements are implied.",
+  "retained_material": "Only this manifest is versioned. Third-party bundles and images are temporary ignored validation inputs; they are not application assets.",
+  "assets": [
+    {
+      "url": "https://www.ogen-technologies.com/",
+      "local_validation_path": ".tooling/validation/image-motion/site.html",
+      "bytes": 1795715,
+      "sha256": "b7b4d59113fdee49efdbdf8b4c9713e7787602b6d92fa145f4c43d6c9215c46f"
+    },
+    {
+      "url": "https://www.ogen-technologies.com/_nuxt/Ba88z5sa.js",
+      "local_validation_path": ".tooling/validation/image-motion/site-assets/Ba88z5sa.js",
+      "bytes": 523386,
+      "sha256": "68acc3c02829860529b33b7a893ba3e17de005f601e85403d076686a64af4c18"
+    },
+    {
+      "url": "https://www.ogen-technologies.com/_nuxt/DWTxwBpn.js",
+      "local_validation_path": ".tooling/validation/image-motion/site-assets/DWTxwBpn.js",
+      "bytes": 133240,
+      "sha256": "2f162f12a4de89fa97cd5a095d955c45a69856054fcc6398803d7b96aa7649da",
+      "role": "Home route; bundles GSAP and ScrollTrigger 3.12.7"
+    },
+    {
+      "url": "https://www.ogen-technologies.com/_nuxt/index.ex15f6XU.css",
+      "local_validation_path": ".tooling/validation/image-motion/site-assets/index.ex15f6XU.css",
+      "bytes": 1044941,
+      "sha256": "b5d1c29e6f815c8fb77e7a2a65f4a981b6257548fbb3709aae4ebce68a9b715f",
+      "role": "Home route stylesheet"
+    },
+    {
+      "url": "https://www.ogen-technologies.com/img/bg/networks/earth.png",
+      "local_validation_path": ".tooling/validation/image-motion/site-assets/earth.png",
+      "bytes": 2609445,
+      "sha256": "5f0a7fdfe6f96bdfed5ffdd512ff035245ab9168b565bbd0aba2438d57f5d196",
+      "width": 1386,
+      "height": 1386,
+      "decoded_rgba_bytes": 7683984
+    },
+    {
+      "url": "https://www.ogen-technologies.com/img/bg/networks/galaxy.jpeg",
+      "local_validation_path": ".tooling/validation/image-motion/site-assets/galaxy.jpeg",
+      "bytes": 1750088,
+      "sha256": "a4b8b645b6c138dde91b223aaf63084402d8656ee3e25fd165cfe736ec5d62d7",
+      "width": 5150,
+      "height": 3433,
+      "decoded_rgba_bytes": 70719800
+    }
+  ],
+  "animation_libraries": [
+    {
+      "name": "GSAP",
+      "version": "3.12.7"
+    },
+    {
+      "name": "ScrollTrigger",
+      "version": "3.12.7"
+    }
+  ],
+  "effects": [
+    {
+      "target": ".service-item",
+      "behavior": "Scroll-scrubbed horizontal translation, scale from 0.5 and opacity from zero; GSAP force3D defaults to auto.",
+      "javascript_position": {
+        "utf8_byte_offset": 3554,
+        "line": 1,
+        "character_offset_in_line": 3547
+      }
+    },
+    {
+      "target": ".network-item",
+      "instances_in_source": 30,
+      "behavior": "Each item registers an onUpdate callback which reads the panel and item bounding client rects, computes distance-based scale, then calls gsap.set with a ScrollTrigger option. These source-level calls interleave geometry reads and style writes; runtime callback frequency was not measured.",
+      "javascript_position": {
+        "utf8_byte_offset": 75954,
+        "line": 17,
+        "character_offset_in_line": 19828
+      }
+    },
+    {
+      "target": ".network-container",
+      "behavior": "Horizontal translation spans 6000 CSS pixels over a scroll range of 8000 CSS pixels.",
+      "javascript_position": {
+        "utf8_byte_offset": 76641,
+        "line": 17,
+        "character_offset_in_line": 20515
+      }
+    },
+    {
+      "target": ".bg-earth1 and .bg-earth2",
+      "behavior": "Viewport-sized PNG backgrounds rotate (-210 degrees and from 151 degrees respectively); the second also scales to zero and fades.",
+      "javascript_position": {
+        "utf8_byte_offset": 76772,
+        "line": 17,
+        "character_offset_in_line": 20646
+      }
+    },
+    {
+      "target": ".bg-galaxy1 and .bg-galaxy2",
+      "behavior": "A 5150 x 3433 JPEG is sampled as a viewport background. Background position and background size are scroll-animated.",
+      "javascript_position": {
+        "utf8_byte_offset": 77002,
+        "line": 17,
+        "character_offset_in_line": 20876
+      }
+    },
+    {
+      "target": ".network-scroller and .application-scroller",
+      "behavior": "Viewport-sized sticky panels, long vertical scroll extents (480vh network, 14500px desktop application section); application background pseudo-element uses fixed positioning.",
+      "css_position": {
+        "utf8_byte_offset": 790327,
+        "line": 1,
+        "character_offset_in_line": 790327
+      }
+    },
+    {
+      "target": ".card-application .application-image and .reflect-image",
+      "behavior": "Paired application images: CSS perspective plus rotateX; the reflection adds flipped 3D transform, blur(10px), low opacity, gradient mask and box shadows. Vue transitions combine translation, opacity and blur; images cycle every 3500ms.",
+      "css_position": {
+        "utf8_byte_offset": 794910,
+        "line": 1,
+        "character_offset_in_line": 794910
+      }
+    },
+    {
+      "target": "Section headings and descriptions",
+      "behavior": "Scroll-scrubbed translation and opacity are combined with animated text shadows with blur radii up to 7 CSS pixels.",
+      "javascript_position": {
+        "utf8_byte_offset": 2949,
+        "line": 1,
+        "character_offset_in_line": 2942
+      }
+    }
+  ],
+  "engine_findings": [
+    {
+      "source": "engines/genez-servo/vendor/servo-layout/display_list/stacking_context.rs",
+      "finding": "Previously every CSS transform was marked complex for WebRender, including exact 2D translation/scale. The patch classifies only finite exact 2D matrices, preserving scroll-root information without approximating rotation or perspective."
+    },
+    {
+      "source": "engines/genez-servo/vendor/servo-script/dom/window/window.rs:3044",
+      "finding": "getBoundingClientRect flushes pending style/layout via box_area_query, then ensures the stacking-context tree. An intervening transform style write must remain synchronously observable."
+    },
+    {
+      "source": "engines/genez-servo/vendor/servo-layout/layout_impl.rs:1465",
+      "finding": "A dirty stacking-context tree is rebuilt from the fragment tree and restores existing scroll offsets. Interleaved per-item geometry reads and transform writes can therefore rebuild it repeatedly within one JavaScript callback; this is a structural finding, not a measured runtime count."
+    },
+    {
+      "source": "engines/genez-servo/vendor/servo-net/image_cache.rs:126",
+      "finding": "A loaded raster keeps its WebRender image key, preventing repeated decoding or full image upload merely because GSAP changes CSS transform/opacity."
+    }
+  ],
+  "limits": [
+    "Source inspection identifies workload and potentially expensive engine paths; it does not establish the actual frame-rate bottleneck on the user GPU.",
+    "No site effects, application scripts, DOM semantics, image quality, or security behavior were modified.",
+    "General SVG raster-cache eviction was deliberately not implemented: image keys can remain referenced by other live fragments and sizes."
+  ]
+}

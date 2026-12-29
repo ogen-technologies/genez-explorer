@@ -1,0 +1,848 @@
+{
+  "schema": 1,
+  "benchmark": "genez-native-animation-background-v1",
+  "measured_at_utc": "2026-10-18T02:29:44Z",
+  "ordering": "ABBA",
+  "run_order_binary_indices": [
+    0,
+    1,
+    1,
+    0
+  ],
+  "rounds": 1,
+  "logical_cpus": 16,
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "fixture": "engines/genez-servo/tests/fixtures/animations.html",
+  "fixture_sha256": "2299cdcba87cdcab67fdbf5024676765d3df53d998bfe6be09ee436b0a348d29",
+  "metric": "Worker process CPU ticks and native animation counters without captures",
+  "workload_configuration_matches": true,
+  "workload_configurations": [
+    {
+      "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+      "renderer_backend": "software",
+      "fixture_sha256": "2299cdcba87cdcab67fdbf5024676765d3df53d998bfe6be09ee436b0a348d29",
+      "viewport": [
+        960,
+        768
+      ],
+      "mode": "combined",
+      "canvas2d": true,
+      "webgl": "webgl2",
+      "waapi_created": false
+    },
+    {
+      "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+      "renderer_backend": "software",
+      "fixture_sha256": "2299cdcba87cdcab67fdbf5024676765d3df53d998bfe6be09ee436b0a348d29",
+      "viewport": [
+        960,
+        768
+      ],
+      "mode": "combined",
+      "canvas2d": true,
+      "webgl": "webgl2",
+      "waapi_created": false
+    },
+    {
+      "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+      "renderer_backend": "software",
+      "fixture_sha256": "2299cdcba87cdcab67fdbf5024676765d3df53d998bfe6be09ee436b0a348d29",
+      "viewport": [
+        960,
+        768
+      ],
+      "mode": "combined",
+      "canvas2d": true,
+      "webgl": "webgl2",
+      "waapi_created": false
+    },
+    {
+      "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+      "renderer_backend": "software",
+      "fixture_sha256": "2299cdcba87cdcab67fdbf5024676765d3df53d998bfe6be09ee436b0a348d29",
+      "viewport": [
+        960,
+        768
+      ],
+      "mode": "combined",
+      "canvas2d": true,
+      "webgl": "webgl2",
+      "waapi_created": false
+    }
+  ],
+  "automatic_cpu_speedup_inferred": false,
+  "limitations": [
+    "Visible windows also omit captures; this is not a foreground rendering benchmark.",
+    "Legacy hidden simulation leaves the page visible and only abstains from captures.",
+    "Visible is measured first in every run; ABBA balances binary order, not phase order.",
+    "CPU ticks sum all worker threads; child processes, Python and desktop are excluded.",
+    "Context switches cover the worker main thread, not all Servo/GStreamer threads.",
+    "CPU rates use actual counter-read time; JS rates use their independent status time span.",
+    "Boundary JS status reads may force layout or wake work; none occur inside the CPU windows.",
+    "Periodic CSS transforms can return to the same value; equality does not prove a freeze.",
+    "Tick resolution, host load, drivers and build profiles limit comparisons; no speedup is inferred.",
+    "No GPU utilization, visual cadence, Internet or input-to-screen latency is measured."
+  ],
+  "runs": [
+    {
+      "binary": "/tmp/genez-servo-candidate",
+      "binary_sha256": "ed0c4721c61ff0e5c1fb80c8e52d0564829b01c1a17c1e2c4e5f50d21ab85fa7",
+      "binary_index": 0,
+      "repetition": 1,
+      "pid": 4,
+      "renderer_requested": "software",
+      "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+      "renderer_backend": "software",
+      "announced_capabilities": {
+        "visibility_events": null,
+        "refresh_rate_hz": 60,
+        "raw_frames": true,
+        "webgl": true,
+        "web_animations": false,
+        "advanced_input": true,
+        "audio_backend": "gstreamer-native"
+      },
+      "native_visibility_negotiated": false,
+      "background_strategy": "legacy_abstention_from_captures",
+      "fixture_sha256": "2299cdcba87cdcab67fdbf5024676765d3df53d998bfe6be09ee436b0a348d29",
+      "fixture_mode": "combined",
+      "viewport": [
+        960,
+        768
+      ],
+      "transport": "raw",
+      "network_allowed": false,
+      "settle_seconds": 0.3,
+      "initial_capture_only": true,
+      "windows": [
+        {
+          "phase": "visible_without_captures",
+          "requested_seconds": 1.75,
+          "elapsed_seconds": 1.750185,
+          "sleep_elapsed_seconds": 1.75007,
+          "cpu_counter_read_seconds": [
+            6.4e-05,
+            0.000151
+          ],
+          "ticks_per_second": 100,
+          "user_ticks": 13,
+          "system_ticks": 5,
+          "total_ticks": 18,
+          "cpu_seconds": 0.18,
+          "cpu_percent_of_one_logical_cpu": 10.285,
+          "context_switches": {
+            "voluntary_ctxt_switches": 289,
+            "nonvoluntary_ctxt_switches": 3
+          },
+          "context_switches_per_second": {
+            "voluntary_ctxt_switches": 165.125,
+            "nonvoluntary_ctxt_switches": 1.714
+          },
+          "context_switches_scope": "worker main thread only",
+          "frame_notifications": 0,
+          "captures_during_measurement": 0,
+          "commands_during_measurement": 0,
+          "javascript_counter_span_seconds": 1.75114,
+          "raf_callbacks": 58,
+          "raf_callbacks_per_second": 33.121,
+          "timer_callbacks": 109,
+          "timer_callbacks_per_second": 62.245,
+          "css_transform_changed": true,
+          "status_before": {
+            "mode": "combined",
+            "rafCount": 11,
+            "timerCount": 72,
+            "performanceNow": 1198.29,
+            "cssTransform": "matrix(1, 0, 0, 1, 435.704, 0)",
+            "cssPlayState": "running",
+            "canvas2d": true,
+            "canvasError": null,
+            "webgl": "webgl2",
+            "webglLost": false,
+            "glError": null,
+            "waapiCreated": false,
+            "waapiError": "TypeError: waapiButton.animate is not a function",
+            "hidden": false,
+            "visibilityState": "visible"
+          },
+          "status_after": {
+            "mode": "combined",
+            "rafCount": 69,
+            "timerCount": 181,
+            "performanceNow": 2949.43,
+            "cssTransform": "matrix(1, 0, 0, 1, 394.123, 0)",
+            "cssPlayState": "running",
+            "canvas2d": true,
+            "canvasError": null,
+            "webgl": "webgl2",
+            "webglLost": false,
+            "glError": null,
+            "waapiCreated": false,
+            "waapiError": "TypeError: waapiButton.animate is not a function",
+            "hidden": false,
+            "visibilityState": "visible"
+          },
+          "load_average_before": [
+            3.6923828125,
+            4.541015625,
+            5.9052734375
+          ],
+          "load_average_after": [
+            3.4765625,
+            4.48193359375,
+            5.87890625
+          ]
+        },
+        {
+          "phase": "legacy_visible_without_captures",
+          "requested_seconds": 1.75,
+          "elapsed_seconds": 1.750172,
+          "sleep_elapsed_seconds": 1.750066,
+          "cpu_counter_read_seconds": [
+            5.4e-05,
+            0.000145
+          ],
+          "ticks_per_second": 100,
+          "user_ticks": 13,
+          "system_ticks": 4,
+          "total_ticks": 17,
+          "cpu_seconds": 0.17,
+          "cpu_percent_of_one_logical_cpu": 9.713,
+          "context_switches": {
+            "voluntary_ctxt_switches": 296,
+            "nonvoluntary_ctxt_switches": 4
+          },
+          "context_switches_per_second": {
+            "voluntary_ctxt_switches": 169.126,
+            "nonvoluntary_ctxt_switches": 2.285
+          },
+          "context_switches_scope": "worker main thread only",
+          "frame_notifications": 0,
+          "captures_during_measurement": 0,
+          "commands_during_measurement": 0,
+          "javascript_counter_span_seconds": 1.75118,
+          "raf_callbacks": 58,
+          "raf_callbacks_per_second": 33.121,
+          "timer_callbacks": 109,
+          "timer_callbacks_per_second": 62.244,
+          "css_transform_changed": true,
+          "status_before": {
+            "mode": "combined",
+            "rafCount": 79,
+            "timerCount": 199,
+            "performanceNow": 3250.47,
+            "cssTransform": "matrix(1, 0, 0, 1, 283.389, 0)",
+            "cssPlayState": "running",
+            "canvas2d": true,
+            "canvasError": null,
+            "webgl": "webgl2",
+            "webglLost": false,
+            "glError": null,
+            "waapiCreated": false,
+            "waapiError": "TypeError: waapiButton.animate is not a function",
+            "hidden": false,
+            "visibilityState": "visible"
+          },
+          "status_after": {
+            "mode": "combined",
+            "rafCount": 137,
+            "timerCount": 308,
+            "performanceNow": 5001.65,
+            "cssTransform": "matrix(1, 0, 0, 1, 358.537, 0)",
+            "cssPlayState": "running",
+            "canvas2d": true,
+            "canvasError": null,
+            "webgl": "webgl2",
+            "webglLost": false,
+            "glError": null,
+            "waapiCreated": false,
+            "waapiError": "TypeError: waapiButton.animate is not a function",
+            "hidden": false,
+            "visibilityState": "visible"
+          },
+          "load_average_before": [
+            3.4765625,
+            4.48193359375,
+            5.87890625
+          ],
+          "load_average_after": [
+            3.4765625,
+            4.48193359375,
+            5.87890625
+          ]
+        }
+      ],
+      "sequence": 0
+    },
+    {
+      "binary": ".tooling/servo-target/debug/genez-servo",
+      "binary_sha256": "721a147565135747c50e068187f318525d3a236b8f45813ae8e91a430ea94a64",
+      "binary_index": 1,
+      "repetition": 1,
+      "pid": 90,
+      "renderer_requested": "software",
+      "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+      "renderer_backend": "software",
+      "announced_capabilities": {
+        "visibility_events": true,
+        "refresh_rate_hz": 60,
+        "raw_frames": true,
+        "webgl": true,
+        "web_animations": false,
+        "advanced_input": true,
+        "audio_backend": "gstreamer-native"
+      },
+      "native_visibility_negotiated": true,
+      "background_strategy": "native_visibility_command",
+      "fixture_sha256": "2299cdcba87cdcab67fdbf5024676765d3df53d998bfe6be09ee436b0a348d29",
+      "fixture_mode": "combined",
+      "viewport": [
+        960,
+        768
+      ],
+      "transport": "raw",
+      "network_allowed": false,
+      "settle_seconds": 0.3,
+      "initial_capture_only": true,
+      "windows": [
+        {
+          "phase": "visible_without_captures",
+          "requested_seconds": 1.75,
+          "elapsed_seconds": 1.750187,
+          "sleep_elapsed_seconds": 1.750086,
+          "cpu_counter_read_seconds": [
+            5.4e-05,
+            0.000141
+          ],
+          "ticks_per_second": 100,
+          "user_ticks": 13,
+          "system_ticks": 5,
+          "total_ticks": 18,
+          "cpu_seconds": 0.18,
+          "cpu_percent_of_one_logical_cpu": 10.285,
+          "context_switches": {
+            "voluntary_ctxt_switches": 286,
+            "nonvoluntary_ctxt_switches": 3
+          },
+          "context_switches_per_second": {
+            "voluntary_ctxt_switches": 163.411,
+            "nonvoluntary_ctxt_switches": 1.714
+          },
+          "context_switches_scope": "worker main thread only",
+          "frame_notifications": 0,
+          "captures_during_measurement": 0,
+          "commands_during_measurement": 0,
+          "javascript_counter_span_seconds": 1.75115,
+          "raf_callbacks": 58,
+          "raf_callbacks_per_second": 33.121,
+          "timer_callbacks": 108,
+          "timer_callbacks_per_second": 61.674,
+          "css_transform_changed": true,
+          "status_before": {
+            "mode": "combined",
+            "rafCount": 11,
+            "timerCount": 70,
+            "performanceNow": 1159.99,
+            "cssTransform": "matrix(1, 0, 0, 1, 422.673, 0)",
+            "cssPlayState": "running",
+            "canvas2d": true,
+            "canvasError": null,
+            "webgl": "webgl2",
+            "webglLost": false,
+            "glError": null,
+            "waapiCreated": false,
+            "waapiError": "TypeError: waapiButton.animate is not a function",
+            "hidden": false,
+            "visibilityState": "visible"
+          },
+          "status_after": {
+            "mode": "combined",
+            "rafCount": 69,
+            "timerCount": 178,
+            "performanceNow": 2911.14,
+            "cssTransform": "matrix(1, 0, 0, 1, 407.227, 0)",
+            "cssPlayState": "running",
+            "canvas2d": true,
+            "canvasError": null,
+            "webgl": "webgl2",
+            "webglLost": false,
+            "glError": null,
+            "waapiCreated": false,
+            "waapiError": "TypeError: waapiButton.animate is not a function",
+            "hidden": false,
+            "visibilityState": "visible"
+          },
+          "load_average_before": [
+            3.4765625,
+            4.48193359375,
+            5.87890625
+          ],
+          "load_average_after": [
+            3.35791015625,
+            4.4404296875,
+            5.85791015625
+          ]
+        },
+        {
+          "phase": "native_hidden_without_captures",
+          "requested_seconds": 1.75,
+          "elapsed_seconds": 1.750195,
+          "sleep_elapsed_seconds": 1.750091,
+          "cpu_counter_read_seconds": [
+            5.4e-05,
+            0.000146
+          ],
+          "ticks_per_second": 100,
+          "user_ticks": 0,
+          "system_ticks": 0,
+          "total_ticks": 0,
+          "cpu_seconds": 0.0,
+          "cpu_percent_of_one_logical_cpu": 0.0,
+          "context_switches": {
+            "voluntary_ctxt_switches": 7,
+            "nonvoluntary_ctxt_switches": 0
+          },
+          "context_switches_per_second": {
+            "voluntary_ctxt_switches": 4.0,
+            "nonvoluntary_ctxt_switches": 0.0
+          },
+          "context_switches_scope": "worker main thread only",
+          "frame_notifications": 0,
+          "captures_during_measurement": 0,
+          "commands_during_measurement": 0,
+          "javascript_counter_span_seconds": 1.75119,
+          "raf_callbacks": 0,
+          "raf_callbacks_per_second": 0.0,
+          "timer_callbacks": 2,
+          "timer_callbacks_per_second": 1.142,
+          "css_transform_changed": false,
+          "status_before": {
+            "mode": "combined",
+            "rafCount": 69,
+            "timerCount": 179,
+            "performanceNow": 3212.2,
+            "cssTransform": "matrix(1, 0, 0, 1, 407.227, 0)",
+            "cssPlayState": "running",
+            "canvas2d": true,
+            "canvasError": null,
+            "webgl": "webgl2",
+            "webglLost": false,
+            "glError": null,
+            "waapiCreated": false,
+            "waapiError": "TypeError: waapiButton.animate is not a function",
+            "hidden": true,
+            "visibilityState": "hidden"
+          },
+          "status_after": {
+            "mode": "combined",
+            "rafCount": 69,
+            "timerCount": 181,
+            "performanceNow": 4963.39,
+            "cssTransform": "matrix(1, 0, 0, 1, 407.227, 0)",
+            "cssPlayState": "running",
+            "canvas2d": true,
+            "canvasError": null,
+            "webgl": "webgl2",
+            "webglLost": false,
+            "glError": null,
+            "waapiCreated": false,
+            "waapiError": "TypeError: waapiButton.animate is not a function",
+            "hidden": true,
+            "visibilityState": "hidden"
+          },
+          "load_average_before": [
+            3.35791015625,
+            4.4404296875,
+            5.85791015625
+          ],
+          "load_average_after": [
+            3.35791015625,
+            4.4404296875,
+            5.85791015625
+          ]
+        }
+      ],
+      "sequence": 1
+    },
+    {
+      "binary": ".tooling/servo-target/debug/genez-servo",
+      "binary_sha256": "721a147565135747c50e068187f318525d3a236b8f45813ae8e91a430ea94a64",
+      "binary_index": 1,
+      "repetition": 2,
+      "pid": 176,
+      "renderer_requested": "software",
+      "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+      "renderer_backend": "software",
+      "announced_capabilities": {
+        "visibility_events": true,
+        "refresh_rate_hz": 60,
+        "raw_frames": true,
+        "webgl": true,
+        "web_animations": false,
+        "advanced_input": true,
+        "audio_backend": "gstreamer-native"
+      },
+      "native_visibility_negotiated": true,
+      "background_strategy": "native_visibility_command",
+      "fixture_sha256": "2299cdcba87cdcab67fdbf5024676765d3df53d998bfe6be09ee436b0a348d29",
+      "fixture_mode": "combined",
+      "viewport": [
+        960,
+        768
+      ],
+      "transport": "raw",
+      "network_allowed": false,
+      "settle_seconds": 0.3,
+      "initial_capture_only": true,
+      "windows": [
+        {
+          "phase": "visible_without_captures",
+          "requested_seconds": 1.75,
+          "elapsed_seconds": 1.750194,
+          "sleep_elapsed_seconds": 1.750071,
+          "cpu_counter_read_seconds": [
+            5.5e-05,
+            0.000182
+          ],
+          "ticks_per_second": 100,
+          "user_ticks": 12,
+          "system_ticks": 5,
+          "total_ticks": 17,
+          "cpu_seconds": 0.17,
+          "cpu_percent_of_one_logical_cpu": 9.713,
+          "context_switches": {
+            "voluntary_ctxt_switches": 283,
+            "nonvoluntary_ctxt_switches": 3
+          },
+          "context_switches_per_second": {
+            "voluntary_ctxt_switches": 161.696,
+            "nonvoluntary_ctxt_switches": 1.714
+          },
+          "context_switches_scope": "worker main thread only",
+          "frame_notifications": 0,
+          "captures_during_measurement": 0,
+          "commands_during_measurement": 0,
+          "javascript_counter_span_seconds": 1.75122,
+          "raf_callbacks": 58,
+          "raf_callbacks_per_second": 33.12,
+          "timer_callbacks": 109,
+          "timer_callbacks_per_second": 62.242,
+          "css_transform_changed": true,
+          "status_before": {
+            "mode": "combined",
+            "rafCount": 11,
+            "timerCount": 70,
+            "performanceNow": 1174.48,
+            "cssTransform": "matrix(1, 0, 0, 1, 423.638, 0)",
+            "cssPlayState": "running",
+            "canvas2d": true,
+            "canvasError": null,
+            "webgl": "webgl2",
+            "webglLost": false,
+            "glError": null,
+            "waapiCreated": false,
+            "waapiError": "TypeError: waapiButton.animate is not a function",
+            "hidden": false,
+            "visibilityState": "visible"
+          },
+          "status_after": {
+            "mode": "combined",
+            "rafCount": 69,
+            "timerCount": 179,
+            "performanceNow": 2925.7,
+            "cssTransform": "matrix(1, 0, 0, 1, 406.193, 0)",
+            "cssPlayState": "running",
+            "canvas2d": true,
+            "canvasError": null,
+            "webgl": "webgl2",
+            "webglLost": false,
+            "glError": null,
+            "waapiCreated": false,
+            "waapiError": "TypeError: waapiButton.animate is not a function",
+            "hidden": false,
+            "visibilityState": "visible"
+          },
+          "load_average_before": [
+            3.35791015625,
+            4.4404296875,
+            5.85791015625
+          ],
+          "load_average_after": [
+            3.2490234375,
+            4.39990234375,
+            5.8369140625
+          ]
+        },
+        {
+          "phase": "native_hidden_without_captures",
+          "requested_seconds": 1.75,
+          "elapsed_seconds": 1.750189,
+          "sleep_elapsed_seconds": 1.75007,
+          "cpu_counter_read_seconds": [
+            7.2e-05,
+            0.00016
+          ],
+          "ticks_per_second": 100,
+          "user_ticks": 0,
+          "system_ticks": 0,
+          "total_ticks": 0,
+          "cpu_seconds": 0.0,
+          "cpu_percent_of_one_logical_cpu": 0.0,
+          "context_switches": {
+            "voluntary_ctxt_switches": 7,
+            "nonvoluntary_ctxt_switches": 0
+          },
+          "context_switches_per_second": {
+            "voluntary_ctxt_switches": 4.0,
+            "nonvoluntary_ctxt_switches": 0.0
+          },
+          "context_switches_scope": "worker main thread only",
+          "frame_notifications": 0,
+          "captures_during_measurement": 0,
+          "commands_during_measurement": 0,
+          "javascript_counter_span_seconds": 1.75143,
+          "raf_callbacks": 0,
+          "raf_callbacks_per_second": 0.0,
+          "timer_callbacks": 2,
+          "timer_callbacks_per_second": 1.142,
+          "css_transform_changed": false,
+          "status_before": {
+            "mode": "combined",
+            "rafCount": 69,
+            "timerCount": 180,
+            "performanceNow": 3227.31,
+            "cssTransform": "matrix(1, 0, 0, 1, 406.193, 0)",
+            "cssPlayState": "running",
+            "canvas2d": true,
+            "canvasError": null,
+            "webgl": "webgl2",
+            "webglLost": false,
+            "glError": null,
+            "waapiCreated": false,
+            "waapiError": "TypeError: waapiButton.animate is not a function",
+            "hidden": true,
+            "visibilityState": "hidden"
+          },
+          "status_after": {
+            "mode": "combined",
+            "rafCount": 69,
+            "timerCount": 182,
+            "performanceNow": 4978.74,
+            "cssTransform": "matrix(1, 0, 0, 1, 406.193, 0)",
+            "cssPlayState": "running",
+            "canvas2d": true,
+            "canvasError": null,
+            "webgl": "webgl2",
+            "webglLost": false,
+            "glError": null,
+            "waapiCreated": false,
+            "waapiError": "TypeError: waapiButton.animate is not a function",
+            "hidden": true,
+            "visibilityState": "hidden"
+          },
+          "load_average_before": [
+            3.2490234375,
+            4.39990234375,
+            5.8369140625
+          ],
+          "load_average_after": [
+            3.2490234375,
+            4.39990234375,
+            5.8369140625
+          ]
+        }
+      ],
+      "sequence": 2
+    },
+    {
+      "binary": "/tmp/genez-servo-candidate",
+      "binary_sha256": "ed0c4721c61ff0e5c1fb80c8e52d0564829b01c1a17c1e2c4e5f50d21ab85fa7",
+      "binary_index": 0,
+      "repetition": 2,
+      "pid": 262,
+      "renderer_requested": "software",
+      "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+      "renderer_backend": "software",
+      "announced_capabilities": {
+        "visibility_events": null,
+        "refresh_rate_hz": 60,
+        "raw_frames": true,
+        "webgl": true,
+        "web_animations": false,
+        "advanced_input": true,
+        "audio_backend": "gstreamer-native"
+      },
+      "native_visibility_negotiated": false,
+      "background_strategy": "legacy_abstention_from_captures",
+      "fixture_sha256": "2299cdcba87cdcab67fdbf5024676765d3df53d998bfe6be09ee436b0a348d29",
+      "fixture_mode": "combined",
+      "viewport": [
+        960,
+        768
+      ],
+      "transport": "raw",
+      "network_allowed": false,
+      "settle_seconds": 0.3,
+      "initial_capture_only": true,
+      "windows": [
+        {
+          "phase": "visible_without_captures",
+          "requested_seconds": 1.75,
+          "elapsed_seconds": 1.750205,
+          "sleep_elapsed_seconds": 1.75008,
+          "cpu_counter_read_seconds": [
+            5.6e-05,
+            0.000187
+          ],
+          "ticks_per_second": 100,
+          "user_ticks": 14,
+          "system_ticks": 4,
+          "total_ticks": 18,
+          "cpu_seconds": 0.18,
+          "cpu_percent_of_one_logical_cpu": 10.285,
+          "context_switches": {
+            "voluntary_ctxt_switches": 288,
+            "nonvoluntary_ctxt_switches": 3
+          },
+          "context_switches_per_second": {
+            "voluntary_ctxt_switches": 164.552,
+            "nonvoluntary_ctxt_switches": 1.714
+          },
+          "context_switches_scope": "worker main thread only",
+          "frame_notifications": 0,
+          "captures_during_measurement": 0,
+          "commands_during_measurement": 0,
+          "javascript_counter_span_seconds": 1.75113,
+          "raf_callbacks": 58,
+          "raf_callbacks_per_second": 33.121,
+          "timer_callbacks": 109,
+          "timer_callbacks_per_second": 62.246,
+          "css_transform_changed": true,
+          "status_before": {
+            "mode": "combined",
+            "rafCount": 11,
+            "timerCount": 70,
+            "performanceNow": 1175.33,
+            "cssTransform": "matrix(1, 0, 0, 1, 423.275, 0)",
+            "cssPlayState": "running",
+            "canvas2d": true,
+            "canvasError": null,
+            "webgl": "webgl2",
+            "webglLost": false,
+            "glError": null,
+            "waapiCreated": false,
+            "waapiError": "TypeError: waapiButton.animate is not a function",
+            "hidden": false,
+            "visibilityState": "visible"
+          },
+          "status_after": {
+            "mode": "combined",
+            "rafCount": 69,
+            "timerCount": 179,
+            "performanceNow": 2926.46,
+            "cssTransform": "matrix(1, 0, 0, 1, 406.452, 0)",
+            "cssPlayState": "running",
+            "canvas2d": true,
+            "canvasError": null,
+            "webgl": "webgl2",
+            "webglLost": false,
+            "glError": null,
+            "waapiCreated": false,
+            "waapiError": "TypeError: waapiButton.animate is not a function",
+            "hidden": false,
+            "visibilityState": "visible"
+          },
+          "load_average_before": [
+            3.2490234375,
+            4.39990234375,
+            5.8369140625
+          ],
+          "load_average_after": [
+            3.22900390625,
+            4.37646484375,
+            5.8212890625
+          ]
+        },
+        {
+          "phase": "legacy_visible_without_captures",
+          "requested_seconds": 1.75,
+          "elapsed_seconds": 1.750182,
+          "sleep_elapsed_seconds": 1.750064,
+          "cpu_counter_read_seconds": [
+            8e-05,
+            0.000148
+          ],
+          "ticks_per_second": 100,
+          "user_ticks": 14,
+          "system_ticks": 4,
+          "total_ticks": 18,
+          "cpu_seconds": 0.18,
+          "cpu_percent_of_one_logical_cpu": 10.285,
+          "context_switches": {
+            "voluntary_ctxt_switches": 304,
+            "nonvoluntary_ctxt_switches": 4
+          },
+          "context_switches_per_second": {
+            "voluntary_ctxt_switches": 173.696,
+            "nonvoluntary_ctxt_switches": 2.285
+          },
+          "context_switches_scope": "worker main thread only",
+          "frame_notifications": 0,
+          "captures_during_measurement": 0,
+          "commands_during_measurement": 0,
+          "javascript_counter_span_seconds": 1.7512,
+          "raf_callbacks": 59,
+          "raf_callbacks_per_second": 33.691,
+          "timer_callbacks": 108,
+          "timer_callbacks_per_second": 61.672,
+          "css_transform_changed": true,
+          "status_before": {
+            "mode": "combined",
+            "rafCount": 79,
+            "timerCount": 198,
+            "performanceNow": 3227.4,
+            "cssTransform": "matrix(1, 0, 0, 1, 295.717, 0)",
+            "cssPlayState": "running",
+            "canvas2d": true,
+            "canvasError": null,
+            "webgl": "webgl2",
+            "webglLost": false,
+            "glError": null,
+            "waapiCreated": false,
+            "waapiError": "TypeError: waapiButton.animate is not a function",
+            "hidden": false,
+            "visibilityState": "visible"
+          },
+          "status_after": {
+            "mode": "combined",
+            "rafCount": 138,
+            "timerCount": 306,
+            "performanceNow": 4978.6,
+            "cssTransform": "matrix(1, 0, 0, 1, 357.572, 0)",
+            "cssPlayState": "running",
+            "canvas2d": true,
+            "canvasError": null,
+            "webgl": "webgl2",
+            "webglLost": false,
+            "glError": null,
+            "waapiCreated": false,
+            "waapiError": "TypeError: waapiButton.animate is not a function",
+            "hidden": false,
+            "visibilityState": "visible"
+          },
+          "load_average_before": [
+            3.22900390625,
+            4.37646484375,
+            5.8212890625
+          ],
+          "load_average_after": [
+            3.22900390625,
+            4.37646484375,
+            5.8212890625
+          ]
+        }
+      ],
+      "sequence": 3
+    }
+  ]
+}

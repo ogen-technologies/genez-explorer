@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "measured_at_utc": "2026-10-18T06:09:43Z",
+  "objective": "Reduce native render pipeline cost and improve animation cadence without changing JavaScript semantics or pixel accuracy",
+  "implementation": [
+    "Optional exact RGBA delta wire protocol with bounded rectangles, full fallback and immutable native readback pooling",
+    "Host validates session, command, tab, monotonically fresh frame/base identities, dimensions and payload before reconstruction",
+    "Weak allocation identity + revision binds damage to actual desktop texture predecessor; skipped frames and other tabs use normal comparison",
+    "Opaque conversion groups contiguous runs; exact mixed-alpha conversion preserved",
+    "Viewport axes <=4096, total <=8388608 pixels (32 MiB), including 4K and portrait"
+  ],
+  "baseline": {
+    ".tooling/servo-target/debug/genez-servo": {
+      "sha256": "b3168432afcd8f82bf9ae578a9f793c5e1b79d64240bb0265bd345fd77558b8e",
+      "bytes": 125287736,
+      "copy": "/tmp/genez-render-baseline/genez-servo"
+    },
+    "target/debug/genez": {
+      "sha256": "c19e5eff898271886f59e72349afb5b6d11e97ddf942cbcccef69f33209b3698",
+      "bytes": 29424832,
+      "copy": "/tmp/genez-render-baseline/genez"
+    }
+  },
+  "installed": {
+    "genez": {
+      "path": "target/debug/genez",
+      "size_bytes": 29447616,
+      "sha256": "87b37c88ea0c681fba8f622e2b569ece47807cf29705743b05cd55e5ef7fe24f",
+      "same_allocated_sections_as_measured_build": true,
+      "measured_build_sha256": "73b5a8a924f73e96e719d409ece1eed5abb86ef99de82c6ad4f58cf36bf500bf"
+    },
+    "genez-inspect": {
+      "path": "target/debug/genez-inspect",
+      "size_bytes": 17311648,
+      "sha256": "011f04321406b035f23ebbe1fcf08ab9c89585d36d244e882c0fe0ab801c25ad",
+      "same_allocated_sections_as_measured_build": true,
+      "measured_build_sha256": "5b75acac06f98d7da68d8503ccf57d5236fad0951e2cdec0a2020ba091ba0490"
+    },
+    "genez-servo": {
+      "path": ".tooling/servo-target/debug/genez-servo",
+      "size_bytes": 125328376,
+      "sha256": "f239432bcfabe3d28b22cbd91aef9a7d28e6ff5821df4b06cddc7e1673dfac45",
+      "same_allocated_sections_as_measured_build": true,
+      "measured_build_sha256": "f7dc71952ccbeb7c9a398983790e08581ab5eab214d86a6faba0ea04becbdd2d"
+    }
+  },
+  "rust_tests": {
+    "application": 51,
+    "infrastructure": 98,
+    "desktop": 163,
+    "native_adapter": 42,
+    "native_gl_readback": 1,
+    "total": 355,
+    "failed": 0,
+    "explicitly_ignored_in_default_suites": 6
+  },
+  "checks": {
+    "host_clippy": "browser profile, application/infrastructure/desktop, all targets, -D warnings: passed",
+    "format": "targeted rustfmt checks + git diff --check passed",
+    "vendor_patch": "render-delta/vendor-patch.json",
+    "standards": "render-delta/standards.txt",
+    "post_clean_desktop": "render-delta/desktop-installed.txt",
+    "post_clean_delta": "render-delta/delta-exact-installed.json"
+  },
+  "experiments": {
+    "native_animations": "render-delta/animation-runs.json",
+    "same_host_old_vs_new_worker": "render-delta/host-runs.json",
+    "dense_scroll": "render-delta/dense-runs.json",
+    "supported_native_modes": "render-delta/animations-supported.json",
+    "exact_delta": "render-delta/delta-exact.json",
+    "cpu_preparation": "render-delta/frame-upload.json"
+  },
+  "validated_native_clicks": {
+    "animation_modes": 72,
+    "host_pipeline": 144
+  },
+  "limitations": [
+    "llvmpipe software rendering; no physical GPU, window, monitor scanout or click-to-screen measurement",
+    "No Internet navigation or cross-browser market ranking measured",
+    "Full synchronous GL readback, vertical flip and producer comparison remain; dense frames still transfer full RGBA",
+    "Native free readback pool cap excludes live history, writer and frame allocations; it is not a total process memory budget",
+    "Web Animations API remains unsupported in Servo 0.7; no fake API, unsafe JIT or incremental GC preference enabled",
+    "Native Python client and Rust host have different reconstruction costs; their FPS and latencies are separate experiments",
+    "Host ABBA uses same optimized host executable with old/raw or new/delta workers, rather than two complete application versions"
+  ],
+  "cleanup": {
+    "before_gib": 6.66,
+    "after_gib": 1.4,
+    "freed_gib": 5.26,
+    "optimized_binaries_retained": true,
+    "post_clean_smokes_passed": true
+  },
+  "build_profile": "browser: opt-level=3, codegen-units=16, LTO=false; installed binaries additionally stripped; all allocated ELF sections verified unchanged"
+}

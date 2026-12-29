@@ -1,0 +1,16 @@
+[package]
+name = "genez-css"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+genez-dom.workspace = true
+cssparser = "0.35"
+url.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

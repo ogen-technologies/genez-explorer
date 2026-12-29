@@ -1,0 +1,43 @@
+{
+  "socketpair": "available",
+  "render_nodes": [],
+  "nvidia_devices": [],
+  "session_type_env": "wayland",
+  "wayland_display_env": "wayland-0",
+  "display_env": ":0",
+  "probes": {
+    "socket_timeout": {
+      "result": "available",
+      "return": null
+    },
+    "sendmsg_scm_rights": {
+      "result": "available",
+      "return": 1
+    },
+    "send_payload": {
+      "result": "blocked",
+      "errno": 1,
+      "message": "[Errno 1] Operation not permitted"
+    },
+    "socket_send_timeout": {
+      "result": "blocked",
+      "errno": 1,
+      "message": "[Errno 1] Operation not permitted"
+    }
+  },
+  "image_smoke": {
+    "result": "BLOCKED",
+    "exit_code": 1,
+    "reason": "SO_RCVBUF setsockopt denied (EPERM) before worker creation"
+  },
+  "scm_roundtrip_test": {
+    "result": "BLOCKED",
+    "reason": "tail payload write denied (EPERM) after leading SCM_RIGHTS send"
+  },
+  "scm_truncation_test": {
+    "result": "PASS",
+    "scope": "leading-byte descriptor transfer and rejection closes truncated rights"
+  },
+  "physical_gpu_verified": false,
+  "physical_audio_verified": false
+}

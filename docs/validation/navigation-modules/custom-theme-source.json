@@ -1,0 +1,21 @@
+{
+  "capture": "minimal-custom-theme-1519x902.png",
+  "rail_selected_rgb": [
+    74,
+    51,
+    86
+  ],
+  "rail_selected_text_rgb": [
+    255,
+    222,
+    155
+  ],
+  "source": "/tmp/genez-modules-servo-pages",
+  "source_pixels_resized": false,
+  "toolbar_rgb": [
+    28,
+    16,
+    39
+  ],
+  "visible_site_pixels_compared": 869282
+}

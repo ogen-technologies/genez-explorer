@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Genez Explorer</title>
+  <defs>
+    <linearGradient id="graphite" x2="0" y2="1">
+      <stop stop-color="#263441"/>
+      <stop offset="1" stop-color="#0c1117"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="58" fill="#030609"/>
+  <circle cx="64" cy="64" r="56.25"
+        fill="url(#graphite)" stroke="#4b5a66" stroke-width="1.5"/>
+  <!-- Original GENEZ symbol from apps/genez-desktop/assets/brand/symbol-white.svg. -->
+  <g transform="translate(16 16) scale(.09375)" fill="#fff">
+    <path d="M 41.91986 609.08069 A480 480 0 0 1 843.61615 164.9687 L 174.00692 767.88755 174.00692 587.03452 558.49943 240.83591 C 335.32069 186.65498 125.92788 355.816 125.82952 533.52809 Z"/>
+    <path d="M 982.08014 414.91931 A480 480 0 0 1 180.38385 859.0313 L 849.99308 256.11245 849.99308 436.96548 465.50057 783.16409 C 688.67931 837.34502 898.07212 668.184 898.17048 490.47191 Z"/>
+  </g>
+</svg>

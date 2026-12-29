@@ -1,0 +1,50 @@
+[
+  {
+    "source": "apps/genez-desktop/assets/design-system/fonts/source/dm-sans-latin-wght-normal.woff2",
+    "source_sha256": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543",
+    "weight": 400,
+    "output": "apps/genez-desktop/assets/design-system/fonts/dm-sans-latin-400.ttf",
+    "sha256": "49caf1cf9a72cd87baffef62a7bab7995ac56e5d927734d5b1732c9b3504c965",
+    "license": "SIL Open Font License 1.1"
+  },
+  {
+    "source": "apps/genez-desktop/assets/design-system/fonts/source/dm-sans-latin-wght-normal.woff2",
+    "source_sha256": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543",
+    "weight": 600,
+    "output": "apps/genez-desktop/assets/design-system/fonts/dm-sans-latin-600.ttf",
+    "sha256": "04725628a91f4fdf323225175ef95034c4fe7cd33fa40d6a0e2ee95a547a477a",
+    "license": "SIL Open Font License 1.1"
+  },
+  {
+    "source": "apps/genez-desktop/assets/design-system/fonts/source/dm-sans-latin-ext-wght-normal.woff2",
+    "source_sha256": "a5d38fe99f930275684999b462c7123faa063d9e44e73b4b241723d884aa0f49",
+    "weight": 400,
+    "output": "apps/genez-desktop/assets/design-system/fonts/dm-sans-latin-ext-400.ttf",
+    "sha256": "54f9e5aeb3f7e6bf4de49ea01cf419001ae1f1b785baaf44278e08c7ff75bf5a",
+    "license": "SIL Open Font License 1.1"
+  },
+  {
+    "source": "apps/genez-desktop/assets/design-system/fonts/source/dm-sans-latin-ext-wght-normal.woff2",
+    "source_sha256": "a5d38fe99f930275684999b462c7123faa063d9e44e73b4b241723d884aa0f49",
+    "weight": 600,
+    "output": "apps/genez-desktop/assets/design-system/fonts/dm-sans-latin-ext-600.ttf",
+    "sha256": "e44c0390a3bdf33f3ae7421f3749e91d6bc03d2de3df021ab7bc099e6af253f7",
+    "license": "SIL Open Font License 1.1"
+  },
+  {
+    "source": "apps/genez-desktop/assets/design-system/fonts/source/manrope-latin-wght-normal.woff2",
+    "source_sha256": "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972",
+    "weight": 600,
+    "output": "apps/genez-desktop/assets/design-system/fonts/manrope-latin-600.ttf",
+    "sha256": "d1fe6585a12cb6d4f05142e84d61fdeb7af87232f9d69ed23a0e2fee1b85fbf3",
+    "license": "SIL Open Font License 1.1"
+  },
+  {
+    "source": "apps/genez-desktop/assets/design-system/fonts/source/manrope-latin-ext-wght-normal.woff2",
+    "source_sha256": "3911b66d9f2e005a4b989223405d0e5032619c668597ba467cc76a23c8fffcfb",
+    "weight": 600,
+    "output": "apps/genez-desktop/assets/design-system/fonts/manrope-latin-ext-600.ttf",
+    "sha256": "fab645d0249275d6ccf335ba1413ce3ca85f233416bbbe9873854666034aeb71",
+    "license": "SIL Open Font License 1.1"
+  }
+]

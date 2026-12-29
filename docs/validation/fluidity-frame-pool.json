@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "allocating_reader": {
+        "max_ms": 0.855765,
+        "median_ms": 0.652513,
+        "min_ms": 0.514479,
+        "p95_ms": 0.805072,
+        "samples": 48
+      },
+      "height": 1080,
+      "pool_byte_limit": 67108864,
+      "pool_frame_limit": 2,
+      "pooled_reader": {
+        "max_ms": 0.424529,
+        "median_ms": 0.3599665,
+        "min_ms": 0.308273,
+        "p95_ms": 0.41863399999999995,
+        "samples": 48
+      },
+      "reused_payload_allocations": 48,
+      "rgba_bytes": 8294400,
+      "warmup_per_policy": 8,
+      "width": 1920
+    },
+    {
+      "allocating_reader": {
+        "max_ms": 14.43263,
+        "median_ms": 12.886382000000001,
+        "min_ms": 12.381886999999999,
+        "p95_ms": 13.53563,
+        "samples": 48
+      },
+      "height": 2160,
+      "pool_byte_limit": 67108864,
+      "pool_frame_limit": 2,
+      "pooled_reader": {
+        "max_ms": 2.8909920000000002,
+        "median_ms": 2.1701675,
+        "min_ms": 1.753811,
+        "p95_ms": 2.541753,
+        "samples": 48
+      },
+      "reused_payload_allocations": 48,
+      "rgba_bytes": 33177600,
+      "warmup_per_policy": 8,
+      "width": 3840
+    }
+  ],
+  "profile_hint": "run with --profile browser; debug timings are not performance evidence",
+  "scope": "read_message over an in-memory Cursor: validated JSON header + full exact RGBA read; excludes Servo, IPC, egui, GPU and screen",
+  "measurement_environment": {
+    "measured_at_utc": "2026-10-18T02:28:37Z",
+    "our_builds_and_other_benchmarks_running": false,
+    "host_load_before": [
+      3.830078125,
+      4.61669921875,
+      5.99267578125
+    ],
+    "host_load_after": [
+      3.830078125,
+      4.61669921875,
+      5.99267578125
+    ],
+    "test_executable_sha256": "a2170c4898bcfed55a37e4afd0ed241722369946e725d1ea0a95bbc6fbae3646",
+    "servo_sha256": "721a147565135747c50e068187f318525d3a236b8f45813ae8e91a430ea94a64"
+  }
+}

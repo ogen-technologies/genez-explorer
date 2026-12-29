@@ -1,0 +1,618 @@
+{
+  "schema": 1,
+  "manifest": "image-motion/abba-manifest.json",
+  "order": [
+    "before",
+    "after",
+    "after",
+    "before"
+  ],
+  "all_eight_runs_passed": true,
+  "scope": "Sequential two-per-variant software-renderer ABBA: actual decoded image pixels, CSS/rAF transforms and opacity, RAW stdout readback/transport, Python pixel inspection.",
+  "workload": "Ten animated native 1024x512 PNG HTMLImageElements over a STATIC 5150x3433 grayscale PNG background (70,719,800 decoded RGBA bytes). The background-position animation of the user site is not exercised.",
+  "quantile_method": "Capture distributions retain each run p95/p99. Their means are explicitly averages of two run quantiles, never pooled percentiles. Weighted means are reconstructed from per-run rounded means and sample counts. Click percentiles are pooled directly from all individual frozen-style click attempts.",
+  "cpu_measurement": "The legacy pixel_observer_cpu_ms field measures perf_counter wall duration of Python pixel inspection; it is NOT process CPU time, thread CPU time, utilization or energy. No CPU-consumption improvement is claimed.",
+  "click_scope": "Native functional hit-testing AFTER computed transform/opacity styles are frozen. Dispatch plus script observation timings are not click-to-photon latency or interaction latency during animation.",
+  "excluded": [
+    "Physical GPU acceleration and DMA-BUF import cache",
+    "Host BeginFrame pacing and desktop texture uploads",
+    "Physical monitor frame delivery or latency",
+    "Actual GSAP package",
+    "Network conditions",
+    "Animated background-position of the reported site"
+  ],
+  "statistical_limits": [
+    "Only two trials per binary/resolution; descriptive comparison without statistical significance or market comparison.",
+    "Baseline was previously installed and stripped; current browser-profile binary retains non-debug symbols. Both are optimized browser builds, but binary sizes differ.",
+    "Observer inspection and synchronous full RAW readback constrain cadence; repeated visual pixels can also result from eased motion and pixel/alpha quantization.",
+    "The final baseline run improves over the first at 1080p and is slower than the first at 4K; variation/drift prevents attributing all differences to code changes.",
+    "An earlier event-observer cursor race produced zero captures on both binaries; those invalid trials were archived separately and excluded. No liveness assertions were relaxed."
+  ],
+  "executable_sha256": {
+    "before": "742b3831a002015792778cdf240c2a571fd72fd36ee475364b25c62d59fbd3c7",
+    "after": "c8d78a2355617755d43585bed3463df70182286dacb2a8ba5b291ec2c1ba6c2c"
+  },
+  "resolutions": {
+    "1080p": {
+      "variants": {
+        "before": {
+          "reports": [
+            "docs/validation/image-motion/1080p-0-before.json",
+            "docs/validation/image-motion/1080p-3-before.json"
+          ],
+          "all_passed": true,
+          "sampled_frames": 2236,
+          "sampled_duration_ms": 40000.13,
+          "capture_fps": 55.8998,
+          "per_run_capture_fps": [
+            53.75,
+            58.05
+          ],
+          "capture_roundtrip": {
+            "samples": 2236,
+            "weighted_mean_ms": 12.2302,
+            "per_run_mean_ms": [
+              12.71,
+              11.786
+            ],
+            "per_run_p95_ms": [
+              14.376,
+              13.074
+            ],
+            "per_run_p99_ms": [
+              15.565,
+              14.226
+            ],
+            "mean_of_run_p95_ms": 13.725,
+            "mean_of_run_p99_ms": 14.8955
+          },
+          "python_observer_wall": {
+            "samples": 2236,
+            "weighted_mean_ms": 2.6368,
+            "per_run_mean_ms": [
+              2.684,
+              2.593
+            ],
+            "per_run_p95_ms": [
+              3.238,
+              2.868
+            ],
+            "per_run_p99_ms": [
+              4.069,
+              3.764
+            ],
+            "mean_of_run_p95_ms": 3.053,
+            "mean_of_run_p99_ms": 3.9165
+          },
+          "first_images_visible_ms": [
+            1392.35,
+            1318.564
+          ],
+          "native_clicks": {
+            "actual": 80,
+            "expected": 80,
+            "all_passed": true,
+            "dispatch_and_script_observation_after_freeze": {
+              "samples": 80,
+              "mean_ms": 21.709,
+              "p95_ms": 25.088,
+              "p99_ms": 26.328
+            }
+          },
+          "visual": {
+            "css": {
+              "visual_updates_per_second": 50.2,
+              "per_run_visual_updates_per_second": [
+                48.2,
+                52.2
+              ],
+              "per_run_interval_p95_ms": [
+                33.062,
+                19.349
+              ],
+              "per_run_interval_p99_ms": [
+                51.33,
+                50.338
+              ],
+              "worst_observed_pixel_freeze_ms": 339.118,
+              "missing_marker_frames": 0
+            },
+            "raf": {
+              "visual_updates_per_second": 47.6,
+              "per_run_visual_updates_per_second": [
+                45.85,
+                49.35
+              ],
+              "per_run_interval_p95_ms": [
+                33.434,
+                30.429
+              ],
+              "per_run_interval_p99_ms": [
+                215.833,
+                233.203
+              ],
+              "worst_observed_pixel_freeze_ms": 500.439,
+              "missing_marker_frames": 0
+            },
+            "tiles": {
+              "visual_updates_per_second": 54.55,
+              "per_run_visual_updates_per_second": [
+                52.6,
+                56.5
+              ],
+              "per_run_interval_p95_ms": [
+                32.892,
+                19.692
+              ],
+              "per_run_interval_p99_ms": [
+                35.737,
+                33.632
+              ],
+              "worst_observed_pixel_freeze_ms": 259.224,
+              "missing_marker_frames": 0
+            }
+          }
+        },
+        "after": {
+          "reports": [
+            "docs/validation/image-motion/1080p-1-after.json",
+            "docs/validation/image-motion/1080p-2-after.json"
+          ],
+          "all_passed": true,
+          "sampled_frames": 2146,
+          "sampled_duration_ms": 40000.174,
+          "capture_fps": 53.6498,
+          "per_run_capture_fps": [
+            53.95,
+            53.35
+          ],
+          "capture_roundtrip": {
+            "samples": 2146,
+            "weighted_mean_ms": 12.4008,
+            "per_run_mean_ms": [
+              12.278,
+              12.525
+            ],
+            "per_run_p95_ms": [
+              14.375,
+              14.818
+            ],
+            "per_run_p99_ms": [
+              16.72,
+              17.223
+            ],
+            "mean_of_run_p95_ms": 14.5965,
+            "mean_of_run_p99_ms": 16.9715
+          },
+          "python_observer_wall": {
+            "samples": 2146,
+            "weighted_mean_ms": 2.638,
+            "per_run_mean_ms": [
+              2.635,
+              2.641
+            ],
+            "per_run_p95_ms": [
+              3.069,
+              2.983
+            ],
+            "per_run_p99_ms": [
+              4.502,
+              4.393
+            ],
+            "mean_of_run_p95_ms": 3.026,
+            "mean_of_run_p99_ms": 4.4475
+          },
+          "first_images_visible_ms": [
+            1297.387,
+            1368.346
+          ],
+          "native_clicks": {
+            "actual": 80,
+            "expected": 80,
+            "all_passed": true,
+            "dispatch_and_script_observation_after_freeze": {
+              "samples": 80,
+              "mean_ms": 21.3188,
+              "p95_ms": 25.119,
+              "p99_ms": 25.75
+            }
+          },
+          "visual": {
+            "css": {
+              "visual_updates_per_second": 48.3,
+              "per_run_visual_updates_per_second": [
+                48.7,
+                47.9
+              ],
+              "per_run_interval_p95_ms": [
+                32.885,
+                33.301
+              ],
+              "per_run_interval_p99_ms": [
+                65.047,
+                51.496
+              ],
+              "worst_observed_pixel_freeze_ms": 337.374,
+              "missing_marker_frames": 0
+            },
+            "raf": {
+              "visual_updates_per_second": 45.725,
+              "per_run_visual_updates_per_second": [
+                46.0,
+                45.45
+              ],
+              "per_run_interval_p95_ms": [
+                33.113,
+                33.492
+              ],
+              "per_run_interval_p99_ms": [
+                233.536,
+                218.499
+              ],
+              "worst_observed_pixel_freeze_ms": 485.678,
+              "missing_marker_frames": 0
+            },
+            "tiles": {
+              "visual_updates_per_second": 52.525,
+              "per_run_visual_updates_per_second": [
+                52.7,
+                52.35
+              ],
+              "per_run_interval_p95_ms": [
+                32.621,
+                32.701
+              ],
+              "per_run_interval_p99_ms": [
+                37.262,
+                38.764
+              ],
+              "worst_observed_pixel_freeze_ms": 260.823,
+              "missing_marker_frames": 0
+            }
+          }
+        }
+      },
+      "comparisons": {
+        "capture_fps": {
+          "before": 55.8998,
+          "after": 53.6498,
+          "change_percent": -4.025
+        },
+        "capture_roundtrip_weighted_mean_ms": {
+          "before": 12.2302,
+          "after": 12.4008,
+          "change_percent": 1.395
+        },
+        "capture_roundtrip_mean_of_run_p95_ms": {
+          "before": 13.725,
+          "after": 14.5965,
+          "change_percent": 6.35
+        },
+        "capture_roundtrip_mean_of_run_p99_ms": {
+          "before": 14.8955,
+          "after": 16.9715,
+          "change_percent": 13.937
+        },
+        "python_observer_wall_weighted_mean_ms": {
+          "before": 2.6368,
+          "after": 2.638,
+          "change_percent": 0.046
+        },
+        "css_visual_updates_per_second": {
+          "before": 50.2,
+          "after": 48.3,
+          "change_percent": -3.785
+        },
+        "raf_visual_updates_per_second": {
+          "before": 47.6,
+          "after": 45.725,
+          "change_percent": -3.939
+        },
+        "tiles_visual_updates_per_second": {
+          "before": 54.55,
+          "after": 52.525,
+          "change_percent": -3.712
+        }
+      }
+    },
+    "4k": {
+      "variants": {
+        "before": {
+          "reports": [
+            "docs/validation/image-motion/4k-0-before.json",
+            "docs/validation/image-motion/4k-3-before.json"
+          ],
+          "all_passed": true,
+          "sampled_frames": 274,
+          "sampled_duration_ms": 20041.823,
+          "capture_fps": 13.6714,
+          "per_run_capture_fps": [
+            14.838,
+            12.5
+          ],
+          "capture_roundtrip": {
+            "samples": 274,
+            "weighted_mean_ms": 55.576,
+            "per_run_mean_ms": [
+              50.758,
+              61.319
+            ],
+            "per_run_p95_ms": [
+              55.295,
+              66.577
+            ],
+            "per_run_p99_ms": [
+              79.034,
+              86.72
+            ],
+            "mean_of_run_p95_ms": 60.936,
+            "mean_of_run_p99_ms": 82.877
+          },
+          "python_observer_wall": {
+            "samples": 274,
+            "weighted_mean_ms": 8.7113,
+            "per_run_mean_ms": [
+              8.558,
+              8.894
+            ],
+            "per_run_p95_ms": [
+              9.27,
+              10.276
+            ],
+            "per_run_p99_ms": [
+              9.936,
+              15.258
+            ],
+            "mean_of_run_p95_ms": 9.773,
+            "mean_of_run_p99_ms": 12.597
+          },
+          "first_images_visible_ms": [
+            1725.439,
+            1696.881
+          ],
+          "native_clicks": {
+            "actual": 80,
+            "expected": 80,
+            "all_passed": true,
+            "dispatch_and_script_observation_after_freeze": {
+              "samples": 80,
+              "mean_ms": 14.3691,
+              "p95_ms": 32.32,
+              "p99_ms": 34.505
+            }
+          },
+          "visual": {
+            "css": {
+              "visual_updates_per_second": 13.3719,
+              "per_run_visual_updates_per_second": [
+                14.539,
+                12.2
+              ],
+              "per_run_interval_p95_ms": [
+                75.309,
+                89.275
+              ],
+              "per_run_interval_p99_ms": [
+                136.258,
+                151.521
+              ],
+              "worst_observed_pixel_freeze_ms": 168.392,
+              "missing_marker_frames": 0
+            },
+            "raf": {
+              "visual_updates_per_second": 12.8233,
+              "per_run_visual_updates_per_second": [
+                13.942,
+                11.7
+              ],
+              "per_run_interval_p95_ms": [
+                79.477,
+                93.367
+              ],
+              "per_run_interval_p99_ms": [
+                269.437,
+                239.591
+              ],
+              "worst_observed_pixel_freeze_ms": 299.034,
+              "missing_marker_frames": 0
+            },
+            "tiles": {
+              "visual_updates_per_second": 13.5215,
+              "per_run_visual_updates_per_second": [
+                14.738,
+                12.3
+              ],
+              "per_run_interval_p95_ms": [
+                74.216,
+                89.275
+              ],
+              "per_run_interval_p99_ms": [
+                95.816,
+                151.521
+              ],
+              "worst_observed_pixel_freeze_ms": 166.014,
+              "missing_marker_frames": 0
+            }
+          }
+        },
+        "after": {
+          "reports": [
+            "docs/validation/image-motion/4k-1-after.json",
+            "docs/validation/image-motion/4k-2-after.json"
+          ],
+          "all_passed": true,
+          "sampled_frames": 250,
+          "sampled_duration_ms": 20000.216,
+          "capture_fps": 12.4999,
+          "per_run_capture_fps": [
+            12.3,
+            12.7
+          ],
+          "capture_roundtrip": {
+            "samples": 250,
+            "weighted_mean_ms": 61.4359,
+            "per_run_mean_ms": [
+              61.983,
+              60.906
+            ],
+            "per_run_p95_ms": [
+              68.572,
+              67.787
+            ],
+            "per_run_p99_ms": [
+              80.572,
+              81.19
+            ],
+            "mean_of_run_p95_ms": 68.1795,
+            "mean_of_run_p99_ms": 80.881
+          },
+          "python_observer_wall": {
+            "samples": 250,
+            "weighted_mean_ms": 8.602,
+            "per_run_mean_ms": [
+              8.539,
+              8.663
+            ],
+            "per_run_p95_ms": [
+              9.407,
+              9.392
+            ],
+            "per_run_p99_ms": [
+              10.023,
+              15.266
+            ],
+            "mean_of_run_p95_ms": 9.3995,
+            "mean_of_run_p99_ms": 12.6445
+          },
+          "first_images_visible_ms": [
+            1625.449,
+            1681.397
+          ],
+          "native_clicks": {
+            "actual": 80,
+            "expected": 80,
+            "all_passed": true,
+            "dispatch_and_script_observation_after_freeze": {
+              "samples": 80,
+              "mean_ms": 15.6169,
+              "p95_ms": 24.409,
+              "p99_ms": 27.321
+            }
+          },
+          "visual": {
+            "css": {
+              "visual_updates_per_second": 12.3,
+              "per_run_visual_updates_per_second": [
+                12.0,
+                12.6
+              ],
+              "per_run_interval_p95_ms": [
+                90.044,
+                91.162
+              ],
+              "per_run_interval_p99_ms": [
+                164.092,
+                113.527
+              ],
+              "worst_observed_pixel_freeze_ms": 172.164,
+              "missing_marker_frames": 0
+            },
+            "raf": {
+              "visual_updates_per_second": 11.7,
+              "per_run_visual_updates_per_second": [
+                11.7,
+                11.7
+              ],
+              "per_run_interval_p95_ms": [
+                90.235,
+                151.57
+              ],
+              "per_run_interval_p99_ms": [
+                230.011,
+                255.117
+              ],
+              "worst_observed_pixel_freeze_ms": 299.304,
+              "missing_marker_frames": 0
+            },
+            "tiles": {
+              "visual_updates_per_second": 12.4,
+              "per_run_visual_updates_per_second": [
+                12.3,
+                12.5
+              ],
+              "per_run_interval_p95_ms": [
+                89.827,
+                91.375
+              ],
+              "per_run_interval_p99_ms": [
+                94.713,
+                168.746
+              ],
+              "worst_observed_pixel_freeze_ms": 169.973,
+              "missing_marker_frames": 0
+            }
+          }
+        }
+      },
+      "comparisons": {
+        "capture_fps": {
+          "before": 13.6714,
+          "after": 12.4999,
+          "change_percent": -8.569
+        },
+        "capture_roundtrip_weighted_mean_ms": {
+          "before": 55.576,
+          "after": 61.4359,
+          "change_percent": 10.544
+        },
+        "capture_roundtrip_mean_of_run_p95_ms": {
+          "before": 60.936,
+          "after": 68.1795,
+          "change_percent": 11.887
+        },
+        "capture_roundtrip_mean_of_run_p99_ms": {
+          "before": 82.877,
+          "after": 80.881,
+          "change_percent": -2.408
+        },
+        "python_observer_wall_weighted_mean_ms": {
+          "before": 8.7113,
+          "after": 8.602,
+          "change_percent": -1.255
+        },
+        "css_visual_updates_per_second": {
+          "before": 13.3719,
+          "after": 12.3,
+          "change_percent": -8.016
+        },
+        "raf_visual_updates_per_second": {
+          "before": 12.8233,
+          "after": 11.7,
+          "change_percent": -8.76
+        },
+        "tiles_visual_updates_per_second": {
+          "before": 13.5215,
+          "after": 12.4,
+          "change_percent": -8.294
+        }
+      }
+    }
+  },
+  "result": "NO_OVERALL_CPU_RENDERING_SPEEDUP_DEMONSTRATED",
+  "native_functional_clicks": {
+    "actual": 320,
+    "expected": 320,
+    "all_passed": true
+  },
+  "experiment_status": "REJECTED_NOT_SHIPPED",
+  "experimental_after_binary_shipped": false,
+  "selected_final_worker_sha256": "742b3831a002015792778cdf240c2a571fd72fd36ee475364b25c62d59fbd3c7",
+  "delivery_decision": "The experimental engine rendering-hint change is rejected. Its software ABBA showed no overall speedup and an unresolved negative 4K result; the experimental after executable is not shipped. The selected final worker is the saved baseline optimized executable. Retained host changes were not measured by this worker-only benchmark.",
+  "retained_host_changes": [
+    "Stable native surface-import cache with separate frame leases",
+    "DMA-BUF plane descriptors exported once per pool and shared by Arc",
+    "BeginFrame capture-credit gate"
+  ],
+  "retained_host_performance_measured_by_this_experiment": false,
+  "performance_comparison_applies_to": "Rejected engine experiment only; not the final retained host implementation."
+}

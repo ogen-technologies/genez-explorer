@@ -1,0 +1,78 @@
+{
+  "binary_sha256": "c8d78a2355617755d43585bed3463df70182286dacb2a8ba5b291ec2c1ba6c2c",
+  "physical_gpu_verified": false,
+  "physical_audio_verified": false,
+  "runs": [
+    {
+      "name": "text-controls",
+      "command": [
+        "python3",
+        "engines/genez-servo/tests/text_controls_smoke.py",
+        ".tooling/servo-target/browser/genez-servo",
+        "--output",
+        "docs/validation/image-motion/text-controls"
+      ],
+      "exit_code": 0,
+      "seconds": 1.312
+    },
+    {
+      "name": "webgl",
+      "command": [
+        "python3",
+        "engines/genez-servo/tests/webgl_smoke.py",
+        ".tooling/servo-target/browser/genez-servo",
+        "--require-webgl",
+        "--output",
+        "docs/validation/image-motion/webgl.json"
+      ],
+      "exit_code": 0,
+      "seconds": 0.729
+    },
+    {
+      "name": "mse-lifecycle",
+      "command": [
+        "python3",
+        "engines/genez-servo/tests/mse_playback_lifecycle_smoke.py",
+        ".tooling/servo-target/browser/genez-servo",
+        "--output",
+        "docs/validation/image-motion/mse-lifecycle.json"
+      ],
+      "exit_code": 0,
+      "seconds": 4.703
+    },
+    {
+      "name": "pointer",
+      "command": [
+        "python3",
+        "engines/genez-servo/tests/pointer_smoke.py",
+        ".tooling/servo-target/browser/genez-servo"
+      ],
+      "exit_code": 0,
+      "seconds": 1.091
+    },
+    {
+      "name": "delta",
+      "command": [
+        "python3",
+        "engines/genez-servo/tests/delta_smoke.py",
+        ".tooling/servo-target/browser/genez-servo",
+        "--output",
+        "docs/validation/image-motion/delta.json"
+      ],
+      "exit_code": 0,
+      "seconds": 1.486
+    },
+    {
+      "name": "media",
+      "command": [
+        "python3",
+        "engines/genez-servo/tests/media_smoke.py",
+        ".tooling/servo-target/browser/genez-servo",
+        "--output",
+        "docs/validation/image-motion/media.json"
+      ],
+      "exit_code": 0,
+      "seconds": 1.511
+    }
+  ]
+}

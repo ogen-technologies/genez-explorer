@@ -1,0 +1,64 @@
+{
+  "benchmark": "genez-presentation-cpu-v1",
+  "cases": [
+    {
+      "case": "idle",
+      "current": {
+        "cpu_p50_ms": 0.38393200000000005,
+        "cpu_p95_ms": 0.8650059999999999,
+        "texture_allocations": 0,
+        "texture_delta_bytes": 0,
+        "texture_updates": 0
+      },
+      "legacy": {
+        "cpu_p50_ms": 1.933044,
+        "cpu_p95_ms": 2.5841369999999997,
+        "texture_allocations": 32,
+        "texture_delta_bytes": 265420800,
+        "texture_updates": 32
+      }
+    },
+    {
+      "case": "caret",
+      "current": {
+        "cpu_p50_ms": 0.40423800000000004,
+        "cpu_p95_ms": 0.676093,
+        "texture_allocations": 0,
+        "texture_delta_bytes": 5120,
+        "texture_updates": 32
+      },
+      "legacy": {
+        "cpu_p50_ms": 1.73209,
+        "cpu_p95_ms": 2.423623,
+        "texture_allocations": 32,
+        "texture_delta_bytes": 265420800,
+        "texture_updates": 32
+      }
+    },
+    {
+      "case": "full",
+      "current": {
+        "cpu_p50_ms": 1.773518,
+        "cpu_p95_ms": 2.523022,
+        "texture_allocations": 0,
+        "texture_delta_bytes": 265420800,
+        "texture_updates": 32
+      },
+      "legacy": {
+        "cpu_p50_ms": 1.700442,
+        "cpu_p95_ms": 2.3200600000000002,
+        "texture_allocations": 32,
+        "texture_delta_bytes": 265420800,
+        "texture_updates": 32
+      }
+    }
+  ],
+  "debug_assertions": false,
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "iterations_per_case": 32,
+  "measurement": "CPU egui draw + tessellation; texture deltas counted; excludes Servo, IPC, GPU upload and display",
+  "warmup_iterations": 6
+}

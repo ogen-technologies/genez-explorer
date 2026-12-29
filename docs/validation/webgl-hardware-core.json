@@ -1,0 +1,146 @@
+{
+  "result": "PASS",
+  "binary": "/tmp/genez-servo-candidate",
+  "binary_sha256": "ed0c4721c61ff0e5c1fb80c8e52d0564829b01c1a17c1e2c4e5f50d21ab85fa7",
+  "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+  "renderer_backend": "software",
+  "fixture_sha256": "0c04c4304ea28b8383cebc5ba3ba5f7fb655659089c3f396a4ea870f29229fe1",
+  "webgl": {
+    "webgl": {
+      "available": true,
+      "version": "WebGL 1.0",
+      "shading_language": "WebGL GLSL ES 1.0",
+      "shader_compile": true,
+      "program_link": true,
+      "context_loss_extension": false,
+      "draws": [
+        {
+          "expected": [
+            32,
+            192,
+            64,
+            255
+          ],
+          "read_pixels": [
+            32,
+            192,
+            64,
+            255
+          ],
+          "exported": {
+            "pixel": [
+              32,
+              192,
+              64,
+              255
+            ],
+            "sample": [
+              52,
+              52
+            ],
+            "attempts": 1,
+            "frame_crc32": "6028c850"
+          }
+        },
+        {
+          "expected": [
+            208,
+            48,
+            160,
+            255
+          ],
+          "read_pixels": [
+            208,
+            48,
+            160,
+            255
+          ],
+          "exported": {
+            "pixel": [
+              208,
+              48,
+              160,
+              255
+            ],
+            "sample": [
+              52,
+              52
+            ],
+            "attempts": 2,
+            "frame_crc32": "68d57420"
+          }
+        }
+      ],
+      "context_loss_restore": "unavailable: native extension absent"
+    },
+    "webgl2": {
+      "available": true,
+      "version": "WebGL 2.0",
+      "shading_language": "WebGL GLSL ES 3.00",
+      "shader_compile": true,
+      "program_link": true,
+      "context_loss_extension": false,
+      "draws": [
+        {
+          "expected": [
+            32,
+            192,
+            64,
+            255
+          ],
+          "read_pixels": [
+            32,
+            192,
+            64,
+            255
+          ],
+          "exported": {
+            "pixel": [
+              32,
+              192,
+              64,
+              255
+            ],
+            "sample": [
+              152,
+              52
+            ],
+            "attempts": 1,
+            "frame_crc32": "55f765ce"
+          }
+        },
+        {
+          "expected": [
+            208,
+            48,
+            160,
+            255
+          ],
+          "read_pixels": [
+            208,
+            48,
+            160,
+            255
+          ],
+          "exported": {
+            "pixel": [
+              208,
+              48,
+              160,
+              255
+            ],
+            "sample": [
+              152,
+              52
+            ],
+            "attempts": 3,
+            "frame_crc32": "82cbb81b"
+          }
+        }
+      ],
+      "context_loss_restore": "unavailable: native extension absent"
+    }
+  },
+  "network_allowed": false,
+  "physical_acceleration_verified": false
+}

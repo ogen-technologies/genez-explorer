@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "title": "ABBA legacy CPU worker, software rendering, 1080p/60 Hz",
+  "validation_scope": "Combined CSS/rAF/Canvas/WebGL software pixels and native pointer hit tests via RAW RGBA stdout. Independent rendering worker only.",
+  "excluded_scope": [
+    "Native desktop UI and asynchronous frame preparation",
+    "DMA-BUF sharing, SCM_RIGHTS transport and native GPU fences",
+    "Physical GPU acceleration and monitor presentation cadence",
+    "Real network sites, browser rankings and physical user-perceived latency"
+  ],
+  "methodology": {
+    "order": [
+      "0-before",
+      "1-after",
+      "2-after",
+      "3-before"
+    ],
+    "duration_seconds_per_run": 10,
+    "warmup_seconds_per_run": 0.75,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "capture_target_hz": 60,
+    "renderer": "software",
+    "transport": "raw",
+    "capture_mode": "events",
+    "animation_mode": "combined",
+    "compiler_profile": "browser",
+    "no_concurrent_compilation_or_other_cpu_benchmark_requested": true,
+    "aggregation": "Arithmetic mean of per-run summaries. Averaged p95 values are not a pooled percentile; two repetitions do not establish statistical significance."
+  },
+  "cohorts": {
+    "before": {
+      "run_labels": [
+        "0-before",
+        "3-before"
+      ],
+      "mean_of_run_capture_roundtrip_medians_ms": 7.492,
+      "mean_of_run_capture_roundtrip_p95_ms": 8.33,
+      "mean_of_run_capture_roundtrip_means_ms": 7.5835,
+      "capture_roundtrip_p95_run_range_ms": [
+        8.285,
+        8.375
+      ],
+      "mean_capture_fps": 60.0435,
+      "mean_visual_updates_per_second": {
+        "raf_dom": 60.0435,
+        "css_transform": 60.0435,
+        "canvas2d": 60.0435,
+        "webgl": 57.1465,
+        "web_animations": 0.0
+      },
+      "supported_pointer_clicks_expected": 72,
+      "supported_pointer_clicks_actual": 72.0
+    },
+    "after": {
+      "run_labels": [
+        "1-after",
+        "2-after"
+      ],
+      "mean_of_run_capture_roundtrip_medians_ms": 7.5325,
+      "mean_of_run_capture_roundtrip_p95_ms": 9.0525,
+      "mean_of_run_capture_roundtrip_means_ms": 7.733,
+      "capture_roundtrip_p95_run_range_ms": [
+        8.704,
+        9.401
+      ],
+      "mean_capture_fps": 60.017,
+      "mean_visual_updates_per_second": {
+        "raf_dom": 59.767,
+        "css_transform": 60.017,
+        "canvas2d": 59.767,
+        "webgl": 56.419,
+        "web_animations": 0.0
+      },
+      "supported_pointer_clicks_expected": 72,
+      "supported_pointer_clicks_actual": 72.0
+    }
+  },
+  "after_vs_before_percent": {
+    "mean_of_run_capture_roundtrip_medians_ms": 0.541,
+    "mean_of_run_capture_roundtrip_p95_ms": 8.673,
+    "mean_of_run_capture_roundtrip_means_ms": 1.971,
+    "mean_capture_fps": -0.044
+  },
+  "runs": [
+    {
+      "label": "0-before",
+      "binary_sha256": "7c2ee14d07f788cd5df4e3b8a653eee84dc7f6546c320adabc248353a4a823af",
+      "passed": true,
+      "capture_count": 601,
+      "capture_roundtrip_ms": {
+        "samples": 601,
+        "min": 6.861,
+        "p50": 7.502,
+        "p95": 8.285,
+        "max": 9.751,
+        "mean": 7.574
+      },
+      "capture_interval_ms": {
+        "samples": 600,
+        "min": 14.46,
+        "p50": 16.664,
+        "p95": 17.465,
+        "max": 18.686,
+        "mean": 16.666
+      },
+      "captured_frames_per_second": 60.042,
+      "missed_capture_slots": 0,
+      "visual_updates_per_second": {
+        "raf_dom": 60.042,
+        "css_transform": 60.042,
+        "canvas2d": 60.042,
+        "webgl": 56.346,
+        "web_animations": 0.0
+      },
+      "maximum_supported_visual_gap_ms": 33.99,
+      "supported_pointer_clicks_expected": 36,
+      "supported_pointer_clicks_actual": 36.0,
+      "missing_marker_frames": {
+        "raf_dom": 0,
+        "css_transform": 0,
+        "canvas2d": 0,
+        "webgl": 0,
+        "web_animations": 0
+      },
+      "clock_coherence": {
+        "epoch_error_before_ms": 0.7,
+        "epoch_error_after_ms": 0.31,
+        "time_origin_stable": true,
+        "performance_now_monotonic": true,
+        "raf_timestamps_monotonic": true
+      },
+      "unsupported_features": [
+        "web_animations"
+      ],
+      "failures": []
+    },
+    {
+      "label": "1-after",
+      "binary_sha256": "f4c7b4fee45171223bdaf316c109548504e6678ea023895bac9d641b86a6190d",
+      "passed": true,
+      "capture_count": 600,
+      "capture_roundtrip_ms": {
+        "samples": 600,
+        "min": 6.75,
+        "p50": 7.595,
+        "p95": 9.401,
+        "max": 12.497,
+        "mean": 7.84
+      },
+      "capture_interval_ms": {
+        "samples": 599,
+        "min": 12.285,
+        "p50": 16.652,
+        "p95": 18.232,
+        "max": 20.805,
+        "mean": 16.663
+      },
+      "captured_frames_per_second": 59.998,
+      "missed_capture_slots": 0,
+      "visual_updates_per_second": {
+        "raf_dom": 59.998,
+        "css_transform": 59.998,
+        "canvas2d": 59.998,
+        "webgl": 57.098,
+        "web_animations": 0.0
+      },
+      "maximum_supported_visual_gap_ms": 35.589,
+      "supported_pointer_clicks_expected": 36,
+      "supported_pointer_clicks_actual": 36.0,
+      "missing_marker_frames": {
+        "raf_dom": 0,
+        "css_transform": 0,
+        "canvas2d": 0,
+        "webgl": 0,
+        "web_animations": 0
+      },
+      "clock_coherence": {
+        "epoch_error_before_ms": 0.51,
+        "epoch_error_after_ms": 0.54,
+        "time_origin_stable": true,
+        "performance_now_monotonic": true,
+        "raf_timestamps_monotonic": true
+      },
+      "unsupported_features": [
+        "web_animations"
+      ],
+      "failures": []
+    },
+    {
+      "label": "2-after",
+      "binary_sha256": "f4c7b4fee45171223bdaf316c109548504e6678ea023895bac9d641b86a6190d",
+      "passed": true,
+      "capture_count": 601,
+      "capture_roundtrip_ms": {
+        "samples": 601,
+        "min": 6.768,
+        "p50": 7.47,
+        "p95": 8.704,
+        "max": 11.346,
+        "mean": 7.626
+      },
+      "capture_interval_ms": {
+        "samples": 600,
+        "min": 13.03,
+        "p50": 16.663,
+        "p95": 17.735,
+        "max": 19.846,
+        "mean": 16.662
+      },
+      "captured_frames_per_second": 60.036,
+      "missed_capture_slots": 0,
+      "visual_updates_per_second": {
+        "raf_dom": 59.536,
+        "css_transform": 60.036,
+        "canvas2d": 59.536,
+        "webgl": 55.74,
+        "web_animations": 0.0
+      },
+      "maximum_supported_visual_gap_ms": 34.682,
+      "supported_pointer_clicks_expected": 36,
+      "supported_pointer_clicks_actual": 36.0,
+      "missing_marker_frames": {
+        "raf_dom": 0,
+        "css_transform": 0,
+        "canvas2d": 0,
+        "webgl": 0,
+        "web_animations": 0
+      },
+      "clock_coherence": {
+        "epoch_error_before_ms": 0.7,
+        "epoch_error_after_ms": 0.92,
+        "time_origin_stable": true,
+        "performance_now_monotonic": true,
+        "raf_timestamps_monotonic": true
+      },
+      "unsupported_features": [
+        "web_animations"
+      ],
+      "failures": []
+    },
+    {
+      "label": "3-before",
+      "binary_sha256": "7c2ee14d07f788cd5df4e3b8a653eee84dc7f6546c320adabc248353a4a823af",
+      "passed": true,
+      "capture_count": 601,
+      "capture_roundtrip_ms": {
+        "samples": 601,
+        "min": 6.661,
+        "p50": 7.482,
+        "p95": 8.375,
+        "max": 11.06,
+        "mean": 7.593
+      },
+      "capture_interval_ms": {
+        "samples": 600,
+        "min": 13.438,
+        "p50": 16.666,
+        "p95": 17.565,
+        "max": 20.291,
+        "mean": 16.664
+      },
+      "captured_frames_per_second": 60.045,
+      "missed_capture_slots": 0,
+      "visual_updates_per_second": {
+        "raf_dom": 60.045,
+        "css_transform": 60.045,
+        "canvas2d": 60.045,
+        "webgl": 57.947,
+        "web_animations": 0.0
+      },
+      "maximum_supported_visual_gap_ms": 34.796,
+      "supported_pointer_clicks_expected": 36,
+      "supported_pointer_clicks_actual": 36.0,
+      "missing_marker_frames": {
+        "raf_dom": 0,
+        "css_transform": 0,
+        "canvas2d": 0,
+        "webgl": 0,
+        "web_animations": 0
+      },
+      "clock_coherence": {
+        "epoch_error_before_ms": 0.91,
+        "epoch_error_after_ms": 0.85,
+        "time_origin_stable": true,
+        "performance_now_monotonic": true,
+        "raf_timestamps_monotonic": true
+      },
+      "unsupported_features": [
+        "web_animations"
+      ],
+      "failures": []
+    }
+  ],
+  "findings": [
+    "All four assert-live runs pass. All 144 supported native clicks are acknowledged, including after resize and document change.",
+    "All supported visual lanes change pixels, no marker disappears, and no supported lane freezes for 250 ms. JavaScript and animation clocks remain monotonic.",
+    "At a capped 60 Hz, CSS remains about 60 Hz for both builds. The second after run repeats five rAF/Canvas images (about 59.536 updates/s), with a largest gap of 34.682 ms.",
+    "The software legacy path demonstrates no performance gain. Mean capture cost rises about 2.0%; the mean of per-run p95 rises about 8.7% (8.330 to 9.053 ms). This tail increase is retained as a limitation, with after-run variability (8.704 to 9.401 ms) and only two observations per build.",
+    "This benchmark does not exercise the new GPU surface path, private image channel, desktop asynchronous preparation or native frame clock. It cannot validate their speed or prove hardware acceleration.",
+    "Web Animations API remains explicitly unsupported in both builds; its stationary fixture lane is excluded from freeze assertions."
+  ]
+}

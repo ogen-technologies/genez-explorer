@@ -1,0 +1,270 @@
+{
+  "schema": 1,
+  "date_utc": "2026-10-19T01:17:33.292083+00:00",
+  "result": "IMPLEMENTED_AND_INSTALLED_WITH_EXPLICIT_HARDWARE_VALIDATION_LIMITS",
+  "changes": [
+    "bounded off-UI CPU preparation with exact displayed-base validation",
+    "opaque application CPU/external PageSurface and persistent revision watermark",
+    "context-bound EGL/GBM native backend with startup 16x16 color/orientation/alpha/fence autotest",
+    "three shared DMA-BUF slots, at most two generations, 96MiB per pool / 192MiB per session",
+    "owned plane/acquire/release descriptors and retirement acknowledgements",
+    "independent bounded image/control channels with legacy CPU negotiation",
+    "root-window submission driven BeginFrame and monitor millihertz",
+    "GPU region blur samples the actually presented surface",
+    "hidden image queue draining, resize barriers and failed-import retirement",
+    "GPU failure diagnostics in Security and automatic CPU presentation fallback"
+  ],
+  "rust_tests": {
+    "passed": 422,
+    "application": 57,
+    "cli": 14,
+    "desktop": 192,
+    "infrastructure": 115,
+    "genez_gpu_regular": 10,
+    "servo_protocol_clock_slots": 34,
+    "regular_failures": 0,
+    "logs": [
+      ".tooling/validation/render-shared/tests.log",
+      ".tooling/validation/render-shared/final-lifecycle-tests.log",
+      ".tooling/validation/render-shared/servo-tests.log"
+    ],
+    "optional_scm_tests": {
+      "truncated_ancillary_rights": "PASS",
+      "binary_packet_roundtrip": "BLOCKED_EPERM_payload_send",
+      "image_channel_smoke": "BLOCKED_EPERM_SO_RCVBUF",
+      "environment": "render-shared/native-environment.json"
+    }
+  },
+  "native_regressions": {
+    "binary_sha256": "f4c7b4fee45171223bdaf316c109548504e6678ea023895bac9d641b86a6190d",
+    "physical_gpu_verified": false,
+    "physical_audio_verified": false,
+    "runs": [
+      {
+        "name": "text-controls",
+        "command": [
+          "python3",
+          "engines/genez-servo/tests/text_controls_smoke.py",
+          ".tooling/servo-target/browser/genez-servo",
+          "--output",
+          "docs/validation/render-shared/text-controls"
+        ],
+        "exit_code": 0,
+        "seconds": 1.468
+      },
+      {
+        "name": "webgl",
+        "command": [
+          "python3",
+          "engines/genez-servo/tests/webgl_smoke.py",
+          ".tooling/servo-target/browser/genez-servo",
+          "--require-webgl",
+          "--output",
+          "docs/validation/render-shared/webgl.json"
+        ],
+        "exit_code": 0,
+        "seconds": 0.816
+      },
+      {
+        "name": "mse-lifecycle",
+        "command": [
+          "python3",
+          "engines/genez-servo/tests/mse_playback_lifecycle_smoke.py",
+          ".tooling/servo-target/browser/genez-servo",
+          "--output",
+          "docs/validation/render-shared/mse-lifecycle.json"
+        ],
+        "exit_code": 0,
+        "seconds": 5.751
+      },
+      {
+        "name": "pointer",
+        "command": [
+          "python3",
+          "engines/genez-servo/tests/pointer_smoke.py",
+          ".tooling/servo-target/browser/genez-servo"
+        ],
+        "exit_code": 0,
+        "seconds": 1.266
+      },
+      {
+        "name": "delta",
+        "command": [
+          "python3",
+          "engines/genez-servo/tests/delta_smoke.py",
+          ".tooling/servo-target/browser/genez-servo",
+          "--output",
+          "docs/validation/render-shared/delta.json"
+        ],
+        "exit_code": 0,
+        "seconds": 2.674
+      },
+      {
+        "name": "media",
+        "command": [
+          "python3",
+          "engines/genez-servo/tests/media_smoke.py",
+          ".tooling/servo-target/browser/genez-servo",
+          "--output",
+          "docs/validation/render-shared/media.json"
+        ],
+        "exit_code": 0,
+        "seconds": 1.769
+      }
+    ]
+  },
+  "performance": {
+    "worker_abba_analysis": "render-shared/abba-analysis.json",
+    "host_pipeline": "render-shared/host-pipeline.json",
+    "host_pipeline_passed": true,
+    "native_pointer_clicks_abba": 144,
+    "host_texture_clicks": 300,
+    "worker_cpu_mean_change_percent": 1.971,
+    "worker_cpu_mean_of_p95_change_percent": 8.673,
+    "worker_cpu_speedup_demonstrated": false,
+    "physical_gpu_measured": false,
+    "physical_monitor_latency_measured": false
+  },
+  "limits": [
+    "No DRM/NVIDIA device exposed in execution environment: real GBM DMA-BUF host/worker interoperability and physical acceleration unverified.",
+    "Socketpair and leading SCM_RIGHTS available, but SO_SNDTIMEO, SO_RCVBUF and send payload are denied; production compatibility path is exercised.",
+    "Software EGL shader tests do not validate a physical GPU.",
+    "Audio/video tests explicitly use fakesink, not a physical audio output.",
+    "ABBA uses legacy RAW stdout and no desktop; asynchronous host benchmark has no equivalent old-host baseline.",
+    "Startup native fence waits are bounded to 500ms, but driver calls themselves cannot be preempted."
+  ],
+  "vendor": {
+    "result": "PASS",
+    "action": "check",
+    "authenticated_archives": 10,
+    "source_files": 2341,
+    "modified_files": 55,
+    "patch_bytes": 263389,
+    "patch_sha256": "5c8daf34e2d9bd76a396f86329a48b8e37561b6aece3573ea74342afad21d630",
+    "roundtrip": "byte-for-byte",
+    "changed": [
+      "servo-net/fetch/methods.rs",
+      "servo-net/http_loader.rs",
+      "servo-net/request_interceptor.rs",
+      "servo-config/prefs.rs",
+      "servo-script/Cargo.toml",
+      "servo-script/dom/audio/audiocontext.rs",
+      "servo-script/dom/audio/baseaudiocontext.rs",
+      "servo-script/dom/document/document.rs",
+      "servo-script/dom/document/document_event_handler.rs",
+      "servo-script/dom/element/element.rs",
+      "servo-script/dom/form/validation.rs",
+      "servo-script/dom/globalscope/globalscope.rs",
+      "servo-script/dom/html/embedded_content/htmlmediaelement.rs",
+      "servo-script/dom/html/form_controls/htmlformelement.rs",
+      "servo-script/dom/html/form_controls/htmlinputelement.rs",
+      "servo-script/dom/html/form_controls/htmltextareaelement.rs",
+      "servo-script/dom/media/mediasource.rs",
+      "servo-script/dom/media/mod.rs",
+      "servo-script/dom/media/sourcebuffer.rs",
+      "servo-script/dom/media/sourcebufferlist.rs",
+      "servo-script/dom/navigator/navigator.rs",
+      "servo-script/dom/navigator/navigatorinfo.rs",
+      "servo-script/dom/node/layout_dom.rs",
+      "servo-script/dom/performance/performance.rs",
+      "servo-script/dom/security/csp.rs",
+      "servo-script/dom/testing/servotestutils.rs",
+      "servo-script/dom/url/url.rs",
+      "servo-script/dom/window/window.rs",
+      "servo-script/dom/workers/workernavigator.rs",
+      "servo-script/event_loop/script_thread.rs",
+      "servo-script/runtime/script_runtime.rs",
+      "servo-storage/cache_storage.rs",
+      "servo-storage/client_storage.rs",
+      "servo-storage/webstorage/engines/sqlite.rs",
+      "servo-storage/webstorage/mod.rs",
+      "servo/Cargo.toml",
+      "servo/servo.rs",
+      "servo/servo_delegate.rs",
+      "servo/site_data_manager.rs",
+      "servo/webview_delegate.rs",
+      "servo-paint-api/Cargo.toml",
+      "servo-paint-api/rendering_context.rs",
+      "servo-script-bindings/codegen/Bindings.conf",
+      "servo-script-bindings/webidls/HTMLMediaElement.webidl",
+      "servo-script-bindings/webidls/MediaSource.webidl",
+      "servo-script-bindings/webidls/Navigator.webidl",
+      "servo-script-bindings/webidls/SourceBuffer.webidl",
+      "servo-script-bindings/webidls/SourceBufferList.webidl",
+      "servo-script-bindings/webidls/URL.webidl",
+      "stylo/device/servo.rs",
+      "servo-layout/layout_impl.rs",
+      "surfman/Cargo.toml",
+      "surfman/src/lib.rs",
+      "surfman/src/mesa_surfaceless/connection.rs",
+      "surfman/src/mesa_surfaceless/device.rs"
+    ]
+  },
+  "built_artifacts": {
+    "target/browser/genez": {
+      "sha256": "aea00806fa01c7e22af0f2710e84760a58658552d8dbff41db62b3cf35ca175f",
+      "size_bytes": 41044800
+    },
+    "target/browser/genez-inspect": {
+      "sha256": "e7261cf5fe2eb424d7436a27a80a971028561c44259d734a538072e1065a62cd",
+      "size_bytes": 22843504
+    },
+    ".tooling/servo-target/browser/genez-servo": {
+      "sha256": "f4c7b4fee45171223bdaf316c109548504e6678ea023895bac9d641b86a6190d",
+      "size_bytes": 167171344
+    }
+  },
+  "installed_artifacts": {
+    "target/debug/genez": {
+      "sha256": "b38c448c3c4fd598c1cba8ce8e83e7ebf7aab61ca9c426096a0359185df9d5b9",
+      "size_bytes": 31174232
+    },
+    "target/debug/genez-inspect": {
+      "sha256": "d57eaeaf854c0496cfebc46e9f96bacf8f58c462bbde57791b0af9ba58e9edc2",
+      "size_bytes": 17484672
+    },
+    ".tooling/servo-target/debug/genez-servo": {
+      "sha256": "f89c7b3c8ca891db8947a1f6139ef741b448c1de3410fc263bd7083ae837b182",
+      "size_bytes": 125771200
+    }
+  },
+  "mse_library_sha256": "5b1666a64dbbef303e9e70744e4c0f90ae00d7e474c156bfd2df98f4373be703",
+  "source_sha256": {
+    "Cargo.toml": "2afdada1aff2731e512eb73dd79bbcab997d83bd59972087115ce3b8b1e296d6",
+    "Cargo.lock": "9d26f8a1758396cdb5131db3ca54378f8b4f4a3c982e2e9a63395b3371dd6fbc",
+    "apps/genez-desktop/src/app.rs": "9d02f486c5c8380953498ff3d5f53c41a66100c23224729f27d3dd8cdf2d67aa",
+    "apps/genez-desktop/src/main.rs": "f9df0a83980cb379a656e5aa0d1951bf7ebe16c7440eb34e10602cc025094eaf",
+    "apps/genez-desktop/src/gpu.rs": "7130dc737aef1142b1eadf48f55e4cd9c6f78b60bbc09558aaa2f8e1e1c94d93",
+    "apps/genez-desktop/src/live_renderer.rs": "9e8562070f00aabe3104e20be6ad016aa4764a1f7a74fe238ca8f1363e015fbe",
+    "apps/genez-desktop/src/frame_preparation.rs": "fcf7d9dada9c5c2c74b5df0c76fe6d9792f386ac69d6c9f1098d51de72cf724b",
+    "apps/genez-desktop/src/glass.rs": "6c5c2fb010f1a3f943e54b48243c506aa73c1538e7a7639bde5fa7f932947b60",
+    "apps/genez-desktop/src/browser_view.rs": "b0bee50b003889814f8d3c715a302c8026ee19f871a7351fed831f5ca1b2c8b0",
+    "apps/genez-desktop/src/render_pipeline_bench.rs": "0d18d50e7a38345c29adde02e61c46c0e3d7c0663907d4b101fd98fa18dfe7e0",
+    "crates/genez-application/src/page.rs": "c66abfee03ac3039775d0c9e0c66fa8e3ba297e4c5213fae20e66f3545a0f6a3",
+    "crates/genez-application/src/browser.rs": "72f3716e1f96d8c511b0e3823658f46a61a14b1e47e7c3bc534fb1e7c8d58ac8",
+    "crates/genez-infrastructure/src/page_process.rs": "631d71438a221c673d45e8d043ab15b996286cff95cf2a3a8a21c37046de6e0e",
+    "crates/genez-infrastructure/src/pages.rs": "1d177fd55d891ca5ec8e925865e2e55a0fc830a73974c5e4939431eefe0fa83d",
+    "crates/genez-infrastructure/src/gpu_presentation.rs": "a21291590daf8a3b7b509e0fa2333265986fb755882662bef8e6b835b5fb6e3d",
+    "crates/genez-infrastructure/src/gpu_session.rs": "f2facfcde79b8f3b0c5e2f859dcc525948278251781cae8cf939a588aeda1963",
+    "engines/genez-servo/src/main.rs": "2d71a6e401c407e3f44d40ddacaa12f81295546ed3ced2062933c9b9c9e625b7",
+    "engines/genez-servo/src/runtime.rs": "ca085111fd8b7e9602995bbabbe61b5af0e971b3e392cd39abd6d2b8b2c8efef",
+    "engines/genez-servo/src/protocol.rs": "66111ed3e4e2dcb631e592b9daff69790197595cb5f2a3124222cdc5f10758b5",
+    "engines/genez-servo/src/frame_transport.rs": "fcbf50110502062f248b5e9b315a09a4612a749c3ae96dc583aedc38c163d771",
+    "engines/genez-servo/src/frame_clock.rs": "000ee8861a3ec09ec7982f1a0ae1f43ab5ed3971added810e4ca7ed0f94fcea3",
+    "vendor/eframe/src/epi.rs": "990bcffdda58e5640324b9e183df95117d3d8dda481ecbc11ba7e452e757a611",
+    "vendor/eframe/src/native/glow_integration.rs": "4c0db3e5fc2b317963f970522dfad19df34473d58681422a1b7c3d2ae0476d95",
+    "crates/genez-gpu/src/native.rs": "9bfe14d9a723b5ff7838e70385bd43afbe8d25ce73202e86a29a94756e5b5ee6",
+    "crates/genez-gpu/src/channel.rs": "c1c261e568aad3a8c9a9943376343e0e780ce41a0821f782bf1df184f2f6a46f",
+    "crates/genez-gpu/src/ffi.rs": "b299697aac30c8a57ba28029bc3c9eb52f119df12ed9b697d3ed298886e854a6",
+    "crates/genez-gpu/src/lib.rs": "a5062786b32ed51d5e896ce5b0f8aaec1a51b60e118c3dd40b911ce485718773"
+  },
+  "smokes": {
+    "desktop-smoke.log": "Interface Servo vérifiée : 5 vues, 29940 sommets tessellés, 2 images réelles présentées, 1264×772 pixels, deux clics DOM : compteur=2.",
+    "installed-smoke.log": "Interface Servo vérifiée : 5 vues, 29940 sommets tessellés, 2 images réelles présentées, 1264×772 pixels, deux clics DOM : compteur=2.",
+    "internal-smoke.log": "Interface native vérifiée : 5 vues rendues, 29774 sommets tessellés, 240 commandes HTML/CSS peintes.",
+    "post-clean-smoke.log": "Interface Servo vérifiée : 5 vues, 29940 sommets tessellés, 2 images réelles présentées, 1264×772 pixels, deux clics DOM : compteur=2."
+  },
+  "cleanup": "6.79 Gio → 1.43 Gio ; 5.36 Gio libérés.\nSources, exécutables, bibliothèques natives et outils hors ligne conservés.\nLes binaires optimisés installés dans debug/ restent disponibles ; les répertoires de compilation browser/ et release/ sont supprimés.",
+  "launch": "./target/debug/genez",
+  "rebuild": "sh scripts/build-browser.sh --clean"
+}

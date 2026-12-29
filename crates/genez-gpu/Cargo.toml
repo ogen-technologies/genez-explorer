@@ -1,0 +1,17 @@
+[package]
+name = "genez-gpu"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Linux EGL/GBM surface sharing with owned descriptors and context-bound GPU operations"
+
+[dependencies]
+libc = "0.2"
+libloading = "0.8.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+

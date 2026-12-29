@@ -1,0 +1,335 @@
+{
+  "schema": 1,
+  "measured_at_utc": "2026-10-17T19:54:51Z",
+  "binary": "/tmp/genez-servo-perf-before",
+  "binary_sha256": "e42c67d9dd93c19f62dc9715a60d6839a21a8b9f1ec1497f784783b871a2a529",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "cpu_count": 16,
+  "renderer": "OSMesa/llvmpipe, LIBGL_ALWAYS_SOFTWARE=1, MESA_SHADER_CACHE_DISABLE=true",
+  "transport_requested": "png",
+  "notes": [
+    "Local supplied HTML/CSS/JavaScript fixtures, real Servo; no sockets or Internet.",
+    "Performance is host-specific; this is not a comparison with competing browsers.",
+    "Snapshot roundtrip includes paint/readback/encoding/pipe and Python JSON parse.",
+    "Scroll-to-capture includes a JS scrollY read for correctness before capture.",
+    "Pixel payload CRCs must vary while scrolling; CRC work is outside snapshot roundtrip but inside scroll-to-capture.",
+    "Changed-capture latency additionally retries until pixels differ from the previous position; each retry includes a 2ms scheduling pause.",
+    "First frame is an asynchronous notification; it may precede document readiness.",
+    "The first capture may still be blank even after Load Complete; this is not a first-contentful-paint metric.",
+    "PNG mode includes PNG compression/base64; raw mode is binary RGBA after a bounded JSON header.",
+    "Python parsing/decoding are measured, desktop upload is not.",
+    "Binary is a debug-profile development build; no release-performance claim."
+  ],
+  "fixtures": [
+    {
+      "fixture": "article",
+      "fixture_sha256": "3a5aee511977e3c2dfbe2f2caefd781dacc1939245cc9b00dc1812b5eaeb115f",
+      "viewport": [
+        1312,
+        788
+      ],
+      "samples": 24,
+      "warmup_captures": 3,
+      "transport": "png",
+      "startup_ms": 11.582,
+      "open_to_first_frame_notification_ms": 79.402,
+      "open_to_first_snapshot_ms": 780.119,
+      "first_snapshot": {
+        "roundtrip_ms": 621.937,
+        "transport_complete_ms": 621.937,
+        "json_parse_ms": 0.052,
+        "base64_decode_ms": 0.049,
+        "payload_bytes": 22281,
+        "wire_bytes": 29788,
+        "payload_crc32": "51298b12",
+        "width": 1312,
+        "height": 788
+      },
+      "snapshot": {
+        "roundtrip_ms": {
+          "samples": 24,
+          "min": 190.486,
+          "p50": 194.645,
+          "p95": 214.75,
+          "max": 218.459,
+          "mean": 198.351
+        },
+        "json_parse_ms": {
+          "samples": 24,
+          "min": 0.237,
+          "p50": 0.287,
+          "p95": 0.366,
+          "max": 0.614,
+          "mean": 0.303
+        },
+        "base64_decode_ms": {
+          "samples": 24,
+          "min": 0.692,
+          "p50": 0.723,
+          "p95": 1.024,
+          "max": 1.182,
+          "mean": 0.78
+        },
+        "payload_bytes": {
+          "samples": 24,
+          "min": 306834,
+          "p50": 306834.0,
+          "p95": 306834,
+          "max": 306834,
+          "mean": 306834
+        },
+        "wire_bytes": {
+          "samples": 24,
+          "min": 409192,
+          "p50": 409193.0,
+          "p95": 409193,
+          "max": 409193,
+          "mean": 409192.875
+        }
+      },
+      "scroll": {
+        "roundtrip_ms": {
+          "samples": 24,
+          "min": 201.632,
+          "p50": 206.447,
+          "p95": 219.673,
+          "max": 234.043,
+          "mean": 209.367
+        },
+        "scroll_to_capture_ms": {
+          "samples": 24,
+          "min": 203.406,
+          "p50": 208.563,
+          "p95": 221.789,
+          "max": 235.975,
+          "mean": 211.445
+        },
+        "scroll_to_changed_capture_ms": {
+          "samples": 24,
+          "min": 406.798,
+          "p50": 416.703,
+          "p95": 436.805,
+          "max": 444.533,
+          "mean": 417.685
+        },
+        "changed_capture_attempts": {
+          "samples": 24,
+          "min": 2,
+          "p50": 2.0,
+          "p95": 2,
+          "max": 2,
+          "mean": 2
+        },
+        "payload_bytes": {
+          "samples": 24,
+          "min": 306834,
+          "p50": 338277.0,
+          "p95": 338744,
+          "max": 338744,
+          "mean": 335048.833
+        },
+        "wire_bytes": {
+          "samples": 24,
+          "min": 409193,
+          "p50": 451117.5,
+          "p95": 451741,
+          "max": 451742,
+          "mean": 446814.542
+        }
+      },
+      "ping_roundtrip_ms": {
+        "samples": 24,
+        "min": 0.027,
+        "p50": 0.04,
+        "p95": 0.296,
+        "max": 0.41,
+        "mean": 0.111
+      },
+      "scroll_y_samples": [
+        96.0,
+        192.0,
+        288.0,
+        384.0,
+        480.0,
+        576.0,
+        672.0,
+        768.0,
+        864.0,
+        960.0,
+        1056.0,
+        1152.0,
+        1056.0,
+        960.0,
+        864.0,
+        768.0,
+        672.0,
+        576.0,
+        480.0,
+        384.0,
+        288.0,
+        192.0,
+        96.0,
+        0.0
+      ],
+      "distinct_snapshot_payloads": 1,
+      "distinct_scroll_payloads": 13,
+      "distinct_confirmed_scroll_payloads": 13,
+      "protocol_stdout_bytes": 32529438
+    },
+    {
+      "fixture": "cards",
+      "fixture_sha256": "69bf2df8713ca49123484c9da06e6558da99c854e685d41f329b4bbb0a76cf87",
+      "viewport": [
+        1312,
+        788
+      ],
+      "samples": 24,
+      "warmup_captures": 3,
+      "transport": "png",
+      "startup_ms": 11.059,
+      "open_to_first_frame_notification_ms": 79.288,
+      "open_to_first_snapshot_ms": 1370.255,
+      "first_snapshot": {
+        "roundtrip_ms": 1173.395,
+        "transport_complete_ms": 1173.395,
+        "json_parse_ms": 0.062,
+        "base64_decode_ms": 0.048,
+        "payload_bytes": 22281,
+        "wire_bytes": 29788,
+        "payload_crc32": "51298b12",
+        "width": 1312,
+        "height": 788
+      },
+      "snapshot": {
+        "roundtrip_ms": {
+          "samples": 24,
+          "min": 409.661,
+          "p50": 412.812,
+          "p95": 418.993,
+          "max": 419.038,
+          "mean": 413.533
+        },
+        "json_parse_ms": {
+          "samples": 24,
+          "min": 0.822,
+          "p50": 0.863,
+          "p95": 1.265,
+          "max": 1.367,
+          "mean": 0.926
+        },
+        "base64_decode_ms": {
+          "samples": 24,
+          "min": 1.816,
+          "p50": 1.899,
+          "p95": 2.066,
+          "max": 2.112,
+          "mean": 1.912
+        },
+        "payload_bytes": {
+          "samples": 24,
+          "min": 1078941,
+          "p50": 1078941.0,
+          "p95": 1078941,
+          "max": 1078941,
+          "mean": 1078941
+        },
+        "wire_bytes": {
+          "samples": 24,
+          "min": 1438668,
+          "p50": 1438669.0,
+          "p95": 1438669,
+          "max": 1438669,
+          "mean": 1438668.875
+        }
+      },
+      "scroll": {
+        "roundtrip_ms": {
+          "samples": 24,
+          "min": 424.939,
+          "p50": 432.904,
+          "p95": 446.453,
+          "max": 528.031,
+          "mean": 437.239
+        },
+        "scroll_to_capture_ms": {
+          "samples": 24,
+          "min": 428.819,
+          "p50": 436.998,
+          "p95": 450.281,
+          "max": 531.38,
+          "mean": 441.141
+        },
+        "scroll_to_changed_capture_ms": {
+          "samples": 24,
+          "min": 852.68,
+          "p50": 864.171,
+          "p95": 883.796,
+          "max": 951.37,
+          "mean": 869.431
+        },
+        "changed_capture_attempts": {
+          "samples": 24,
+          "min": 2,
+          "p50": 2.0,
+          "p95": 2,
+          "max": 2,
+          "mean": 2
+        },
+        "payload_bytes": {
+          "samples": 24,
+          "min": 1078941,
+          "p50": 1117170.0,
+          "p95": 1169647,
+          "max": 1169647,
+          "mean": 1122913.958
+        },
+        "wire_bytes": {
+          "samples": 24,
+          "min": 1438669,
+          "p50": 1489643.5,
+          "p95": 1559614,
+          "max": 1559614,
+          "mean": 1497301.875
+        }
+      },
+      "ping_roundtrip_ms": {
+        "samples": 24,
+        "min": 0.024,
+        "p50": 0.028,
+        "p95": 0.257,
+        "max": 0.809,
+        "mean": 0.081
+      },
+      "scroll_y_samples": [
+        96.0,
+        192.0,
+        288.0,
+        384.0,
+        480.0,
+        576.0,
+        672.0,
+        768.0,
+        864.0,
+        960.0,
+        1056.0,
+        1152.0,
+        1056.0,
+        960.0,
+        864.0,
+        768.0,
+        672.0,
+        576.0,
+        480.0,
+        384.0,
+        288.0,
+        192.0,
+        96.0,
+        0.0
+      ],
+      "distinct_snapshot_payloads": 1,
+      "distinct_scroll_payloads": 13,
+      "distinct_confirmed_scroll_payloads": 13,
+      "protocol_stdout_bytes": 110748678
+    }
+  ]
+}

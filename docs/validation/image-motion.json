@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "recorded_at_utc": "2026-10-19T02:26:53.460776+00:00",
+  "task": "Image animation and scrolling performance, reported on the lower sections of ogen-technologies.com",
+  "delivered_changes": [
+    "Stable EGL imports cached per DMA-BUF pool slot, independently of a per-frame lease; bounded six imports across two pools and one tab; weak lifetime eviction and final-draw fences retained.",
+    "GBM plane file descriptors exported once when allocating a pool, then shared between host frames through Arc<OwnedFd>.",
+    "Latest-only BeginFrame tick admission after user input, constrained by capture credit and in-flight image work.",
+    "Window wake callback only when entering animation interest, rather than every actor loop."
+  ],
+  "engine_source_changes_shipped": false,
+  "selected_worker": {
+    "sha256": "742b3831a002015792778cdf240c2a571fd72fd36ee475364b25c62d59fbd3c7",
+    "optimized_baseline_reused": true,
+    "compatibility_review": "image-motion/final-worker-reuse-review.json"
+  },
+  "rejected_experiment": {
+    "change": "Exact finite 2D transform classification hint to WebRender",
+    "status": "REJECTED_NOT_SHIPPED",
+    "reason": "No demonstrated gain; negative 4K software cadence result. Original vendor source and patch restored exactly.",
+    "experimental_binary_sha256": "c8d78a2355617755d43585bed3463df70182286dacb2a8ba5b291ec2c1ba6c2c",
+    "analysis": "image-motion/abba-analysis.json",
+    "performance_scope": "Worker software rendering and RAW readback, not retained host changes."
+  },
+  "source_sha256": {
+    "apps/genez-desktop/src/gpu.rs": "76f1ff03397006bf4c129da5b6e87f5fe96dea2350b1887775f42738eca766d9",
+    "apps/genez-desktop/src/live_renderer.rs": "0698b592ae952fca918ecc9bf46e268b4fb568ac94913d5f676c2d725c1cf929",
+    "crates/genez-infrastructure/src/frame_pacing.rs": "a336ae3262be81522ca6099ba579c63dcbb9a9f7a93b71cce9966adb4916a8e4",
+    "crates/genez-infrastructure/src/gpu_presentation.rs": "b484bf72bd51b92121fe3eea98c4e740647695d1d856434ff5e3af6ca34c1122",
+    "crates/genez-infrastructure/src/gpu_session.rs": "7308ced7a6f87447a448fd0726548c037a04764a9bf46b2e24a485ee30f249f8",
+    "crates/genez-infrastructure/src/page_process.rs": "e314aa83cb4aa0580f929df6a063bc2bf5716f29018ad466fcfd02bf3f8cab2c",
+    "engines/genez-servo/tests/fixtures/image-animations.html": "4ff7d8fed6a9f1fbc379b95628bb58b6e148b588f5a0877f2c9f22650ec11c2a",
+    "engines/genez-servo/tests/image_animations_bench.py": "dbc677e066cc63c8bbb37bc45ef405a4903b32d85abdaf0ace38078f6610d2fd",
+    "engines/genez-servo/tests/image_transform_regression.py": "948cdbe5a064e11d92437a5e23471016d44e6fcc8351059986350733b9958d11",
+    "engines/genez-servo/vendor/genez.patch": "5c8daf34e2d9bd76a396f86329a48b8e37561b6aece3573ea74342afad21d630"
+  },
+  "validation": {
+    "host_rust_tests": 323,
+    "host_rust_failures": 0,
+    "tests_by_package": {
+      "genez-desktop": 194,
+      "genez-infrastructure": 119,
+      "genez-gpu": 10
+    },
+    "builds_and_tests": "image-motion/builds-and-tests.json",
+    "native_regressions": "image-motion/native-regressions.json",
+    "installed_exact_pixel_and_dom_stages": 8,
+    "installed_native_transform_clicks": 78,
+    "pixel_regression": "image-motion/transforms-after-report.json",
+    "pointer_evidence": "image-motion/transform-pointer-stages.json",
+    "desktop_smoke_installed": true,
+    "format_check": true,
+    "git_diff_check": true
+  },
+  "installed_binaries": "image-motion/installed-binaries.json",
+  "site_observation": "image-motion/site-observation.json",
+  "limitations": [
+    "No DRM render node or physical NVIDIA acceleration exposed in this environment.",
+    "Native Internet socket creation refused with EPERM; real site scrolling could not be reproduced in the native worker. Public assets were inspected separately.",
+    "No measured overall FPS or latency gain is claimed for retained host changes. Worker-only ABBA rejected a distinct engine experiment.",
+    "Local workload animates ten real 1024x512 PNG images over a static 5150x3433 PNG background; not the actual GSAP package, animated site background, physical monitor or page online.",
+    "Native pointer checks in the timing fixture run after freezing visual styles, outside animated sampling; they are functional checks, not latency during animation.",
+    "Native media tests use fakesink, not physical audio output."
+  ],
+  "cleanup": {
+    "status": "complete",
+    "before_bytes": 7015317504,
+    "removed_temporary_inputs": [
+      ".tooling/validation/image-motion/before-servo",
+      ".tooling/validation/image-motion/before-desktop",
+      ".tooling/validation/image-motion/site.html",
+      ".tooling/validation/image-motion/site-assets"
+    ],
+    "after_bytes": 1555406848,
+    "reclaimed_bytes": 5459910656,
+    "tool_log": ".tooling/validation/image-motion/cleanup.log",
+    "retained_executable_hashes_verified": true,
+    "desktop_smoke_after_cleanup_passed": true,
+    "desktop_smoke_after_cleanup_output": "Interface Servo v\u00e9rifi\u00e9e : 5 vues, 29940 sommets tessell\u00e9s, 2 images r\u00e9elles pr\u00e9sent\u00e9es, 1264\u00d7772 pixels, deux clics DOM : compteur=2."
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "result": "PASS",
+  "scope": "Observe real decoded PCM and video from separate native MSE SourceBuffers.\n\nThis isolated GStreamer/GI probe exercises the same patched source, decodebin3,\nshared clock and bounded appsinks as the Rust backend. PCM is observed only in\nthis test process; no sample data is added to the browser or page protocol.\nIt establishes decoding and synchronized clock progression, not audibility.\n",
+  "gstreamer": "GStreamer 1.28.2",
+  "library_abi": 1,
+  "library": {
+    "path": ".tooling/servo-sysroot/usr/lib/x86_64-linux-gnu/libgstmse-genez-1.0.so.0",
+    "bytes": 199032,
+    "sha256": "5b1666a64dbbef303e9e70744e4c0f90ae00d7e474c156bfd2df98f4373be703",
+    "identification": "Address of verified marker inside /proc/self/maps; matching file inode"
+  },
+  "network_allowed": false,
+  "physical_audibility_verified": false,
+  "audio_sink": "fakesink",
+  "seek_replay": {
+    "target_seconds": 3,
+    "observations": [
+      {
+        "time": 3.000180101,
+        "ready": 4
+      },
+      {
+        "time": 3.041436028,
+        "ready": 4
+      },
+      {
+        "time": 3.083268641,
+        "ready": 4
+      },
+      {
+        "time": 3.124654914,
+        "ready": 4
+      },
+      {
+        "time": 3.166982555,
+        "ready": 4
+      },
+      {
+        "time": 3.208606645,
+        "ready": 4
+      },
+      {
+        "time": 3.249820807,
+        "ready": 4
+      },
+      {
+        "time": 3.29098613,
+        "ready": 4
+      },
+      {
+        "time": 3.33203423,
+        "ready": 4
+      },
+      {
+        "time": 3.373165362,
+        "ready": 4
+      },
+      {
+        "time": 3.414284246,
+        "ready": 4
+      },
+      {
+        "time": 3.45556021,
+        "ready": 4
+      },
+      {
+        "time": 3.496797715,
+        "ready": 4
+      },
+      {
+        "time": 3.538124063,
+        "ready": 4
+      },
+      {
+        "time": 3.579558791,
+        "ready": 4
+      },
+      {
+        "time": 3.620811083,
+        "ready": 4
+      },
+      {
+        "time": 3.662071267,
+        "ready": 4
+      },
+      {
+        "time": 3.70361586,
+        "ready": 4
+      },
+      {
+        "time": 3.744954848,
+        "ready": 4
+      },
+      {
+        "time": 3.786370226,
+        "ready": 4
+      },
+      {
+        "time": 3.828140346,
+        "ready": 4
+      },
+      {
+        "time": 3.870319145,
+        "ready": 4
+      },
+      {
+        "time": 3.911986769,
+        "ready": 4
+      },
+      {
+        "time": 3.953397772,
+        "ready": 4
+      },
+      {
+        "time": 3.994406068,
+        "ready": 4
+      },
+      {
+        "time": 4.035868017,
+        "ready": 4
+      },
+      {
+        "time": 4.077223583,
+        "ready": 4
+      },
+      {
+        "time": 4.118566988,
+        "ready": 4
+      },
+      {
+        "time": 4.159744419,
+        "ready": 4
+      },
+      {
+        "time": 4.20091493,
+        "ready": 4
+      },
+      {
+        "time": 4.242428048,
+        "ready": 4
+      },
+      {
+        "time": 4.284004488,
+        "ready": 4
+      },
+      {
+        "time": 4.325962228,
+        "ready": 4
+      },
+      {
+        "time": 4.367715436,
+        "ready": 4
+      },
+      {
+        "time": 4.409027884,
+        "ready": 4
+      },
+      {
+        "time": 4.450517096,
+        "ready": 4
+      },
+      {
+        "time": 4.491417694,
+        "ready": 4
+      },
+      {
+        "time": 4.532519567,
+        "ready": 4
+      },
+      {
+        "time": 4.57359055,
+        "ready": 4
+      },
+      {
+        "time": 4.614784424,
+        "ready": 4
+      },
+      {
+        "time": 4.656109016,
+        "ready": 4
+      },
+      {
+        "time": 4.697638858,
+        "ready": 4
+      },
+      {
+        "time": 4.739062637,
+        "ready": 4
+      },
+      {
+        "time": 4.780574813,
+        "ready": 4
+      },
+      {
+        "time": 4.822171878,
+        "ready": 4
+      },
+      {
+        "time": 4.863889463,
+        "ready": 4
+      },
+      {
+        "time": 4.905150388,
+        "ready": 4
+      },
+      {
+        "time": 4.946453333,
+        "ready": 4
+      },
+      {
+        "time": 4.988137082,
+        "ready": 4
+      }
+    ],
+    "distinct_video_frames": 25,
+    "eos": true
+  },
+  "links": [
+    {
+      "source": "src_0",
+      "target": "sink",
+      "result": "0",
+      "ok": true
+    },
+    {
+      "source": "src_1",
+      "target": "sink_0",
+      "result": "0",
+      "ok": true
+    }
+  ],
+  "tracks": {
+    "audio": 1,
+    "video": 1
+  },
+  "media_ready_state": 4,
+  "pcm": {
+    "samples": 120648,
+    "peak": 0.020660400390625,
+    "rms": 0.014141867441919951,
+    "channels": [
+      1
+    ],
+    "sample_rates": [
+      48000
+    ]
+  },
+  "distinct_video_frames": 30,
+  "clock_start": 0.000999339,
+  "clock_end": 2.497291046,
+  "fixtures": {
+    "video": {
+      "bytes": 16439,
+      "sha256": "ec621f6c8ce89b94662013ebcac958498fdc550e19abfd53bd160f0eb2718aaf"
+    },
+    "audio": {
+      "bytes": 42887,
+      "sha256": "215b78c7df6e8ba2b905d1b6efb95f8a2ccff231c665dfa3c8e9c859159c2a5f"
+    }
+  },
+  "teardown_seconds": 0.403886,
+  "clean_teardown": true
+}

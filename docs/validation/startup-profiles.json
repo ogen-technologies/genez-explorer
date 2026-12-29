@@ -1,0 +1,328 @@
+{
+  "schema": 1,
+  "date": "2026-10-18",
+  "scope": "Native rounded startup launcher, vertical brand asset and focused profile selection/unlock/create/settings workflows",
+  "status": "validated and installed",
+  "window": {
+    "initial_size": [
+      660,
+      760
+    ],
+    "minimum_size": [
+      480,
+      520
+    ],
+    "corner_radius_points": 18,
+    "maximized_fullscreen_radius_points": 0,
+    "native_decorations": false,
+    "native_alpha_surface": true,
+    "browser_clear": "opaque",
+    "native_controls_target_points": 44,
+    "resize": "existing native eight-edge controller retained"
+  },
+  "brand": {
+    "source": "../../apps/genez-desktop/assets/brand/source/logo-plaquette.png",
+    "asset": "../../apps/genez-desktop/assets/brand/genez-lockup-vertical.png",
+    "manifest": "../../apps/genez-desktop/assets/brand/vertical-manifest.json",
+    "preparation": "Assisted extraction of right-hand stacked composition using built-in imagegen; exact prompt in asset manifest, original source unchanged",
+    "runtime": "Lazy upload in launcher context, shared process decode; preserved aspect and linear mipmaps"
+  },
+  "workflow": {
+    "selection": "Bonjour, named rows with lock/default state, create/settings secondary actions and explicit launch/unlock primary action",
+    "unlock": "Selected profile name, complete gesture and status, fixed erase/unlock actions; successful unlock returns to selection without auto-launch",
+    "create": "Focused name entry, explicit creation, selects the created profile without auto-launch; Back discards draft",
+    "settings": "Existing identity/privacy/default/restore fields with explicit save; normal settings scroll gutter cannot overlap field targets",
+    "pattern_setup": "Dedicated two-entry setup with fixed actions, status visible at minimum size; cancel/back clear both entries",
+    "embedded_manager": "Keeps existing integrated editor, common settings shared",
+    "storage": "Existing XGEN envelope, key derivation and legacy pattern-mode semantics preserved"
+  },
+  "checks": {
+    "desktop_tests": {
+      "passed": 167,
+      "failed": 0,
+      "ignored": 3,
+      "command": "target/browser/deps/genez-cb65d49a91c3b983 --test-threads=2",
+      "log": ".tooling/validation/genez-startup-desktop-final-tests.log"
+    },
+    "test_binary_build": "CARGO_BUILD_JOBS=2 sh scripts/dev-local.sh test --profile browser --offline --locked -p genez-desktop",
+    "final_focused_profile_tests": {
+      "passed": 23,
+      "failed": 0,
+      "note": "Includes real Settings scrolling, two-entry pattern setup/cancel/submit and compact clipping checks"
+    },
+    "native_contracts": "Transparent pixels at all four corners, opaque maximized pixels; viewport commands on restore; current press drag; controls and eight resize directions; density 1, 1.25 and 2",
+    "interaction": "Actual egui keyboard/pointer inputs; fixed 44/52-point actions; readiness gating, return, draft cancellation, catalog create/unlock responses and secret clearing",
+    "clippy": {
+      "result": "passed",
+      "command": "CARGO_BUILD_JOBS=2 sh scripts/dev-local.sh clippy --profile browser --offline --locked -p genez-desktop --all-targets -- -D warnings"
+    },
+    "format": "cargo fmt --all -- --check and git diff --check passed",
+    "build": {
+      "result": "passed",
+      "command": "CARGO_BUILD_JOBS=2 sh scripts/dev-local.sh build --profile browser --offline --locked -p genez-desktop",
+      "installation": "Atomic replacement of target/debug/genez; existing CLI and Servo reused"
+    },
+    "smoke_environment": {
+      "GENEZ_SERVO_EXECUTABLE": ".tooling/servo-target/debug/genez-servo",
+      "GENEZ_AUDIO_SINK": "fakesink",
+      "GENEZ_SERVO_RENDERER": "software",
+      "LD_LIBRARY_PATH": ".tooling/servo-sysroot/usr/lib/x86_64-linux-gnu"
+    },
+    "installed_smoke_before_cleanup": "Interface Servo vérifiée : 5 vues, 29956 sommets tessellés, 2 images réelles présentées, 1264×772 pixels, deux clics DOM : compteur=2.",
+    "installed_smoke_after_cleanup": "Interface Servo vérifiée : 5 vues, 29956 sommets tessellés, 2 images réelles présentées, 1264×772 pixels, deux clics DOM : compteur=2.",
+    "installed_help": "passed before cleanup; smoke passed again after stripping/cleanup",
+    "capture_commands": [
+      "GENEZ_PROFILES_CAPTURE_DIR=docs/validation/startup-profiles target/browser/deps/genez-cb65d49a91c3b983 export_actual_launcher_only_when_requested --nocapture --test-threads=1",
+      "GENEZ_PROFILES_CAPTURE_DIR=docs/validation/startup-profiles target/browser/deps/genez-cb65d49a91c3b983 launcher_pattern_settings_reaches_both_entries_and_cancels_or_submits_explicitly --nocapture --test-threads=1"
+    ],
+    "capture_pixels": "Actual egui shapes/fonts/textures rasterized by production PreviewRenderer; simulated catalogs and gestures, no real user profile captured",
+    "header_consistency": "All 36,000 RGBA pixels in the top 75 rows of compact creation/confirmation captures match the settings header exactly",
+    "logs": {
+      "tests": ".tooling/validation/genez-startup-desktop-final-tests.log",
+      "clippy": ".tooling/validation/genez-startup-clippy.log",
+      "build": ".tooling/validation/genez-startup-browser-build.log",
+      "captures": ".tooling/validation/genez-startup-captures.log",
+      "pattern_captures": ".tooling/validation/genez-startup-pattern.log",
+      "smoke_before_cleanup": ".tooling/validation/genez-startup-smoke-before-clean.log",
+      "smoke_after_cleanup": ".tooling/validation/genez-startup-smoke-after-clean.log",
+      "cleanup": ".tooling/validation/genez-startup-clean.log"
+    }
+  },
+  "captures": [
+    {
+      "path": "startup-profiles/launcher-480x520.png",
+      "size": [
+        480,
+        520
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "d531547a40d0efff0a5a06187830e9a2fb47ba02fd741c748808cb00d09d3a9b"
+    },
+    {
+      "path": "startup-profiles/launcher-660x760.png",
+      "size": [
+        660,
+        760
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "b6c72110dcaf299271b56c37114bc745ba524ebfe209e4128e3e4a247f81d79d"
+    },
+    {
+      "path": "startup-profiles/launcher-create-480x520.png",
+      "size": [
+        480,
+        520
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "5660a695ef6dc877dc4c5070198839c9cd4301792c7c7d19841abcbe22884b6c"
+    },
+    {
+      "path": "startup-profiles/launcher-create-660x760.png",
+      "size": [
+        660,
+        760
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "5d63ddf38d7b1f3474b8d53a6e2340fbcbf8595fec635ea621e0c4a1991f39c2"
+    },
+    {
+      "path": "startup-profiles/launcher-locked-480x520-ready.png",
+      "size": [
+        480,
+        520
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "cf97814bb28fd5df7504a1b3a06eb37920a1ab7746ac0dc3bdfea52ffee24ecc"
+    },
+    {
+      "path": "startup-profiles/launcher-locked-480x520.png",
+      "size": [
+        480,
+        520
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "63fc83aca8b929aa4748634902bb5d4218313a67e23faf7ff8f1dc201816728e"
+    },
+    {
+      "path": "startup-profiles/launcher-locked-660x760-ready.png",
+      "size": [
+        660,
+        760
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "2191f88079247ed73c3a45ed785337b7d781b181104d24cc858c9bfbe3eaa4fc"
+    },
+    {
+      "path": "startup-profiles/launcher-locked-660x760.png",
+      "size": [
+        660,
+        760
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "09ede4ac7bf0a6b5a44622a4e7966258d0e4e467c702bac8603440e18f14ab27"
+    },
+    {
+      "path": "startup-profiles/launcher-pattern-confirmation-480x520.png",
+      "size": [
+        480,
+        520
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "6c97a0847be74d5e76c32cfa3a50df0c8c975288cd1aaec74acc39302648252f"
+    },
+    {
+      "path": "startup-profiles/launcher-pattern-confirmation-660x760.png",
+      "size": [
+        660,
+        760
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "f6ad58d33e8aeb208a625384f9509b1543c0f7ed975c8fe550c8a83180d60537"
+    },
+    {
+      "path": "startup-profiles/launcher-pattern-creation-480x520.png",
+      "size": [
+        480,
+        520
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "c9e2f8974d4f3a4850fced0620f4910d1425aae9d0f4dae513efd56e103ec1e4"
+    },
+    {
+      "path": "startup-profiles/launcher-pattern-creation-660x760.png",
+      "size": [
+        660,
+        760
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "9deb44cdb363b762dc87a633227c493d3af48cdc1e10c1e99cd830e648040f7c"
+    },
+    {
+      "path": "startup-profiles/launcher-settings-480x520.png",
+      "size": [
+        480,
+        520
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "6c91dfce0059fa25d831adcae533e21bdf9e1460ba21909f831fccd433caff24"
+    },
+    {
+      "path": "startup-profiles/launcher-settings-660x760.png",
+      "size": [
+        660,
+        760
+      ],
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sha256": "c72484dcbd81581f33c91b7b927d3523e617cf684ff301f1b10064f692948ab9"
+    }
+  ],
+  "artifacts": {
+    "bytes_before": 3277185024,
+    "before": {
+      "target/debug/genez": {
+        "sha256": "184b8e7ed85dda1b0dfd72957647398f4abb4e2c668a91c8fe538450276dabe7",
+        "bytes": 40515160
+      },
+      "target/debug/genez-inspect": {
+        "sha256": "011f04321406b035f23ebbe1fcf08ab9c89585d36d244e882c0fe0ab801c25ad",
+        "bytes": 17311648
+      },
+      ".tooling/servo-target/debug/genez-servo": {
+        "sha256": "f239432bcfabe3d28b22cbd91aef9a7d28e6ff5821df4b06cddc7e1673dfac45",
+        "bytes": 125328376
+      }
+    },
+    "after": {
+      "target/debug/genez": {
+        "sha256": "61a3d6d7932e8fd906e98f9110dc67942b4e94289783671edb5490662c4eb35b",
+        "bytes": 30769600
+      },
+      "target/debug/genez-inspect": {
+        "sha256": "011f04321406b035f23ebbe1fcf08ab9c89585d36d244e882c0fe0ab801c25ad",
+        "bytes": 17311648
+      },
+      ".tooling/servo-target/debug/genez-servo": {
+        "sha256": "f239432bcfabe3d28b22cbd91aef9a7d28e6ff5821df4b06cddc7e1673dfac45",
+        "bytes": 125328376
+      }
+    },
+    "bytes_after": 1504292864,
+    "bytes_removed": 1772892160
+  },
+  "cleanup": "3.05 Gio → 1.40 Gio ; 1.65 Gio libérés.\nSources, exécutables, bibliothèques natives et outils hors ligne conservés.\nLes binaires optimisés installés dans debug/ restent disponibles ; les répertoires de compilation browser/ et release/ sont supprimés.",
+  "limitations": [
+    "Native compositor window transparency and drag/resize not exercised in a live Ubuntu desktop session; commands and offscreen pixels tested.",
+    "Servo smoke uses software rendering and a fake audio sink; no physical GPU/audio/Internet performance claim.",
+    "Logo artwork is an imagegen-assisted derived asset; original plaque remains available for comparison."
+  ]
+}

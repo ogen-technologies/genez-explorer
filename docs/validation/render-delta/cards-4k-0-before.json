@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "measured_at_utc": "2026-10-18T06:06:34Z",
+  "binary": "/tmp/genez-render-baseline/genez-servo",
+  "binary_sha256": "b3168432afcd8f82bf9ae578a9f793c5e1b79d64240bb0265bd345fd77558b8e",
+  "binary_build_profile": "browser",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "cpu_count": 16,
+  "renderer_requested": "software",
+  "renderer_note": "Actual GL renderer and backend are recorded per fixture; shader disk cache disabled.",
+  "transport_requested": "raw",
+  "notes": [
+    "Local supplied HTML/CSS/JavaScript fixtures, real Servo; no sockets or Internet.",
+    "Performance is host-specific; this is not a comparison with competing browsers.",
+    "Snapshot roundtrip includes paint/readback/encoding/pipe and Python JSON parse.",
+    "Scroll-to-capture includes a JS scrollY read for correctness before capture.",
+    "Pixel payload CRCs must vary while scrolling; CRC work is outside snapshot roundtrip but inside scroll-to-capture.",
+    "Changed-capture latency additionally retries until pixels differ from the previous position; each retry includes a 2ms scheduling pause.",
+    "First frame is an asynchronous notification; it may precede document readiness.",
+    "The first capture may still be blank even after Load Complete; this is not a first-contentful-paint metric.",
+    "Steady timing begins only after the fixture dark background has replaced the initial white backbuffer, then warmup captures.",
+    "PNG mode includes PNG compression/base64; raw mode is binary RGBA after a bounded JSON header.",
+    "Python parsing/decoding are measured, desktop upload is not.",
+    "Binary build profile: browser. This benchmark does not establish a market-wide performance ranking."
+  ],
+  "fixtures": [
+    {
+      "fixture": "cards",
+      "fixture_sha256": "69bf2df8713ca49123484c9da06e6558da99c854e685d41f329b4bbb0a76cf87",
+      "viewport": [
+        3840,
+        2160
+      ],
+      "samples": 16,
+      "warmup_captures": 3,
+      "transport": "raw",
+      "startup_ms": 67.561,
+      "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+      "renderer_backend": "software",
+      "open_to_first_frame_notification_ms": 37.098,
+      "open_to_first_snapshot_ms": 106.909,
+      "first_snapshot": {
+        "roundtrip_ms": 56.155,
+        "transport_complete_ms": 56.155,
+        "json_parse_ms": 0.035,
+        "base64_decode_ms": 0,
+        "payload_bytes": 33177600,
+        "wire_bytes": 33177701,
+        "payload_crc32": "96a57e22",
+        "full_image": true,
+        "top_left_rgba": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "width": 3840,
+        "height": 2160
+      },
+      "open_to_nonblank_fixture_snapshot_ms": 1260.338,
+      "nonblank_probe_captures": 1,
+      "snapshot": {
+        "roundtrip_ms": {
+          "samples": 16,
+          "min": 25.13,
+          "p50": 27.144,
+          "p95": 28.956,
+          "max": 28.956,
+          "mean": 26.936
+        },
+        "json_parse_ms": {
+          "samples": 16,
+          "min": 0.028,
+          "p50": 0.032,
+          "p95": 0.036,
+          "max": 0.036,
+          "mean": 0.032
+        },
+        "base64_decode_ms": {
+          "samples": 16,
+          "min": 0,
+          "p50": 0.0,
+          "p95": 0,
+          "max": 0,
+          "mean": 0
+        },
+        "payload_bytes": {
+          "samples": 16,
+          "min": 33177600,
+          "p50": 33177600.0,
+          "p95": 33177600,
+          "max": 33177600,
+          "mean": 33177600
+        },
+        "wire_bytes": {
+          "samples": 16,
+          "min": 33177701,
+          "p50": 33177702.0,
+          "p95": 33177702,
+          "max": 33177702,
+          "mean": 33177701.875
+        }
+      },
+      "scroll": {
+        "roundtrip_ms": {
+          "samples": 16,
+          "min": 26.073,
+          "p50": 30.263,
+          "p95": 33.59,
+          "max": 33.59,
+          "mean": 30.3
+        },
+        "scroll_to_capture_ms": {
+          "samples": 16,
+          "min": 33.152,
+          "p50": 37.255,
+          "p95": 40.461,
+          "max": 40.461,
+          "mean": 37.311
+        },
+        "scroll_to_changed_capture_ms": {
+          "samples": 16,
+          "min": 105.937,
+          "p50": 107.766,
+          "p95": 189.247,
+          "max": 189.247,
+          "mean": 112.99
+        },
+        "changed_capture_attempts": {
+          "samples": 16,
+          "min": 2,
+          "p50": 2.0,
+          "p95": 2,
+          "max": 2,
+          "mean": 2
+        },
+        "payload_bytes": {
+          "samples": 16,
+          "min": 33177600,
+          "p50": 33177600.0,
+          "p95": 33177600,
+          "max": 33177600,
+          "mean": 33177600
+        },
+        "wire_bytes": {
+          "samples": 16,
+          "min": 33177702,
+          "p50": 33177702.0,
+          "p95": 33177703,
+          "max": 33177703,
+          "mean": 33177702.062
+        },
+        "changed_capture_wire_bytes": {
+          "samples": 16,
+          "min": 33177702,
+          "p50": 33177702.0,
+          "p95": 33177703,
+          "max": 33177703,
+          "mean": 33177702.062
+        }
+      },
+      "confirmed_scroll_full_images": 16,
+      "ping_roundtrip_ms": {
+        "samples": 16,
+        "min": 0.021,
+        "p50": 0.024,
+        "p95": 0.234,
+        "max": 0.234,
+        "mean": 0.05
+      },
+      "scroll_y_samples": [
+        96.0,
+        192.0,
+        288.0,
+        384.0,
+        480.0,
+        576.0,
+        672.0,
+        768.0,
+        672.0,
+        576.0,
+        480.0,
+        384.0,
+        288.0,
+        192.0,
+        96.0,
+        0.0
+      ],
+      "distinct_snapshot_payloads": 1,
+      "distinct_scroll_payloads": 9,
+      "distinct_confirmed_scroll_payloads": 9,
+      "idle_window_ms": 100.224,
+      "idle_frame_notifications": 0,
+      "protocol_stdout_bytes": 1758421571
+    }
+  ]
+}

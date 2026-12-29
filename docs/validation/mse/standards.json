@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "exit_code": 0,
+  "elapsed_seconds": 1.013,
+  "binary_sha256": "4d8bd88318ef642546a52ce54d503770608f0ae6ce3882a4fdd0bf7efdd52161",
+  "script_sha256": "2f9b307e1fa0eb91d4c72f651ca83683d506dc0bf24740141056f66cb8b44f0f",
+  "selected_audio_sink": "fakesink",
+  "screenshot": "/tmp/genez-mse-standards.png",
+  "scope": "Existing native integration suite: DOM, ES modules/TLA, CSS Grid/CSSOM, pointer, privacy, third parties, resize, two tabs and PNG",
+  "screenshot_sha256": "e7f299e9939ea5a33452c3e03d89e05af635d567febfa554512cc9fbd3bb0261"
+}

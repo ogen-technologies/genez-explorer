@@ -1,0 +1,690 @@
+{
+  "binary": "/tmp/genez-servo-candidate",
+  "binary_sha256": "d0f2ac443f5e84616d4a6ecea0fe6a0183dbcbec166b97ddc6b8ba619dd6939e",
+  "api": "Web Audio only; no HTML audio/video, no API shims",
+  "selected_audio_sink": "autoaudiosink",
+  "audibility_proven": false,
+  "baseline": {
+    "uiTicks": 0,
+    "clicks": 0,
+    "phase": "ready",
+    "constructed": false,
+    "resumeReturned": false,
+    "resumeResolved": false,
+    "documentState": "complete",
+    "errors": []
+  },
+  "evaluations_after_click": 63,
+  "dom_samples": [
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    },
+    {
+      "uiTicks": 1,
+      "clicks": 0,
+      "phase": "ready",
+      "constructed": false,
+      "resumeReturned": false,
+      "resumeResolved": false,
+      "documentState": "complete",
+      "errors": []
+    }
+  ],
+  "script_responsive": false,
+  "click_observed": false,
+  "ready": {
+    "event": "ready",
+    "engine": "Servo",
+    "version": "0.7.0",
+    "network": "native-servo",
+    "document_bytes": true,
+    "native_network": true,
+    "native_navigation": true,
+    "raw_frames": true,
+    "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+    "renderer_backend": "software",
+    "audio_backend": "gstreamer-native",
+    "media_source": false,
+    "webgl": true,
+    "web_animations": false,
+    "refresh_rate_hz": 60,
+    "focus_events": true,
+    "advanced_input": true,
+    "cursor_events": true
+  },
+  "media_status": [],
+  "worker_errors": [],
+  "shutdown": "killed-after-shutdown-deadline",
+  "stderr_tail": [
+    "pa_write() failed while trying to wake up the mainloop: Operation not permitted"
+  ],
+  "elapsed_s": 9.176,
+  "isolation_result": "FAIL"
+}

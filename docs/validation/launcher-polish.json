@@ -1,0 +1,292 @@
+{
+  "schema": 1,
+  "date": "2026-10-18",
+  "status": "validated and installed",
+  "scope": "Launcher logo clarity, measured profile row alignment, stable profile selection and real logo on browser Home",
+  "asset": {
+    "manifest": "../../apps/genez-desktop/assets/brand/lockup-clean-manifest.json",
+    "path": "../../apps/genez-desktop/assets/brand/genez-lockup-clean.png",
+    "method": "Imagegen-assisted cleanup of existing vertical composition; original plaque and first extraction retained; exact prompt in manifest"
+  },
+  "rendering": {
+    "source": "PNG1236x1272, decoded once per process",
+    "filter": "Lanczos3 in linear light with premultiplied alpha; sRGB premultiplied conversion uses egui::Rgba",
+    "coverage": "Invisible matte RGB excluded from filter; ringing clamped in linear premultiplied space",
+    "placement": "Whole physical pixels, one texture texel per display pixel; aspect quantized to the pixel grid",
+    "cache": "Bounded four-entry LRU per Branding instance; no filtering/upload on hit; temporary float filter buffer released after miss",
+    "chrome_symbol": "Existing SVG-derived symbol and its GPU mipmaps retained",
+    "launcher_height_points": {
+      "normal": 144,
+      "compact": 56
+    },
+    "home_height_points": [
+      96,
+      128,
+      160
+    ]
+  },
+  "profiles": {
+    "row_height_points": 68,
+    "text": "Measured single-line galleys for name and status, shared x origin, 3-point gap, centered block",
+    "long_names": "Ellipsis, full name tooltip and full accessible selected-state label",
+    "tracks": "Fixed leading symbol and trailing check reserves; scrollbar outside the card surface",
+    "pointer": "Launcher drag-to-scroll disabled, wheel/trackpad/bar retained; batched PointerMoved+press cannot displace the profile being selected",
+    "primary_label": "Démarrer for unlocked startup profile",
+    "security": "No changes to XGEN, profile isolation, legacy pattern input or unlock semantics"
+  },
+  "checks": {
+    "desktop_tests": {
+      "passed": 170,
+      "failed": 0,
+      "ignored": 3,
+      "command": "CARGO_BUILD_JOBS=2 sh scripts/dev-local.sh test --profile browser --offline --locked -p genez-desktop -- --test-threads=2"
+    },
+    "specific_contracts": [
+      "Physical texture resolution, alignment and cache reuse at scale1/1.25/2, bounded cache through size changes",
+      "Half-covered white pixel stays luminous and cannot inherit invisible green matte colour",
+      "Two profiles, two window sizes and three densities: measured text centering, clipping, ellipsis, accessibility and unchanged row position after grouped click events",
+      "All existing unlock/setup, keyboard, window drag/resize, home actions and render pipeline desktop regressions"
+    ],
+    "format": "cargo fmt --all -- --check and git diff --check passed",
+    "clippy": "Not rerun for this refinement; final optimized compilation emits no warnings",
+    "build": {
+      "result": "passed",
+      "command": "CARGO_BUILD_JOBS=2 sh scripts/dev-local.sh build --profile browser --offline --locked -p genez-desktop",
+      "install": "Atomic desktop-only replacement at target/debug/genez; CLI and Servo hashes retained"
+    },
+    "installed_smoke": "Interface Servo vérifiée : 5 vues, 29940 sommets tessellés, 2 images réelles présentées, 1264×772 pixels, deux clics DOM : compteur=2.",
+    "post_cleanup_smoke": "Interface Servo vérifiée : 5 vues, 29940 sommets tessellés, 2 images réelles présentées, 1264×772 pixels, deux clics DOM : compteur=2.",
+    "smoke_environment": {
+      "GENEZ_SERVO_EXECUTABLE": ".tooling/servo-target/debug/genez-servo",
+      "GENEZ_AUDIO_SINK": "fakesink",
+      "GENEZ_SERVO_RENDERER": "software",
+      "LD_LIBRARY_PATH": ".tooling/servo-sysroot/usr/lib/x86_64-linux-gnu"
+    },
+    "exports": [
+      "GENEZ_PROFILES_CAPTURE_DIR=docs/validation/launcher-polish target/browser/deps/genez-cb65d49a91c3b983 export_actual_launcher_only_when_requested --nocapture --test-threads=1",
+      "GENEZ_MINIMAL_CAPTURE_DIR=docs/validation/launcher-polish target/browser/deps/genez-cb65d49a91c3b983 export_minimal_captures_only_when_requested_and_never_synthesize_a_visited_site --nocapture --test-threads=1",
+      "target/debug/genez --preview docs/validation/launcher-polish/home-installed-900x620.png --size 900x620",
+      "target/debug/genez --preview docs/validation/launcher-polish/home-installed-1519x902.png --size 1519x902"
+    ],
+    "logs": [
+      ".tooling/validation/genez-logo-desktop-tests.log",
+      ".tooling/validation/genez-logo-branding-tests.log",
+      ".tooling/validation/genez-logo-build.log",
+      ".tooling/validation/genez-logo-profile-captures.log",
+      ".tooling/validation/genez-logo-home-captures.log",
+      ".tooling/validation/genez-logo-installed-preview.log",
+      ".tooling/validation/genez-logo-installed-preview-large.log",
+      ".tooling/validation/genez-logo-smoke.log",
+      ".tooling/validation/genez-logo-post-clean-smoke.log",
+      ".tooling/validation/genez-logo-clean.log"
+    ]
+  },
+  "captures": [
+    {
+      "path": "launcher-polish/home-installed-1519x902.png",
+      "size": [
+        1519,
+        902
+      ],
+      "sha256": "3b2934a7d8887b7f6bde1c85975691b0b685cf866197959196e468068cc72e1e",
+      "scope": "Installed optimized desktop preview, local home"
+    },
+    {
+      "path": "launcher-polish/home-installed-900x620.png",
+      "size": [
+        900,
+        620
+      ],
+      "sha256": "210c277ae6e6d7b67430fb31c70c89f5847447f52bccd9c9b91bd57fb5f9c2cd",
+      "scope": "Installed optimized desktop preview, local home"
+    },
+    {
+      "path": "launcher-polish/launcher-480x520.png",
+      "size": [
+        480,
+        520
+      ],
+      "sha256": "84e07bd503d2c6637eef64d4e1235943612efb65a5284c01e33c5814dd416fc1",
+      "scope": "Actual production egui widgets, fixture profile catalog or local home shell"
+    },
+    {
+      "path": "launcher-polish/launcher-660x760.png",
+      "size": [
+        660,
+        760
+      ],
+      "sha256": "d065d7d1f6171f44b5f447c96af6b3fd8b63afc42e0adea109e042a4a3304366",
+      "scope": "Actual production egui widgets, fixture profile catalog or local home shell"
+    },
+    {
+      "path": "launcher-polish/launcher-create-480x520.png",
+      "size": [
+        480,
+        520
+      ],
+      "sha256": "5660a695ef6dc877dc4c5070198839c9cd4301792c7c7d19841abcbe22884b6c",
+      "scope": "Actual production egui widgets, fixture profile catalog or local home shell"
+    },
+    {
+      "path": "launcher-polish/launcher-create-660x760.png",
+      "size": [
+        660,
+        760
+      ],
+      "sha256": "5d63ddf38d7b1f3474b8d53a6e2340fbcbf8595fec635ea621e0c4a1991f39c2",
+      "scope": "Actual production egui widgets, fixture profile catalog or local home shell"
+    },
+    {
+      "path": "launcher-polish/launcher-locked-480x520-ready.png",
+      "size": [
+        480,
+        520
+      ],
+      "sha256": "cf97814bb28fd5df7504a1b3a06eb37920a1ab7746ac0dc3bdfea52ffee24ecc",
+      "scope": "Actual production egui widgets, fixture profile catalog or local home shell"
+    },
+    {
+      "path": "launcher-polish/launcher-locked-480x520.png",
+      "size": [
+        480,
+        520
+      ],
+      "sha256": "63fc83aca8b929aa4748634902bb5d4218313a67e23faf7ff8f1dc201816728e",
+      "scope": "Actual production egui widgets, fixture profile catalog or local home shell"
+    },
+    {
+      "path": "launcher-polish/launcher-locked-660x760-ready.png",
+      "size": [
+        660,
+        760
+      ],
+      "sha256": "2191f88079247ed73c3a45ed785337b7d781b181104d24cc858c9bfbe3eaa4fc",
+      "scope": "Actual production egui widgets, fixture profile catalog or local home shell"
+    },
+    {
+      "path": "launcher-polish/launcher-locked-660x760.png",
+      "size": [
+        660,
+        760
+      ],
+      "sha256": "09ede4ac7bf0a6b5a44622a4e7966258d0e4e467c702bac8603440e18f14ab27",
+      "scope": "Actual production egui widgets, fixture profile catalog or local home shell"
+    },
+    {
+      "path": "launcher-polish/launcher-profiles-480x520.png",
+      "size": [
+        480,
+        520
+      ],
+      "sha256": "f9fa55e9ee77ebe166594f7ac51b16ce2c9914d70099344be80d9e4a723e8b39",
+      "scope": "Actual production egui widgets, fixture profile catalog or local home shell"
+    },
+    {
+      "path": "launcher-polish/launcher-profiles-660x760.png",
+      "size": [
+        660,
+        760
+      ],
+      "sha256": "ad0118f740c3ecffea32e27a42837ef04c2b07cf38ae8e6addfe38e7283c62e0",
+      "scope": "Actual production egui widgets, fixture profile catalog or local home shell"
+    },
+    {
+      "path": "launcher-polish/launcher-settings-480x520.png",
+      "size": [
+        480,
+        520
+      ],
+      "sha256": "1cd98cbd6fe66b4e3b6534075b8c0f1b11fd2aff59aedc3c3b4b08de4d66801a",
+      "scope": "Actual production egui widgets, fixture profile catalog or local home shell"
+    },
+    {
+      "path": "launcher-polish/launcher-settings-660x760.png",
+      "size": [
+        660,
+        760
+      ],
+      "sha256": "7ba563bf1f5b239b29df679805ca8d8e186ba83acae7c356df8652da229f304b",
+      "scope": "Actual production egui widgets, fixture profile catalog or local home shell"
+    },
+    {
+      "path": "launcher-polish/minimal-home-1024x768.png",
+      "size": [
+        1024,
+        768
+      ],
+      "sha256": "42b0cadbeead79e9ac7f653df4375ef105f055bc35a7162498549f7b441b4037",
+      "scope": "Actual production egui widgets, fixture profile catalog or local home shell"
+    },
+    {
+      "path": "launcher-polish/minimal-home-1366x768.png",
+      "size": [
+        1366,
+        768
+      ],
+      "sha256": "1b60231924265fa3aebeb78478da3482bcab08ee1c0bae079c81c18e15affe24",
+      "scope": "Actual production egui widgets, fixture profile catalog or local home shell"
+    },
+    {
+      "path": "launcher-polish/minimal-home-1519x902.png",
+      "size": [
+        1519,
+        902
+      ],
+      "sha256": "4486abd0a72e72c561165b2e8686e03f6685421caeddf9bc68910d9ead9cce51",
+      "scope": "Actual production egui widgets, fixture profile catalog or local home shell"
+    },
+    {
+      "path": "launcher-polish/minimal-home-1920x1080.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "61cc5376482b2861b63e900293101e8b95ad84bf15f6f50feb3d1cc9370b96a4",
+      "scope": "Actual production egui widgets, fixture profile catalog or local home shell"
+    }
+  ],
+  "artifacts": {
+    "previous": {
+      "target/debug/genez": {
+        "sha256": "61a3d6d7932e8fd906e98f9110dc67942b4e94289783671edb5490662c4eb35b",
+        "bytes": 30769600
+      },
+      "target/debug/genez-inspect": {
+        "sha256": "011f04321406b035f23ebbe1fcf08ab9c89585d36d244e882c0fe0ab801c25ad",
+        "bytes": 17311648
+      },
+      ".tooling/servo-target/debug/genez-servo": {
+        "sha256": "f239432bcfabe3d28b22cbd91aef9a7d28e6ff5821df4b06cddc7e1673dfac45",
+        "bytes": 125328376
+      }
+    },
+    "installed_before_cleanup": {
+      "sha256": "d9457e9463f576cbc30f104d8365b95bc27881c06c85e9d412f4c8d474e05d02",
+      "bytes": 40613488
+    },
+    "workspace_bytes_before_cleanup": 3022422016,
+    "retained": {
+      "target/debug/genez": {
+        "sha256": "e3c66d64b20598710be23112fd7e7c6014107a4ca8bfb2206035f5fac086384a",
+        "bytes": 30864576
+      },
+      "target/debug/genez-inspect": {
+        "sha256": "011f04321406b035f23ebbe1fcf08ab9c89585d36d244e882c0fe0ab801c25ad",
+        "bytes": 17311648
+      },
+      ".tooling/servo-target/debug/genez-servo": {
+        "sha256": "f239432bcfabe3d28b22cbd91aef9a7d28e6ff5821df4b06cddc7e1673dfac45",
+        "bytes": 125328376
+      }
+    },
+    "workspace_bytes_after_cleanup": 1508204544,
+    "workspace_bytes_removed": 1514217472
+  },
+  "cleanup": "2.81 Gio → 1.40 Gio ; 1.41 Gio libérés.\nSources, exécutables, bibliothèques natives et outils hors ligne conservés.\nLes binaires optimisés installés dans debug/ restent disponibles ; les répertoires de compilation browser/ et release/ sont supprimés.",
+  "limits": [
+    "Captures rasterize actual production egui meshes/fonts/textures offscreen. No live Ubuntu compositor/physical monitor session is claimed.",
+    "Physical density checks exercise real layout and texture deltas; screenshots are exported at1x. PreviewRenderer does not emulate the separate chrome-symbol mipmaps.",
+    "Home exports contain only browser-owned UI. Fixture addresses/titles are not proof of network navigation. No real user profile contents were captured.",
+    "Servo smoke uses software rendering and a fake audio sink, without a physical GPU/audio or Internet performance claim."
+  ]
+}

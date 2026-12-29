@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "date": "2026-10-18",
+  "status": "validated and installed",
+  "scope": "Centered startup loading state and current symbol in the desktop header",
+  "launcher": {
+    "transition": "Actual Démarrer button queues Save(launch=true); busy Select replaces profile rows with loading content.",
+    "placement": "Spinner28 + gap12 + measured13pt status label, centered together in the reserved list viewport.",
+    "layout": "No list or scrollbar while opening; full viewport allocation retains footer position; loading content is outside disabled control scopes.",
+    "states": "Initial catalogue loading and unlock/settings operations retain their separate views.",
+    "heading": "Bonjour; Votre espace est en cours de préparation. during launch"
+  },
+  "branding": {
+    "source": "apps/genez-desktop/assets/brand/genez-lockup-clean.png",
+    "sha256": "4abfe9d6d47adf9b3a2f74e863fa602bb4175c4890465b0b0e02cbe90b492bc2",
+    "symbol_region_xywh": [
+      156,
+      63,
+      914,
+      922
+    ],
+    "margin_per_edge": 0.06,
+    "header_box_points": 30.6,
+    "compact_launcher_box_points": 24,
+    "rendering": "Same decoded master as Home. Symbol-only framing, premultiplied linear-light Lanczos3 filtering into physically aligned display-sized textures. Separate bounded four-entry LRU caches for symbol and full lockup. No per-frame resampling on a cache hit.",
+    "native_window_icon": "Retained existing icon source; header and compact UI symbol updated. No image asset regenerated."
+  },
+  "checks": {
+    "desktop_tests": {
+      "passed": 170,
+      "failed": 0,
+      "ignored": 3,
+      "command": "GENEZ_PROFILES_CAPTURE_DIR=docs/validation/launcher-loading CARGO_BUILD_JOBS=2 sh scripts/dev-local.sh test --profile browser --offline --locked -p genez-desktop -- --test-threads=2",
+      "capture_note": "Cargo executes desktop tests from apps/genez-desktop; generated captures were moved into the root docs/validation folder after the run.",
+      "log": ".tooling/validation/genez-launcher-loading-tests.log"
+    },
+    "build": {
+      "result": "PASS",
+      "command": "CARGO_BUILD_JOBS=2 sh scripts/dev-local.sh build --profile browser --offline --locked -p genez-desktop",
+      "log": ".tooling/validation/genez-launcher-loading-build.log",
+      "install": "Atomic replacement of desktop executable only. Native Servo and CLI hashes unchanged."
+    },
+    "format": "cargo fmt --all -- --check and git diff --check passed",
+    "asset_manifest": "Master asset SHA-256 matches lockup-clean-manifest.json; original PNG unchanged.",
+    "visual_review": "Both480x520 and660x760 loading captures: list absent, loader/status centered in its viewport, footer at the same position as selection. Installed900x620 Home: updated symbol alone in upper-left header matches full Home artwork.",
+    "density": "Existing branding tests adapted to current source and cache; physical texel alignment, bounded cache and upload reuse verified at1/1.25/2.",
+    "installed_smoke": "Interface Servo vérifiée : 5 vues, 29940 sommets tessellés, 2 images réelles présentées, 1264×772 pixels, deux clics DOM : compteur=2.",
+    "post_cleanup_smoke": "Interface Servo vérifiée : 5 vues, 29940 sommets tessellés, 2 images réelles présentées, 1264×772 pixels, deux clics DOM : compteur=2."
+  },
+  "captures": [
+    {
+      "path": "launcher-loading/home-installed-1519x902.png",
+      "size": [
+        1519,
+        902
+      ],
+      "sha256": "7e58e7e38835d8255af0eb99e83040c4bcda35eadd765dfe8937a9ee9d55ec73"
+    },
+    {
+      "path": "launcher-loading/home-installed-900x620.png",
+      "size": [
+        900,
+        620
+      ],
+      "sha256": "4808c2f3fcc14439b5835e23a97237d6ab7d126680f9a41113b402643d2b3707"
+    },
+    {
+      "path": "launcher-loading/launcher-480x520.png",
+      "size": [
+        480,
+        520
+      ],
+      "sha256": "84e07bd503d2c6637eef64d4e1235943612efb65a5284c01e33c5814dd416fc1"
+    },
+    {
+      "path": "launcher-loading/launcher-660x760.png",
+      "size": [
+        660,
+        760
+      ],
+      "sha256": "d065d7d1f6171f44b5f447c96af6b3fd8b63afc42e0adea109e042a4a3304366"
+    },
+    {
+      "path": "launcher-loading/launcher-opening-480x520.png",
+      "size": [
+        480,
+        520
+      ],
+      "sha256": "e841a0bea58407c792bea0cb4bde569163c334e52a348a989cd4b788983d99e9"
+    },
+    {
+      "path": "launcher-loading/launcher-opening-660x760.png",
+      "size": [
+        660,
+        760
+      ],
+      "sha256": "8c0798469e1df4464a2bd7655265f4f394d42c962cf183c1c38488c143945c15"
+    }
+  ],
+  "artifacts": {
+    "previous": {
+      "target/debug/genez": {
+        "sha256": "e3c66d64b20598710be23112fd7e7c6014107a4ca8bfb2206035f5fac086384a",
+        "bytes": 30864576
+      },
+      "target/debug/genez-inspect": {
+        "sha256": "011f04321406b035f23ebbe1fcf08ab9c89585d36d244e882c0fe0ab801c25ad",
+        "bytes": 17311648
+      },
+      ".tooling/servo-target/debug/genez-servo": {
+        "sha256": "0b8775527e8e6803bc7effcd88926132c75fb6eefa1772d58c544c866b841c8a",
+        "bytes": 125244088
+      }
+    },
+    "installed_before_cleanup": {
+      "target/debug/genez": {
+        "sha256": "e2b70268f9d0d72fd5d4f4e38097776b8c887303c7d4147137e47dfc8aa43032",
+        "bytes": 40586024
+      },
+      "target/debug/genez-inspect": {
+        "sha256": "011f04321406b035f23ebbe1fcf08ab9c89585d36d244e882c0fe0ab801c25ad",
+        "bytes": 17311648
+      },
+      ".tooling/servo-target/debug/genez-servo": {
+        "sha256": "0b8775527e8e6803bc7effcd88926132c75fb6eefa1772d58c544c866b841c8a",
+        "bytes": 125244088
+      }
+    },
+    "workspace_bytes_before_cleanup": 3032264704,
+    "retained": {
+      "target/debug/genez": {
+        "sha256": "553c5e656376a99b930ef2ca9b586cf6ba27149f6e4ce7747982e6fbf40323f0",
+        "bytes": 30832576
+      },
+      "target/debug/genez-inspect": {
+        "sha256": "011f04321406b035f23ebbe1fcf08ab9c89585d36d244e882c0fe0ab801c25ad",
+        "bytes": 17311648
+      },
+      ".tooling/servo-target/debug/genez-servo": {
+        "sha256": "0b8775527e8e6803bc7effcd88926132c75fb6eefa1772d58c544c866b841c8a",
+        "bytes": 125244088
+      }
+    },
+    "workspace_bytes_after_cleanup": 1517764608,
+    "workspace_bytes_removed": 1514500096
+  },
+  "cleanup": "2.82 Gio → 1.41 Gio ; 1.41 Gio libérés.\nSources, exécutables, bibliothèques natives et outils hors ligne conservés.\nLes binaires optimisés installés dans debug/ restent disponibles ; les répertoires de compilation browser/ et release/ sont supprimés.",
+  "limits": [
+    "Launcher captures render production egui widgets against local fixture profiles; no real user catalogue or successful backend launch is implied.",
+    "Home previews use the installed optimized desktop. Offscreen captures and density tests do not constitute an interactive Ubuntu compositor test.",
+    "The Servo smoke uses software rendering and a fake audio sink; no physical GPU/audio or Internet performance claim."
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "measured_at_utc": "2026-10-18T01:57:06Z",
+  "metric": "Linux /proc/<worker-pid>/stat user+system CPU ticks during static idle",
+  "limitations": [
+    "CPU ticks cover worker process threads; desktop and child processes excluded.",
+    "Context switches cover the worker main thread only, not all worker threads.",
+    "Tick resolution is reported; a zero sample does not mean zero CPU usage.",
+    "Host load and native build profile can differ; no speedup is inferred automatically."
+  ],
+  "runs": [
+    {
+      "binary": ".tooling/servo-target/debug/genez-servo",
+      "binary_sha256": "ed0c4721c61ff0e5c1fb80c8e52d0564829b01c1a17c1e2c4e5f50d21ab85fa7",
+      "pid": 3,
+      "renderer_requested": "software",
+      "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+      "renderer_backend": "software",
+      "duration_requested_seconds": 2.0,
+      "settle_seconds": 0.25,
+      "elapsed_seconds": 2.000085,
+      "ticks_per_second": 100,
+      "user_ticks": 0,
+      "system_ticks": 0,
+      "total_ticks": 0,
+      "cpu_seconds": 0.0,
+      "cpu_percent_of_one_logical_cpu": 0.0,
+      "idle_frame_notifications": 0,
+      "context_switches": {
+        "voluntary_ctxt_switches": 8,
+        "nonvoluntary_ctxt_switches": 0
+      },
+      "context_switches_scope": "worker main thread only",
+      "load_average_before": [
+        4.3056640625,
+        5.25,
+        6.09912109375
+      ],
+      "load_average_after": [
+        4.3056640625,
+        5.25,
+        6.09912109375
+      ],
+      "logical_cpus": 16,
+      "fixture_sha256": "f132c617552852c0f0c4577009df10eecaed670bcb36b1d4b2944b15106d193b",
+      "viewport": [
+        640,
+        400
+      ],
+      "transport": "raw",
+      "network_allowed": false
+    }
+  ]
+}

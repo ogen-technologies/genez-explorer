@@ -1,0 +1,4 @@
+:root { color-scheme: light; font: 16px sans-serif; }
+body { background: #f3f5fa; margin: 24px; }
+#grid { display: grid; grid-template-columns: 186px 1fr; gap: 12px; }
+#counter { box-sizing: content-box; width: 160px; color: rgb(12, 34, 56); padding: 12px; }

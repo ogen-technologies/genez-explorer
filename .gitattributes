@@ -1,0 +1,21 @@
+# Preserve byte-for-byte inputs used by the build and regression checks.
+*.xgen binary
+*.png binary
+*.ttf binary
+*.woff2 binary
+*.patch -text
+docs/validation/** -text
+engines/genez-servo/media-backend/native-mse/gst/** -text linguist-vendored
+engines/genez-servo/vendor/** -text linguist-vendored
+vendor/** -text linguist-vendored
+gen-cypher/src/** linguist-vendored
+
+# GitHub can collapse machine-generated reports in a review.
+docs/validation/**/*.json linguist-generated
+
+# Preserve LF endings for the license, shell scripts and workflows.
+LICENSE text eol=lf
+scripts/*.sh text eol=lf
+engines/genez-servo/*.sh text eol=lf
+engines/genez-servo/media-backend/native-mse/*.sh text eol=lf
+.github/workflows/*.yml text eol=lf

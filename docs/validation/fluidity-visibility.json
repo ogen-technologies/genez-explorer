@@ -1,0 +1,568 @@
+{
+  "binary": "/tmp/genez-servo-fluidity",
+  "binary_sha256": "721a147565135747c50e068187f318525d3a236b8f45813ae8e91a430ea94a64",
+  "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+  "renderer_backend": "software",
+  "fixture_sha256": "2f06f4baf879606196e66da8f4b67bc65af6e96685935b786b5579adbd4ac307",
+  "network_allowed": false,
+  "media_playback_exercised": true,
+  "selected_audio_sink": "fakesink",
+  "physical_audibility_verified": false,
+  "visible": {
+    "initialVisibility": "visible",
+    "initialHidden": false,
+    "rafCount": 3,
+    "timerCount": 3,
+    "visibility": "visible",
+    "hidden": false,
+    "visibilityEvents": [],
+    "hiddenTimerTimes": [],
+    "frameTimes": [
+      16.54,
+      46.6,
+      76.7
+    ],
+    "css": "matrix(1, 0, 0, 1, 14.7599, 0)",
+    "mediaErrors": [],
+    "mediaStarts": 0,
+    "playResolved": false,
+    "audioTime": 0,
+    "audioPaused": true,
+    "audioDuration": 4,
+    "contextTime": null,
+    "contextState": null
+  },
+  "hidden": {
+    "initialVisibility": "visible",
+    "initialHidden": false,
+    "rafCount": 38,
+    "timerCount": 52,
+    "visibility": "hidden",
+    "hidden": true,
+    "visibilityEvents": [
+      {
+        "state": "hidden",
+        "hidden": true,
+        "at": 1045.18
+      }
+    ],
+    "hiddenTimerTimes": [],
+    "frameTimes": [
+      16.54,
+      46.6,
+      76.7,
+      85.25,
+      115.38,
+      145.53,
+      175.58,
+      205.67,
+      235.81,
+      265.94,
+      296.12,
+      326.24,
+      356.39,
+      386.53,
+      416.62,
+      446.7,
+      476.79,
+      506.82,
+      536.89,
+      566.95,
+      597.06,
+      627.16,
+      657.24,
+      687.32,
+      717.4,
+      747.52,
+      754.61,
+      784.7,
+      803.03,
+      833.12,
+      844.6,
+      874.66,
+      886.22,
+      916.29,
+      928,
+      958.05,
+      989.09,
+      1018.19
+    ],
+    "css": "matrix(1, 0, 0, 1, 196.947, 0)",
+    "mediaErrors": [],
+    "mediaStarts": 1,
+    "playResolved": true,
+    "audioTime": 0.131537529,
+    "audioPaused": false,
+    "audioDuration": 4,
+    "contextTime": 0.17705215419501133,
+    "contextState": "running"
+  },
+  "hidden_final": {
+    "initialVisibility": "visible",
+    "initialHidden": false,
+    "rafCount": 38,
+    "timerCount": 53,
+    "visibility": "hidden",
+    "hidden": true,
+    "visibilityEvents": [
+      {
+        "state": "hidden",
+        "hidden": true,
+        "at": 1045.18
+      }
+    ],
+    "hiddenTimerTimes": [
+      1000.1599999999999,
+      2000.26
+    ],
+    "frameTimes": [
+      16.54,
+      46.6,
+      76.7,
+      85.25,
+      115.38,
+      145.53,
+      175.58,
+      205.67,
+      235.81,
+      265.94,
+      296.12,
+      326.24,
+      356.39,
+      386.53,
+      416.62,
+      446.7,
+      476.79,
+      506.82,
+      536.89,
+      566.95,
+      597.06,
+      627.16,
+      657.24,
+      687.32,
+      717.4,
+      747.52,
+      754.61,
+      784.7,
+      803.03,
+      833.12,
+      844.6,
+      874.66,
+      886.22,
+      916.29,
+      928,
+      958.05,
+      989.09,
+      1018.19
+    ],
+    "css": "matrix(1, 0, 0, 1, 196.947, 0)",
+    "mediaErrors": [],
+    "mediaStarts": 1,
+    "playResolved": true,
+    "audioTime": 2.062350712,
+    "audioPaused": false,
+    "audioDuration": 4,
+    "contextTime": 2.1043083900226756,
+    "contextState": "running"
+  },
+  "hidden_raw": [
+    {
+      "regions": {
+        "raf": "63192f8f",
+        "css": "63192f8f"
+      },
+      "frame_crc32": "1137abc7"
+    },
+    {
+      "regions": {
+        "raf": "63192f8f",
+        "css": "63192f8f"
+      },
+      "frame_crc32": "1137abc7"
+    },
+    {
+      "regions": {
+        "raf": "63192f8f",
+        "css": "63192f8f"
+      },
+      "frame_crc32": "1137abc7"
+    }
+  ],
+  "hidden_png": {
+    "width": 320,
+    "height": 160,
+    "bytes": 1438,
+    "live": true,
+    "sha256": "96a96a50e5b0a3ae35a30e1686e2646347fa57302226fec511361f12127ec5f4"
+  },
+  "resumed_callbacks": 13,
+  "resumed_seconds": 0.2510613850026857,
+  "resumed": {
+    "initialVisibility": "visible",
+    "initialHidden": false,
+    "rafCount": 51,
+    "timerCount": 66,
+    "visibility": "visible",
+    "hidden": false,
+    "visibilityEvents": [
+      {
+        "state": "hidden",
+        "hidden": true,
+        "at": 1045.18
+      },
+      {
+        "state": "visible",
+        "hidden": false,
+        "at": 3052.04
+      }
+    ],
+    "hiddenTimerTimes": [
+      1000.1599999999999,
+      2000.26
+    ],
+    "frameTimes": [
+      16.54,
+      46.6,
+      76.7,
+      85.25,
+      115.38,
+      145.53,
+      175.58,
+      205.67,
+      235.81,
+      265.94,
+      296.12,
+      326.24,
+      356.39,
+      386.53,
+      416.62,
+      446.7,
+      476.79,
+      506.82,
+      536.89,
+      566.95,
+      597.06,
+      627.16,
+      657.24,
+      687.32,
+      717.4,
+      747.52,
+      754.61,
+      784.7,
+      803.03,
+      833.12,
+      844.6,
+      874.66,
+      886.22,
+      916.29,
+      928,
+      958.05,
+      989.09,
+      1018.19,
+      3052.07,
+      3053.38,
+      3083.43,
+      3095.25,
+      3125.34,
+      3136.46,
+      3166.53,
+      3178.05,
+      3208.2,
+      3219.6,
+      3249.71,
+      3261.17,
+      3291.25
+    ],
+    "css": "matrix(1, 0, 0, 1, 142.33, 0)",
+    "mediaErrors": [],
+    "mediaStarts": 1,
+    "playResolved": true,
+    "audioTime": 2.305380171,
+    "audioPaused": false,
+    "audioDuration": 4,
+    "contextTime": 2.353922902494331,
+    "contextState": "running"
+  },
+  "media_started": {
+    "initialVisibility": "visible",
+    "initialHidden": false,
+    "rafCount": 38,
+    "timerCount": 51,
+    "visibility": "visible",
+    "hidden": false,
+    "visibilityEvents": [],
+    "hiddenTimerTimes": [],
+    "frameTimes": [
+      16.54,
+      46.6,
+      76.7,
+      85.25,
+      115.38,
+      145.53,
+      175.58,
+      205.67,
+      235.81,
+      265.94,
+      296.12,
+      326.24,
+      356.39,
+      386.53,
+      416.62,
+      446.7,
+      476.79,
+      506.82,
+      536.89,
+      566.95,
+      597.06,
+      627.16,
+      657.24,
+      687.32,
+      717.4,
+      747.52,
+      754.61,
+      784.7,
+      803.03,
+      833.12,
+      844.6,
+      874.66,
+      886.22,
+      916.29,
+      928,
+      958.05,
+      989.09,
+      1018.19
+    ],
+    "css": "matrix(1, 0, 0, 1, 196.947, 0)",
+    "mediaErrors": [],
+    "mediaStarts": 1,
+    "playResolved": true,
+    "audioTime": 0.050785092,
+    "audioPaused": false,
+    "audioDuration": 4,
+    "contextTime": 0.09578231292517007,
+    "contextState": "running"
+  },
+  "hidden_media": {
+    "initialVisibility": "visible",
+    "initialHidden": false,
+    "rafCount": 38,
+    "timerCount": 53,
+    "visibility": "hidden",
+    "hidden": true,
+    "visibilityEvents": [
+      {
+        "state": "hidden",
+        "hidden": true,
+        "at": 1045.18
+      }
+    ],
+    "hiddenTimerTimes": [
+      1000.1599999999999
+    ],
+    "frameTimes": [
+      16.54,
+      46.6,
+      76.7,
+      85.25,
+      115.38,
+      145.53,
+      175.58,
+      205.67,
+      235.81,
+      265.94,
+      296.12,
+      326.24,
+      356.39,
+      386.53,
+      416.62,
+      446.7,
+      476.79,
+      506.82,
+      536.89,
+      566.95,
+      597.06,
+      627.16,
+      657.24,
+      687.32,
+      717.4,
+      747.52,
+      754.61,
+      784.7,
+      803.03,
+      833.12,
+      844.6,
+      874.66,
+      886.22,
+      916.29,
+      928,
+      958.05,
+      989.09,
+      1018.19
+    ],
+    "css": "matrix(1, 0, 0, 1, 196.947, 0)",
+    "mediaErrors": [],
+    "mediaStarts": 1,
+    "playResolved": true,
+    "audioTime": 1.456609097,
+    "audioPaused": false,
+    "audioDuration": 4,
+    "contextTime": 1.5034920634920634,
+    "contextState": "running"
+  },
+  "initial_hidden": {
+    "samples": 20,
+    "inline_hidden": 20,
+    "inline_visible": 0,
+    "creation_atomic_guaranteed": false,
+    "observations": [
+      {
+        "initialVisibility": "hidden",
+        "initialHidden": true,
+        "rafCount": 0,
+        "visibility": "hidden",
+        "hidden": true
+      },
+      {
+        "initialVisibility": "hidden",
+        "initialHidden": true,
+        "rafCount": 0,
+        "visibility": "hidden",
+        "hidden": true
+      },
+      {
+        "initialVisibility": "hidden",
+        "initialHidden": true,
+        "rafCount": 0,
+        "visibility": "hidden",
+        "hidden": true
+      },
+      {
+        "initialVisibility": "hidden",
+        "initialHidden": true,
+        "rafCount": 0,
+        "visibility": "hidden",
+        "hidden": true
+      },
+      {
+        "initialVisibility": "hidden",
+        "initialHidden": true,
+        "rafCount": 0,
+        "visibility": "hidden",
+        "hidden": true
+      },
+      {
+        "initialVisibility": "hidden",
+        "initialHidden": true,
+        "rafCount": 0,
+        "visibility": "hidden",
+        "hidden": true
+      },
+      {
+        "initialVisibility": "hidden",
+        "initialHidden": true,
+        "rafCount": 0,
+        "visibility": "hidden",
+        "hidden": true
+      },
+      {
+        "initialVisibility": "hidden",
+        "initialHidden": true,
+        "rafCount": 0,
+        "visibility": "hidden",
+        "hidden": true
+      },
+      {
+        "initialVisibility": "hidden",
+        "initialHidden": true,
+        "rafCount": 0,
+        "visibility": "hidden",
+        "hidden": true
+      },
+      {
+        "initialVisibility": "hidden",
+        "initialHidden": true,
+        "rafCount": 0,
+        "visibility": "hidden",
+        "hidden": true
+      },
+      {
+        "initialVisibility": "hidden",
+        "initialHidden": true,
+        "rafCount": 0,
+        "visibility": "hidden",
+        "hidden": true
+      },
+      {
+        "initialVisibility": "hidden",
+        "initialHidden": true,
+        "rafCount": 0,
+        "visibility": "hidden",
+        "hidden": true
+      },
+      {
+        "initialVisibility": "hidden",
+        "initialHidden": true,
+        "rafCount": 0,
+        "visibility": "hidden",
+        "hidden": true
+      },
+      {
+        "initialVisibility": "hidden",
+        "initialHidden": true,
+        "rafCount": 0,
+        "visibility": "hidden",
+        "hidden": true
+      },
+      {
+        "initialVisibility": "hidden",
+        "initialHidden": true,
+        "rafCount": 0,
+        "visibility": "hidden",
+        "hidden": true
+      },
+      {
+        "initialVisibility": "hidden",
+        "initialHidden": true,
+        "rafCount": 0,
+        "visibility": "hidden",
+        "hidden": true
+      },
+      {
+        "initialVisibility": "hidden",
+        "initialHidden": true,
+        "rafCount": 0,
+        "visibility": "hidden",
+        "hidden": true
+      },
+      {
+        "initialVisibility": "hidden",
+        "initialHidden": true,
+        "rafCount": 0,
+        "visibility": "hidden",
+        "hidden": true
+      },
+      {
+        "initialVisibility": "hidden",
+        "initialHidden": true,
+        "rafCount": 0,
+        "visibility": "hidden",
+        "hidden": true
+      },
+      {
+        "initialVisibility": "hidden",
+        "initialHidden": true,
+        "rafCount": 0,
+        "visibility": "hidden",
+        "hidden": true
+      }
+    ]
+  },
+  "stable_hidden_png": {
+    "width": 320,
+    "height": 160,
+    "bytes": 1438,
+    "live": false,
+    "sha256": "96a96a50e5b0a3ae35a30e1686e2646347fa57302226fec511361f12127ec5f4"
+  },
+  "result": "PASS"
+}

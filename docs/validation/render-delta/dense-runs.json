@@ -1,0 +1,150 @@
+{
+  "order": "ABBA",
+  "own_builds_running": false,
+  "runs": [
+    {
+      "name": "cards-4k-0-before",
+      "command": [
+        "python3",
+        "-B",
+        "engines/genez-servo/tests/render_bench.py",
+        "/tmp/genez-render-baseline/genez-servo",
+        "--width",
+        "3840",
+        "--height",
+        "2160",
+        "--samples",
+        "16",
+        "--fixture",
+        "cards",
+        "--transport",
+        "raw",
+        "--renderer",
+        "software",
+        "--build-profile",
+        "browser",
+        "--output",
+        "docs/validation/render-delta/cards-4k-0-before.json"
+      ],
+      "load_before": [
+        0.4931640625,
+        2.53369140625,
+        3.6455078125
+      ],
+      "load_after": [
+        1.8955078125,
+        2.79052734375,
+        3.72265625
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "cards-4k-1-after",
+      "command": [
+        "python3",
+        "-B",
+        "engines/genez-servo/tests/render_bench.py",
+        ".tooling/servo-target/browser/genez-servo",
+        "--width",
+        "3840",
+        "--height",
+        "2160",
+        "--samples",
+        "16",
+        "--fixture",
+        "cards",
+        "--transport",
+        "delta",
+        "--renderer",
+        "software",
+        "--build-profile",
+        "browser",
+        "--output",
+        "docs/validation/render-delta/cards-4k-1-after.json"
+      ],
+      "load_before": [
+        1.8955078125,
+        2.79052734375,
+        3.72265625
+      ],
+      "load_after": [
+        1.8955078125,
+        2.79052734375,
+        3.72265625
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "cards-4k-2-after",
+      "command": [
+        "python3",
+        "-B",
+        "engines/genez-servo/tests/render_bench.py",
+        ".tooling/servo-target/browser/genez-servo",
+        "--width",
+        "3840",
+        "--height",
+        "2160",
+        "--samples",
+        "16",
+        "--fixture",
+        "cards",
+        "--transport",
+        "delta",
+        "--renderer",
+        "software",
+        "--build-profile",
+        "browser",
+        "--output",
+        "docs/validation/render-delta/cards-4k-2-after.json"
+      ],
+      "load_before": [
+        1.8955078125,
+        2.79052734375,
+        3.72265625
+      ],
+      "load_after": [
+        1.904296875,
+        2.77734375,
+        3.71337890625
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "cards-4k-3-before",
+      "command": [
+        "python3",
+        "-B",
+        "engines/genez-servo/tests/render_bench.py",
+        "/tmp/genez-render-baseline/genez-servo",
+        "--width",
+        "3840",
+        "--height",
+        "2160",
+        "--samples",
+        "16",
+        "--fixture",
+        "cards",
+        "--transport",
+        "raw",
+        "--renderer",
+        "software",
+        "--build-profile",
+        "browser",
+        "--output",
+        "docs/validation/render-delta/cards-4k-3-before.json"
+      ],
+      "load_before": [
+        1.904296875,
+        2.77734375,
+        3.71337890625
+      ],
+      "load_after": [
+        1.83154296875,
+        2.74755859375,
+        3.69873046875
+      ],
+      "exit_code": 0
+    }
+  ]
+}

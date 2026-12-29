@@ -1,0 +1,145 @@
+{
+  "benchmark": "genez-host-render-pipeline-v3",
+  "cases": [
+    {
+      "changed_frames": 239,
+      "changed_frames_per_second": 59.74740620079146,
+      "click_to_marker_texture_ms": {
+        "max": 39.130762,
+        "p50": 25.305727,
+        "p95": 39.130762,
+        "p99": 39.130762,
+        "samples": 12
+      },
+      "clicks_sent": 12,
+      "clicks_validated_in_texture": 12,
+      "egui_cpu_ms": {
+        "max": 0.390327,
+        "p50": 0.190521,
+        "p95": 0.319602,
+        "p99": 0.36967,
+        "samples": 490
+      },
+      "physical_gpu_upload_measured": false,
+      "received_damage_frames": 239,
+      "received_frames": 239,
+      "render_trace": null,
+      "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+      "seconds": 4.000173651,
+      "texture_change_gap_ms": {
+        "max": 31.697769,
+        "p50": 16.691571,
+        "p95": 17.818131,
+        "p99": 20.678998,
+        "samples": 238
+      },
+      "texture_delta_bytes": 18664400,
+      "texture_deltas": 692,
+      "texture_update_bytes_per_changed_frame": 78093,
+      "texture_update_bytes_per_second": 4665897.440560888,
+      "tile_base_bytes_copied": 133922816,
+      "verified_damage_frames": 239,
+      "viewport": [
+        960,
+        640
+      ]
+    },
+    {
+      "changed_frames": 240,
+      "changed_frames_per_second": 59.954064484804135,
+      "click_to_marker_texture_ms": {
+        "max": 38.197916,
+        "p50": 25.273401,
+        "p95": 38.197916,
+        "p99": 38.197916,
+        "samples": 12
+      },
+      "clicks_sent": 12,
+      "clicks_validated_in_texture": 12,
+      "egui_cpu_ms": {
+        "max": 0.742225,
+        "p50": 0.187693,
+        "p95": 0.32576499999999997,
+        "p99": 0.452911,
+        "samples": 492
+      },
+      "physical_gpu_upload_measured": false,
+      "received_damage_frames": 240,
+      "received_frames": 240,
+      "render_trace": null,
+      "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+      "seconds": 4.003064714,
+      "texture_change_gap_ms": {
+        "max": 33.272735,
+        "p50": 16.664222,
+        "p95": 19.136799999999997,
+        "p99": 32.862167,
+        "samples": 239
+      },
+      "texture_delta_bytes": 18618528,
+      "texture_deltas": 690,
+      "texture_update_bytes_per_changed_frame": 77577,
+      "texture_update_bytes_per_second": 4651068.451350547,
+      "tile_base_bytes_copied": 144371712,
+      "verified_damage_frames": 240,
+      "viewport": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "changed_frames": 237,
+      "changed_frames_per_second": 59.23885336558561,
+      "click_to_marker_texture_ms": {
+        "max": 91.609392,
+        "p50": 40.577498,
+        "p95": 91.609392,
+        "p99": 91.609392,
+        "samples": 12
+      },
+      "clicks_sent": 12,
+      "clicks_validated_in_texture": 12,
+      "egui_cpu_ms": {
+        "max": 0.648218,
+        "p50": 0.128549,
+        "p95": 0.335466,
+        "p99": 0.396373,
+        "samples": 594
+      },
+      "physical_gpu_upload_measured": false,
+      "received_damage_frames": 236,
+      "received_frames": 237,
+      "render_trace": null,
+      "renderer": "llvmpipe (LLVM 22.1.2, 256 bits)",
+      "seconds": 4.000752657,
+      "texture_change_gap_ms": {
+        "max": 25.408610000000003,
+        "p50": 16.544426,
+        "p95": 19.323887000000003,
+        "p99": 20.95156,
+        "samples": 236
+      },
+      "texture_delta_bytes": 51733008,
+      "texture_deltas": 684,
+      "texture_update_bytes_per_changed_frame": 218282,
+      "texture_update_bytes_per_second": 12930818.882163154,
+      "tile_base_bytes_copied": 133554176,
+      "verified_damage_frames": 236,
+      "viewport": [
+        3840,
+        2160
+      ]
+    }
+  ],
+  "debug_assertions": true,
+  "fixture": "<!doctype html><meta charset=utf-8><title>Host pipeline</title>\n<style>body{margin:0;background:#101820}#marker{position:fixed;left:4px;top:4px;width:8px;height:8px;background:rgb(0,0,0)}\nbutton{position:fixed;left:16px;top:24px;width:128px;height:40px}\n.box{position:fixed;width:120px;height:60px;background:#45d0ba;animation:slide 2s linear infinite alternate}\n#a{left:32px;top:100px}#b{right:32px;bottom:32px;background:#c570e4}\n@keyframes slide{from{transform:translateX(0)}to{transform:translateX(180px)}}\ncanvas{position:fixed;left:32px;top:240px}</style>\n<div id=marker></div><button id=hit>Native click</button><div id=a class=box></div><div id=b class=box></div>\n<canvas width=640 height=80></canvas><script>\nlet count=0;hit.onclick=()=>{count++;marker.style.backgroundColor=`rgb(${count},0,0)`};\nconst c=document.querySelector('canvas').getContext('2d',{alpha:false});\nfunction tick(t){c.fillStyle='#152034';c.fillRect(0,0,640,80);c.fillStyle='#3dff87';c.fillRect((t/4)%480,8,160,64);requestAnimationFrame(tick)}\nrequestAnimationFrame(tick);\n</script>",
+  "measurement": "real Servo + binary pipe + actor + native input + egui CPU draw/tessellation + validated texture delta pixels; excludes GPU upload, window, physical display and Internet",
+  "context": {
+    "local_date": "2026-12-15",
+    "sandbox": true,
+    "renderer_requested": "software",
+    "seconds_per_case": 4,
+    "target_clicks": 12,
+    "comparison": false
+  }
+}

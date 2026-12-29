@@ -1,0 +1,136 @@
+name: Rust
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      native:
+        description: Native tests on a provisioned, isolated runner
+        type: choice
+        default: none
+        options: [none, software, gpu]
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y python3-pil desktop-file-utils ffmpeg
+      - run: /usr/bin/python3 -B -m unittest discover -s scripts
+      - run: python3 -B scripts/verify-design-system.py
+      - run: desktop-file-validate packaging/linux/genez-explorer.desktop
+      - run: python3 -B engines/genez-servo/media-backend/native-mse/verify-source.py
+      - run: rustc --version
+      - run: cargo fmt --manifest-path engines/genez-servo/Cargo.toml --all --check
+      - run: cargo test --manifest-path engines/genez-servo/Cargo.toml --no-default-features --locked
+      - run: cargo fmt --manifest-path gen-cypher/Cargo.toml --all --check
+      - run: cargo test --manifest-path gen-cypher/Cargo.toml --workspace --locked
+      - run: cargo clippy --manifest-path gen-cypher/Cargo.toml --workspace --all-targets --locked -- -D warnings
+
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Linux UI libraries
+        run: sudo apt-get update && sudo apt-get install -y libx11-dev libxi-dev libxrandr-dev libxcursor-dev libxkbcommon-dev libwayland-dev libgl-dev
+      - run: rustc --version
+      - run: cargo fmt --all --check
+      - run: cargo test --workspace --locked
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo clippy --workspace --all-targets --locked --features production -- -D warnings
+      - run: cargo run --locked -p genez-cli -- --demo
+      - run: cargo run --locked -p genez-cli -- --render-svg /tmp/genez-demo.svg --demo
+      - run: cargo run --locked -p genez-desktop -- --internal --smoke-test
+
+  source:
+    needs: [contracts, validate]
+    if: startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check tagged sources and assemble archives
+        run: |
+          python3 -B scripts/check_public.py --history
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["workspace"]["package"]["version"])')
+          test "$GITHUB_REF_NAME" = "v$version"
+          mkdir dist
+          git archive --prefix="genez-explorer-$version/" --format=tar.gz -o "dist/genez-explorer-$version.tar.gz" HEAD
+          git archive --prefix="genez-explorer-$version/" --format=zip -o "dist/genez-explorer-$version.zip" HEAD
+          python3 -B -c 'import sys; sys.path.insert(0, "scripts"); from browser_release import sbom, canonical; print(canonical(sbom()), end="")' > dist/sbom.cdx.json
+          cd dist
+          sha256sum *.tar.gz *.zip sbom.cdx.json > SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: genez-explorer-source
+          path: dist/
+          if-no-files-found: error
+
+  native:
+    if: github.event_name == 'workflow_dispatch' && inputs.native != 'none' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, x64, genez-native]
+    timeout-minutes: 90
+    env:
+      GENEZ_TOOLING: ${{ vars.GENEZ_TOOLING }}
+      GENEZ_AUDIO_SINK: fakesink
+      GENEZ_SERVO_RENDERER: software
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Prepare the locked engine
+        run: |
+          test -n "$GENEZ_TOOLING"
+          export CARGO_HOME="$GENEZ_TOOLING/cargo-home"
+          echo "CARGO_HOME=$CARGO_HOME" >> "$GITHUB_ENV"
+          echo "$GENEZ_TOOLING/rust/bin" >> "$GITHUB_PATH"
+          python3 -B engines/genez-servo/vendor_patch.py --check
+          python3 -B engines/genez-servo/vendor_patch.py --check --host
+          export GENEZ_MSE_LIBRARY_DIR="$GENEZ_TOOLING/servo-sysroot/usr/lib/x86_64-linux-gnu"
+          sh engines/genez-servo/media-backend/native-mse/build-local.sh --offline
+          python3 -B scripts/prepare_browser.py --check-archive
+          sh engines/genez-servo/dev-local.sh test-runtime --profile browser --workspace -- --test-threads=1
+          sh engines/genez-servo/dev-local.sh build --bin genez-servo --profile browser
+          echo "GENEZ_SERVO_EXECUTABLE=$GENEZ_TOOLING/servo-target/browser/genez-servo" >> "$GITHUB_ENV"
+          echo "GENEZ_SERVO_LIBRARY_PATH=$GENEZ_MSE_LIBRARY_DIR" >> "$GITHUB_ENV"
+      - name: Verify isolation, local transfers and real Servo tabs
+        env:
+          GENEZ_SANDBOX: '1'
+        run: |
+          sh scripts/dev-local.sh test --locked --offline -p genez-sandbox -- --ignored native_policy
+          sh scripts/dev-local.sh test --locked --offline -p genez-infrastructure --lib -- --include-ignored download_
+          sh scripts/dev-local.sh test --locked --offline -p genez-cli --test worker -- process_pool_keeps process_pool_preserves
+          sh scripts/dev-local.sh test --locked --offline -p genez-cli --test servo_browser -- --ignored --test-threads=1
+          sh scripts/dev-local.sh run --locked --offline -p genez-desktop -- --servo --smoke-test
+          LD_LIBRARY_PATH="$GENEZ_SERVO_LIBRARY_PATH" python3 -B engines/genez-servo/tests/websocket_smoke.py "$GENEZ_SERVO_EXECUTABLE"
+      - name: Record software textures and input latency
+        env:
+          GENEZ_SANDBOX: '1'
+          GENEZ_PIPELINE_BENCH_4K: '1'
+          GENEZ_PIPELINE_BENCH_JSON: ${{ github.workspace }}/pipeline.json
+        run: sh scripts/dev-local.sh test --locked --offline --profile browser -p genez-desktop --bin genez -- --ignored --test-threads=1 render_pipeline_benchmark visible_static_page_survives
+      - name: Require actual hardware rendering on a GPU runner
+        if: inputs.native == 'gpu'
+        run: |
+          export LD_LIBRARY_PATH="$GENEZ_SERVO_LIBRARY_PATH"
+          python3 engines/genez-servo/tests/render_bench.py "$GENEZ_SERVO_EXECUTABLE" --renderer auto --build-profile browser --output hardware.json
+          python3 -c 'import json; data=json.load(open("hardware.json"))["fixtures"]; assert data and all(r["renderer_backend"] == "hardware" for r in data)'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: native-rendering
+          path: |
+            pipeline.json
+            hardware.json

@@ -1,0 +1,1342 @@
+{
+  "started_utc": "2026-10-18T19:44:00Z",
+  "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+  "seconds": 25.0,
+  "binary_sha256": "c299cedb3864702201ae2387053755eb09b34275131598b14ebb288ce2883bc2",
+  "scope": "Observe public YouTube playback through a fresh Standard native Servo worker.\n\nNo existing profile, cookies, headers, full page body or media URLs are read or\nsaved. Diagnostics contain only bounded structural state and pixel hashes.\nOne real pointer click may target a visible player control. No autoplay bypass,\nJavaScript API replacement, private media extraction or network proxy is used.\nPLAYED requires progressing time, intrinsic video dimensions, changing decoded\nvideo fingerprints and changing displayed pixels in a stable video rectangle.\n",
+  "fresh_temporary_storage": true,
+  "samples": [
+    {
+      "elapsed": 0.0,
+      "evaluation_unavailable": true
+    },
+    {
+      "elapsed": 0.501,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 1.003,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 1.505,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 2.006,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 2.507,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 3.009,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 3.51,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 4.011,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 4.513,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 5.014,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 5.515,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 6.017,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 6.518,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 7.019,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 7.52,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 8.022,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 8.523,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 9.024,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 9.526,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 10.027,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 10.528,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 11.029,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 11.53,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 12.031,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 12.533,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 13.034,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 13.535,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 14.037,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 14.538,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 15.039,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 15.54,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 16.042,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 16.543,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 17.044,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 17.545,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 18.047,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 18.548,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 19.049,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 19.551,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 20.052,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 20.553,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 21.054,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 21.556,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 22.057,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 22.558,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 23.059,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 23.56,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 24.062,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    },
+    {
+      "elapsed": 24.563,
+      "dom": {
+        "origin": "https://www.youtube.com",
+        "ready": "complete",
+        "youtubePage": false,
+        "errorDocument": true,
+        "documentErrorCategory": "CONNECT",
+        "consent": false,
+        "scriptCount": 0,
+        "player": null,
+        "playerErrorVisible": false,
+        "playability": null,
+        "click": null,
+        "shouldClick": true,
+        "videos": [],
+        "capabilities": {
+          "mediaSource": "function",
+          "sourceBuffer": "function",
+          "vp8": "maybe",
+          "vp9": "maybe",
+          "h264": "",
+          "opus": "maybe"
+        }
+      }
+    }
+  ],
+  "clicks": [],
+  "ready": {
+    "engine": "Servo",
+    "version": "0.7.0",
+    "native_network": true,
+    "native_navigation": true,
+    "raw_frames": true,
+    "media_source": true,
+    "renderer_backend": "software",
+    "audio_backend": "gstreamer-native"
+  },
+  "events": [
+    {
+      "event": "ready",
+      "engine": "Servo",
+      "version": "0.7.0",
+      "native_network": true,
+      "native_navigation": true,
+      "raw_frames": true,
+      "media_source": true,
+      "renderer_backend": "software",
+      "audio_backend": "gstreamer-native"
+    },
+    {
+      "event": "error",
+      "category": "JAVASCRIPT"
+    },
+    {
+      "event": "resource",
+      "allowed": true,
+      "kind": "Document"
+    },
+    {
+      "event": "navigation",
+      "origin": "https://www.youtube.com"
+    },
+    {
+      "event": "load",
+      "status": "HeadParsed"
+    },
+    {
+      "event": "load",
+      "status": "Complete"
+    }
+  ],
+  "error_categories": {
+    "JAVASCRIPT": 1
+  },
+  "stderr_categories": {},
+  "resource_origins": [
+    "https://www.youtube.com"
+  ],
+  "result": "CONNECTION_FAILED",
+  "reason": "Native connection failed before a YouTube document was established; cause not attributed"
+}

@@ -1,0 +1,335 @@
+{
+  "result": "PASS",
+  "binary_sha256": "c299cedb3864702201ae2387053755eb09b34275131598b14ebb288ce2883bc2",
+  "selected_audio_sink": "fakesink",
+  "scope": "Validate native MSE state, event order, object URLs and CSP without media bytes.\n\nEach case uses a fresh real Servo worker and the native JavaScript interfaces.\nNo network, decoder fixture or physical audio device is required. Object URL\nresolution currently belongs to its creator GlobalScope; attachment from\nanother document is outside this implementation's scope.\n",
+  "cases": [
+    {
+      "case": "empty-append",
+      "result": "PASS",
+      "fixture_sha256": "6c7363444d15f6fa7c94d31bab2b3f590fb637edc776830dc2a47f2232a4ad80",
+      "state": {
+        "done": true,
+        "failure": null,
+        "result": {
+          "identity": true,
+          "appended": {
+            "synchronouslyUpdating": true,
+            "events": [
+              [
+                "updatestart",
+                true
+              ],
+              [
+                "update",
+                false
+              ],
+              [
+                "updateend",
+                false
+              ]
+            ]
+          },
+          "state": {
+            "source": "open",
+            "count": 1,
+            "active": 0,
+            "ready": 0,
+            "network": 1,
+            "error": null
+          }
+        },
+        "events": [
+          "sourceopen"
+        ],
+        "violations": []
+      }
+    },
+    {
+      "case": "detached-arraybuffer",
+      "result": "PASS",
+      "fixture_sha256": "e4797eddb5e9228af8824396ae1bf2d10ba5815d86ec726cedaaea99c8edd190",
+      "state": {
+        "done": true,
+        "failure": null,
+        "result": {
+          "detached": true,
+          "viewAppend": {
+            "synchronouslyUpdating": true,
+            "events": [
+              [
+                "updatestart",
+                true
+              ],
+              [
+                "update",
+                false
+              ],
+              [
+                "updateend",
+                false
+              ],
+              [
+                "updatestart",
+                true
+              ],
+              [
+                "update",
+                false
+              ],
+              [
+                "updateend",
+                false
+              ]
+            ]
+          },
+          "bufferAppend": {
+            "synchronouslyUpdating": true,
+            "events": [
+              [
+                "updatestart",
+                true
+              ],
+              [
+                "update",
+                false
+              ],
+              [
+                "updateend",
+                false
+              ]
+            ]
+          },
+          "state": {
+            "source": "open",
+            "count": 1,
+            "active": 0,
+            "ready": 0,
+            "network": 1,
+            "error": null
+          }
+        },
+        "events": [
+          "sourceopen"
+        ],
+        "violations": []
+      }
+    },
+    {
+      "case": "append-quota",
+      "result": "PASS",
+      "fixture_sha256": "51774fd415c514396e21a2aa1b3345f9b7f3e0045b641b59f62bbddc6730d09d",
+      "state": {
+        "done": true,
+        "failure": null,
+        "result": {
+          "bytes": 8388609,
+          "exception": "QuotaExceededError",
+          "rejectedEvents": [],
+          "recovery": {
+            "synchronouslyUpdating": true,
+            "events": [
+              [
+                "updatestart",
+                true
+              ],
+              [
+                "update",
+                false
+              ],
+              [
+                "updateend",
+                false
+              ]
+            ]
+          },
+          "state": {
+            "source": "open",
+            "count": 1,
+            "active": 0,
+            "ready": 0,
+            "network": 1,
+            "error": null
+          }
+        },
+        "events": [
+          "sourceopen"
+        ],
+        "violations": []
+      }
+    },
+    {
+      "case": "blob-url-compatibility",
+      "result": "PASS",
+      "fixture_sha256": "2380ca1cdc236809300fb89d8993baf1e3244b84dc3cebf01db865ba4c4ed6a4",
+      "state": {
+        "done": true,
+        "failure": null,
+        "result": {
+          "status": 200,
+          "text": "Genez: \u00e9t\u00e9 \ud83e\udd8a\n",
+          "rejectedAfterRevoke": true,
+          "exception": "TypeError"
+        },
+        "events": [],
+        "violations": []
+      }
+    },
+    {
+      "case": "url-revoked-before-attach",
+      "result": "PASS",
+      "fixture_sha256": "306a6be4cb5f3fa76847d638faa278f88943ad2430f5e3ced8c1088199b627b1",
+      "state": {
+        "done": true,
+        "failure": null,
+        "result": {
+          "opens": 0,
+          "state": {
+            "source": "closed",
+            "count": 0,
+            "active": 0,
+            "ready": 0,
+            "network": 3,
+            "error": 4
+          }
+        },
+        "events": [],
+        "violations": []
+      }
+    },
+    {
+      "case": "url-revoked-after-attach",
+      "result": "PASS",
+      "fixture_sha256": "cce29a6ac2bc3d8b59f9b8d56520b70c1e8da4d3b49abc7299698d2f2b5f24ad",
+      "state": {
+        "done": true,
+        "failure": null,
+        "result": {
+          "appended": {
+            "synchronouslyUpdating": true,
+            "events": [
+              [
+                "updatestart",
+                true
+              ],
+              [
+                "update",
+                false
+              ],
+              [
+                "updateend",
+                false
+              ]
+            ]
+          },
+          "lateAttachmentError": 4,
+          "state": {
+            "source": "open",
+            "count": 1,
+            "active": 0,
+            "ready": 0,
+            "network": 1,
+            "error": null
+          }
+        },
+        "events": [
+          "sourceopen"
+        ],
+        "violations": []
+      }
+    },
+    {
+      "case": "detach",
+      "result": "PASS",
+      "fixture_sha256": "c9c6e75ad4e3f0d420c6212f633585caf6fc99ac5612ab5764e443d17770195d",
+      "state": {
+        "done": true,
+        "failure": null,
+        "result": {
+          "exception": "InvalidStateError",
+          "state": {
+            "source": "closed",
+            "count": 0,
+            "active": 0,
+            "ready": 0,
+            "network": 0,
+            "error": null
+          }
+        },
+        "events": [
+          "sourceopen",
+          "sourceclose"
+        ],
+        "violations": []
+      }
+    },
+    {
+      "case": "csp-media-denied",
+      "result": "PASS",
+      "fixture_sha256": "9658ab01c2589ee200de473eea9479fb244f66d3a8c335360c79e7d4cff2242f",
+      "state": {
+        "done": true,
+        "failure": null,
+        "result": {
+          "opens": 0,
+          "state": {
+            "source": "closed",
+            "count": 0,
+            "active": 0,
+            "ready": 0,
+            "network": 3,
+            "error": 4
+          }
+        },
+        "events": [],
+        "violations": [
+          {
+            "directive": "media-src",
+            "blocked": "blob",
+            "disposition": "enforce"
+          }
+        ]
+      }
+    },
+    {
+      "case": "csp-blob-allowed",
+      "result": "PASS",
+      "fixture_sha256": "b8846e6bd6c4f783f492358aadd3374be4357efa5e8bf2e6682bdbf35cb6c53a",
+      "state": {
+        "done": true,
+        "failure": null,
+        "result": {
+          "appended": {
+            "synchronouslyUpdating": true,
+            "events": [
+              [
+                "updatestart",
+                true
+              ],
+              [
+                "update",
+                false
+              ],
+              [
+                "updateend",
+                false
+              ]
+            ]
+          },
+          "state": {
+            "source": "open",
+            "count": 1,
+            "active": 0,
+            "ready": 0,
+            "network": 1,
+            "error": null
+          }
+        },
+        "events": [
+          "sourceopen"
+        ],
+        "violations": []
+      }
+    }
+  ]
+}

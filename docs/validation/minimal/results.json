@@ -1,0 +1,123 @@
+{
+  "date_utc": "2026-10-17T23:54:11.065490+00:00",
+  "scope": "GENEZ Minimal Desktop UI; existing Servo binary reused",
+  "dependencies_added": [],
+  "geometry_points": {
+    "tabs": 42,
+    "toolbar": 53,
+    "rail": 56,
+    "drawer": 260,
+    "popover": 352
+  },
+  "desktop_tests": {
+    "passed": 38,
+    "failed": 0,
+    "ignored": 1,
+    "ignored_reason": "Explicit CPU presentation microbenchmark; outside functional validation",
+    "minimal_tests": 8
+  },
+  "verification": {
+    "desktop_build": {
+      "profile": "browser",
+      "offline": true,
+      "locked": true,
+      "success": true,
+      "elapsed": "4.22s"
+    },
+    "desktop_clippy": {
+      "all_targets": true,
+      "no_deps": true,
+      "deny_warnings": true,
+      "success": true,
+      "elapsed": "49.22s"
+    },
+    "rustfmt": "9 desktop Rust source files parsed and formatted directly",
+    "diff_check": "passed",
+    "internal_smoke": "Interface native vérifiée : 5 vues rendues, 32654 sommets tessellés, 240 commandes HTML/CSS peintes.",
+    "servo_smoke": "Interface Servo vérifiée : 5 vues, 35312 sommets tessellés, 2 images réelles présentées, 1264×765 pixels, deux clics DOM : compteur=2."
+  },
+  "viewport_sizes": [
+    [
+      1024,
+      768
+    ],
+    [
+      1366,
+      768
+    ],
+    [
+      1519,
+      902
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "native_scale_factors": [
+    1,
+    1.25,
+    2
+  ],
+  "short_window": [
+    1024,
+    620
+  ],
+  "tab_limit_tested": 24,
+  "captures": {
+    "captures": [
+      "minimal-navigation-1024x768.png",
+      "minimal-drawer-1024x768.png",
+      "minimal-security-1024x768.png",
+      "minimal-home-1024x768.png",
+      "minimal-navigation-1366x768.png",
+      "minimal-drawer-1366x768.png",
+      "minimal-security-1366x768.png",
+      "minimal-home-1366x768.png",
+      "minimal-navigation-1519x902.png",
+      "minimal-drawer-1519x902.png",
+      "minimal-security-1519x902.png",
+      "minimal-home-1519x902.png",
+      "minimal-navigation-1920x1080.png",
+      "minimal-drawer-1920x1080.png",
+      "minimal-security-1920x1080.png",
+      "minimal-home-1920x1080.png"
+    ],
+    "limits": "External Servo pixels; no Internet or interactive desktop validation",
+    "page_frame_source": "/tmp/genez-minimal-frames",
+    "page_pixels_resized_or_restyled": false,
+    "renderer": "real egui shell and CPU mesh export",
+    "uniform_test_fixtures_exported_as_sites": false,
+    "visible_site_pixels_compared": 12272403,
+    "visible_site_pixels_identical": true
+  },
+  "preserved_servo_source": "servo-source.json",
+  "capture_hashes": "artifacts.json",
+  "binaries": {
+    "installed_desktop": {
+      "path": "target/debug/genez",
+      "sha256": "661caf3c543a96c95f99bd3281a7c1a2a0b62d77d083e55c7230f2ea72ef204d"
+    },
+    "browser_desktop": {
+      "path": "target/browser/genez",
+      "sha256": "c9b9925b5ef0f92203b2ccb2b2bba1ecd660b18d98873b32ccf8bfa7c8dc415c"
+    },
+    "servo": {
+      "path": ".tooling/servo-target/debug/genez-servo",
+      "sha256": "f19309001b2d5b81e846ce61bf3d37b7bb8ccaf8f724f9ac31aa7cac7e204f39",
+      "rebuilt": false
+    }
+  },
+  "logs": {
+    "desktop-tests": ".tooling/validation/minimal-desktop-tests.log",
+    "desktop-build": ".tooling/validation/minimal-desktop-build.log",
+    "desktop-clippy": ".tooling/validation/minimal-desktop-clippy.log",
+    "internal-smoke": ".tooling/validation/minimal-internal-smoke.log",
+    "servo-smoke": ".tooling/validation/minimal-servo-smoke.log"
+  },
+  "limits": [
+    "Captures are native egui mesh exports using unchanged local Servo pixels, not interactive desktop screenshots",
+    "No full Internet navigation, Windows session, physical GPU or before/after navigation latency measurement",
+    "TLS/certificate details, favicons, per-origin permissions and wallet provider remain unavailable; no simulated states"
+  ]
+}

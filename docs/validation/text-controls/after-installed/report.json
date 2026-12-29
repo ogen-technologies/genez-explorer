@@ -1,0 +1,1037 @@
+{
+  "result": "PASS",
+  "binary_sha256": "0b8775527e8e6803bc7effcd88926132c75fb6eefa1772d58c544c866b841c8a",
+  "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+  "fixture_sha256": "c6b5c37235f743844e56bc0d03c5de8d6587040db9379f02a576f44303f370d8",
+  "script_sha256": "907134ed087acccacb43c560e0f385f7602fcace8855759fe44cd8586a5b9676",
+  "scope": "Render editable text controls through the real worker, without page patches.\n\nThe fixture pairs constrained native controls with a normal CSS text reference.\nThe same real text command types each control; raster glyph bounds detect a\ncontrol whose internal editor clips a valid CSS line box. No HTTP is required.\n",
+  "cases": [
+    {
+      "case": "textarea-tight",
+      "matched": true,
+      "actual": {
+        "pixels": 252,
+        "bounds": [
+          1,
+          5,
+          77,
+          19
+        ]
+      },
+      "reference": {
+        "pixels": 252,
+        "bounds": [
+          1,
+          5,
+          77,
+          19
+        ]
+      },
+      "dom": {
+        "control": {
+          "x": 20,
+          "y": 40,
+          "width": 270,
+          "height": 22
+        },
+        "reference": {
+          "x": 330,
+          "y": 40,
+          "width": 270,
+          "height": 22
+        },
+        "font": "16px / 22px \"Liberation Sans\", sans-serif",
+        "lineHeight": "22px",
+        "padding": "0px",
+        "boxSizing": "border-box",
+        "scrollTop": 0,
+        "scrollHeight": 22,
+        "clientHeight": 22,
+        "selectionStart": 11,
+        "selectionEnd": 11,
+        "value": "Salut gypqj"
+      }
+    },
+    {
+      "case": "textarea-normal",
+      "matched": true,
+      "actual": {
+        "pixels": 252,
+        "bounds": [
+          1,
+          6,
+          77,
+          20
+        ]
+      },
+      "reference": {
+        "pixels": 252,
+        "bounds": [
+          1,
+          6,
+          77,
+          20
+        ]
+      },
+      "dom": {
+        "control": {
+          "x": 20,
+          "y": 122,
+          "width": 270,
+          "height": 24
+        },
+        "reference": {
+          "x": 330,
+          "y": 122,
+          "width": 270,
+          "height": 24
+        },
+        "font": "16px / 24px \"Liberation Sans\", sans-serif",
+        "lineHeight": "24px",
+        "padding": "0px",
+        "boxSizing": "border-box",
+        "scrollTop": 0,
+        "scrollHeight": 24,
+        "clientHeight": 24,
+        "selectionStart": 11,
+        "selectionEnd": 11,
+        "value": "Salut gypqj"
+      }
+    },
+    {
+      "case": "textarea-flex",
+      "matched": true,
+      "actual": {
+        "pixels": 252,
+        "bounds": [
+          1,
+          5,
+          77,
+          19
+        ]
+      },
+      "reference": {
+        "pixels": 252,
+        "bounds": [
+          1,
+          5,
+          77,
+          19
+        ]
+      },
+      "dom": {
+        "control": {
+          "x": 20,
+          "y": 204,
+          "width": 270,
+          "height": 22
+        },
+        "reference": {
+          "x": 330,
+          "y": 204,
+          "width": 330,
+          "height": 22
+        },
+        "font": "16px / 22px \"Liberation Sans\", sans-serif",
+        "lineHeight": "22px",
+        "padding": "0px",
+        "boxSizing": "border-box",
+        "scrollTop": 0,
+        "scrollHeight": 22,
+        "clientHeight": 22,
+        "selectionStart": 11,
+        "selectionEnd": 11,
+        "value": "Salut gypqj"
+      }
+    },
+    {
+      "case": "textarea-padding",
+      "matched": true,
+      "actual": {
+        "pixels": 252,
+        "bounds": [
+          1,
+          13,
+          77,
+          27
+        ]
+      },
+      "reference": {
+        "pixels": 252,
+        "bounds": [
+          1,
+          13,
+          77,
+          27
+        ]
+      },
+      "dom": {
+        "control": {
+          "x": 20,
+          "y": 286,
+          "width": 270,
+          "height": 38
+        },
+        "reference": {
+          "x": 330,
+          "y": 286,
+          "width": 270,
+          "height": 38
+        },
+        "font": "16px / 22px \"Liberation Sans\", sans-serif",
+        "lineHeight": "22px",
+        "padding": "8px 0px",
+        "boxSizing": "border-box",
+        "scrollTop": 0,
+        "scrollHeight": 38,
+        "clientHeight": 38,
+        "selectionStart": 11,
+        "selectionEnd": 11,
+        "value": "Salut gypqj"
+      }
+    },
+    {
+      "case": "input-tight",
+      "matched": true,
+      "actual": {
+        "pixels": 252,
+        "bounds": [
+          1,
+          5,
+          77,
+          19
+        ]
+      },
+      "reference": {
+        "pixels": 252,
+        "bounds": [
+          1,
+          5,
+          77,
+          19
+        ]
+      },
+      "dom": {
+        "control": {
+          "x": 20,
+          "y": 368,
+          "width": 270,
+          "height": 22
+        },
+        "reference": {
+          "x": 330,
+          "y": 368,
+          "width": 270,
+          "height": 22
+        },
+        "font": "16px / 22px \"Liberation Sans\", sans-serif",
+        "lineHeight": "22px",
+        "padding": "0px",
+        "boxSizing": "border-box",
+        "scrollTop": 0,
+        "scrollHeight": 22,
+        "clientHeight": 22,
+        "selectionStart": 11,
+        "selectionEnd": 11,
+        "value": "Salut gypqj"
+      }
+    },
+    {
+      "case": "input-padding",
+      "matched": true,
+      "actual": {
+        "pixels": 252,
+        "bounds": [
+          1,
+          13,
+          77,
+          27
+        ]
+      },
+      "reference": {
+        "pixels": 252,
+        "bounds": [
+          1,
+          13,
+          77,
+          27
+        ]
+      },
+      "dom": {
+        "control": {
+          "x": 20,
+          "y": 450,
+          "width": 270,
+          "height": 38
+        },
+        "reference": {
+          "x": 330,
+          "y": 450,
+          "width": 270,
+          "height": 38
+        },
+        "font": "16px / 22px \"Liberation Sans\", sans-serif",
+        "lineHeight": "22px",
+        "padding": "8px 0px",
+        "boxSizing": "border-box",
+        "scrollTop": 0,
+        "scrollHeight": 38,
+        "clientHeight": 38,
+        "selectionStart": 11,
+        "selectionEnd": 11,
+        "value": "Salut gypqj"
+      }
+    },
+    {
+      "case": "textarea-small-line",
+      "matched": true,
+      "actual": {
+        "pixels": 245,
+        "bounds": [
+          1,
+          0,
+          77,
+          13
+        ]
+      },
+      "reference": {
+        "pixels": 245,
+        "bounds": [
+          1,
+          0,
+          77,
+          13
+        ]
+      },
+      "dom": {
+        "control": {
+          "x": 20,
+          "y": 532,
+          "width": 270,
+          "height": 22
+        },
+        "reference": {
+          "x": 330,
+          "y": 532,
+          "width": 270,
+          "height": 22
+        },
+        "font": "16px / 10px \"Liberation Sans\", sans-serif",
+        "lineHeight": "10px",
+        "padding": "0px",
+        "boxSizing": "border-box",
+        "scrollTop": 0,
+        "scrollHeight": 22,
+        "clientHeight": 22,
+        "selectionStart": 11,
+        "selectionEnd": 11,
+        "value": "Salut gypqj"
+      }
+    },
+    {
+      "case": "textarea-clipped-line",
+      "matched": true,
+      "actual": {
+        "pixels": 190,
+        "bounds": [
+          1,
+          0,
+          77,
+          9
+        ]
+      },
+      "reference": {
+        "pixels": 190,
+        "bounds": [
+          1,
+          0,
+          77,
+          9
+        ]
+      },
+      "dom": {
+        "control": {
+          "x": 20,
+          "y": 614,
+          "width": 270,
+          "height": 10
+        },
+        "reference": {
+          "x": 330,
+          "y": 614,
+          "width": 270,
+          "height": 10
+        },
+        "font": "16px / 10px \"Liberation Sans\", sans-serif",
+        "lineHeight": "10px",
+        "padding": "0px",
+        "boxSizing": "border-box",
+        "scrollTop": 0,
+        "scrollHeight": 14,
+        "clientHeight": 10,
+        "selectionStart": 11,
+        "selectionEnd": 11,
+        "value": "Salut gypqj"
+      }
+    },
+    {
+      "case": "textarea-google-rows",
+      "matched": true,
+      "actual": {
+        "pixels": 252,
+        "bounds": [
+          1,
+          19,
+          77,
+          33
+        ]
+      },
+      "reference": {
+        "pixels": 252,
+        "bounds": [
+          1,
+          19,
+          77,
+          33
+        ]
+      },
+      "dom": {
+        "control": {
+          "x": 20,
+          "y": 696,
+          "width": 270,
+          "height": 44
+        },
+        "reference": {
+          "x": 330,
+          "y": 696,
+          "width": 330,
+          "height": 44
+        },
+        "font": "16px / 22px \"Liberation Sans\", sans-serif",
+        "lineHeight": "22px",
+        "padding": "14px 0px 0px",
+        "boxSizing": "content-box",
+        "scrollTop": 0,
+        "scrollHeight": 36,
+        "clientHeight": 36,
+        "selectionStart": 11,
+        "selectionEnd": 11,
+        "value": "Salut gypqj"
+      }
+    }
+  ],
+  "intrinsic_rows": [
+    {
+      "rows": 1,
+      "line_height": "22px",
+      "family": "Liberation Sans,sans-serif",
+      "size": "16px",
+      "author_height": null,
+      "expected_height": 22,
+      "matched": true,
+      "measured": {
+        "height": 22,
+        "referenceLineHeight": 22,
+        "rows": 1,
+        "computedHeight": "22px",
+        "computedLineHeight": "22px"
+      }
+    },
+    {
+      "rows": 1,
+      "line_height": "normal",
+      "family": "Liberation Sans,sans-serif",
+      "size": "16px",
+      "author_height": null,
+      "expected_height": 18.4,
+      "matched": true,
+      "measured": {
+        "height": 18.4,
+        "referenceLineHeight": 18.4,
+        "rows": 1,
+        "computedHeight": "18.4px",
+        "computedLineHeight": "normal"
+      }
+    },
+    {
+      "rows": 2,
+      "line_height": "22px",
+      "family": "Liberation Sans,sans-serif",
+      "size": "16px",
+      "author_height": null,
+      "expected_height": 44,
+      "matched": true,
+      "measured": {
+        "height": 44,
+        "referenceLineHeight": 22,
+        "rows": 2,
+        "computedHeight": "44px",
+        "computedLineHeight": "22px"
+      }
+    },
+    {
+      "rows": 2,
+      "line_height": "normal",
+      "family": "Liberation Sans,sans-serif",
+      "size": "16px",
+      "author_height": null,
+      "expected_height": 36.8,
+      "matched": true,
+      "measured": {
+        "height": 36.8,
+        "referenceLineHeight": 18.4,
+        "rows": 2,
+        "computedHeight": "36.8px",
+        "computedLineHeight": "normal"
+      }
+    },
+    {
+      "rows": 3,
+      "line_height": "22px",
+      "family": "Liberation Sans,sans-serif",
+      "size": "16px",
+      "author_height": null,
+      "expected_height": 66,
+      "matched": true,
+      "measured": {
+        "height": 66,
+        "referenceLineHeight": 22,
+        "rows": 3,
+        "computedHeight": "66px",
+        "computedLineHeight": "22px"
+      }
+    },
+    {
+      "rows": 3,
+      "line_height": "normal",
+      "family": "Liberation Sans,sans-serif",
+      "size": "16px",
+      "author_height": null,
+      "expected_height": 55.199999999999996,
+      "matched": true,
+      "measured": {
+        "height": 55.2,
+        "referenceLineHeight": 18.4,
+        "rows": 3,
+        "computedHeight": "55.2px",
+        "computedLineHeight": "normal"
+      }
+    },
+    {
+      "rows": 1,
+      "line_height": "normal",
+      "family": "serif",
+      "size": "16px",
+      "author_height": null,
+      "expected_height": 21.816666666666666,
+      "matched": true,
+      "measured": {
+        "height": 21.8,
+        "referenceLineHeight": 21.816666666666666,
+        "rows": 1,
+        "computedHeight": "21.8px",
+        "computedLineHeight": "normal"
+      }
+    },
+    {
+      "rows": 2,
+      "line_height": "normal",
+      "family": "serif",
+      "size": "16px",
+      "author_height": null,
+      "expected_height": 43.63333333333333,
+      "matched": true,
+      "measured": {
+        "height": 43.6,
+        "referenceLineHeight": 21.816666666666666,
+        "rows": 2,
+        "computedHeight": "43.6px",
+        "computedLineHeight": "normal"
+      }
+    },
+    {
+      "rows": 3,
+      "line_height": "normal",
+      "family": "serif",
+      "size": "16px",
+      "author_height": null,
+      "expected_height": 65.45,
+      "matched": true,
+      "measured": {
+        "height": 65.4,
+        "referenceLineHeight": 21.816666666666666,
+        "rows": 3,
+        "computedHeight": "65.4px",
+        "computedLineHeight": "normal"
+      }
+    },
+    {
+      "rows": 1,
+      "line_height": "normal",
+      "family": "monospace",
+      "size": "16px",
+      "author_height": null,
+      "expected_height": 18.65,
+      "matched": true,
+      "measured": {
+        "height": 18.633333333333333,
+        "referenceLineHeight": 18.65,
+        "rows": 1,
+        "computedHeight": "18.6333333333333px",
+        "computedLineHeight": "normal"
+      }
+    },
+    {
+      "rows": 2,
+      "line_height": "normal",
+      "family": "monospace",
+      "size": "16px",
+      "author_height": null,
+      "expected_height": 37.3,
+      "matched": true,
+      "measured": {
+        "height": 37.266666666666666,
+        "referenceLineHeight": 18.65,
+        "rows": 2,
+        "computedHeight": "37.2666666666667px",
+        "computedLineHeight": "normal"
+      }
+    },
+    {
+      "rows": 3,
+      "line_height": "normal",
+      "family": "monospace",
+      "size": "16px",
+      "author_height": null,
+      "expected_height": 55.949999999999996,
+      "matched": true,
+      "measured": {
+        "height": 55.9,
+        "referenceLineHeight": 18.65,
+        "rows": 3,
+        "computedHeight": "55.9px",
+        "computedLineHeight": "normal"
+      }
+    },
+    {
+      "rows": 3,
+      "line_height": "1.375",
+      "family": "sans-serif",
+      "size": "16px",
+      "author_height": null,
+      "expected_height": 66,
+      "matched": true,
+      "measured": {
+        "height": 66,
+        "referenceLineHeight": 22,
+        "rows": 3,
+        "computedHeight": "66px",
+        "computedLineHeight": "22px"
+      }
+    },
+    {
+      "rows": 3,
+      "line_height": "1.375",
+      "family": "monospace",
+      "size": "17.5px",
+      "author_height": null,
+      "expected_height": 72.2,
+      "matched": true,
+      "measured": {
+        "height": 72.18333333333334,
+        "referenceLineHeight": 24.066666666666666,
+        "rows": 3,
+        "computedHeight": "72.1833333333333px",
+        "computedLineHeight": "24.0625px"
+      }
+    },
+    {
+      "rows": 3,
+      "line_height": "22.75px",
+      "family": "serif",
+      "size": "16px",
+      "author_height": null,
+      "expected_height": 68.25,
+      "matched": true,
+      "measured": {
+        "height": 68.25,
+        "referenceLineHeight": 22.75,
+        "rows": 3,
+        "computedHeight": "68.25px",
+        "computedLineHeight": "22.75px"
+      }
+    },
+    {
+      "rows": 3,
+      "line_height": "22px",
+      "family": "sans-serif",
+      "size": "16px",
+      "author_height": "31px",
+      "expected_height": 31,
+      "matched": true,
+      "measured": {
+        "height": 31,
+        "referenceLineHeight": 22,
+        "rows": 3,
+        "computedHeight": "31px",
+        "computedLineHeight": "22px"
+      }
+    }
+  ],
+  "dynamic_rows": [
+    {
+      "case": "initial",
+      "rows": 1,
+      "author_height": null,
+      "expected_height": 18.4,
+      "matched": true,
+      "measured": {
+        "height": 18.4,
+        "referenceLineHeight": 18.4,
+        "font": "16px Liberation Sans, sans-serif",
+        "computedHeight": "18.4px",
+        "rows": 1
+      }
+    },
+    {
+      "case": "family-and-size",
+      "rows": 3,
+      "author_height": null,
+      "expected_height": 98.04999999999998,
+      "matched": true,
+      "measured": {
+        "height": 98.05,
+        "referenceLineHeight": 32.68333333333333,
+        "font": "24px serif",
+        "computedHeight": "98.05px",
+        "rows": 3
+      }
+    },
+    {
+      "case": "fractional-unitless",
+      "rows": 2,
+      "author_height": null,
+      "expected_height": 48.13333333333333,
+      "matched": true,
+      "measured": {
+        "height": 48.13333333333333,
+        "referenceLineHeight": 24.066666666666666,
+        "font": "17.5px / 24.0625px monospace",
+        "computedHeight": "48.1333333333333px",
+        "rows": 2
+      }
+    },
+    {
+      "case": "fractional-length",
+      "rows": 4,
+      "author_height": null,
+      "expected_height": 102.0,
+      "matched": true,
+      "measured": {
+        "height": 102,
+        "referenceLineHeight": 25.5,
+        "font": "13px / 25.5px Liberation Sans, sans-serif",
+        "computedHeight": "102px",
+        "rows": 4
+      }
+    },
+    {
+      "case": "restored-normal",
+      "rows": 1,
+      "author_height": null,
+      "expected_height": 18.4,
+      "matched": true,
+      "measured": {
+        "height": 18.4,
+        "referenceLineHeight": 18.4,
+        "font": "16px Liberation Sans, sans-serif",
+        "computedHeight": "18.4px",
+        "rows": 1
+      }
+    },
+    {
+      "case": "author-height",
+      "rows": 5,
+      "author_height": "31px",
+      "expected_height": 31,
+      "matched": true,
+      "measured": {
+        "height": 31,
+        "referenceLineHeight": 30.266666666666666,
+        "font": "26px monospace",
+        "computedHeight": "31px",
+        "rows": 5
+      }
+    },
+    {
+      "case": "removed-author-height",
+      "rows": 5,
+      "author_height": null,
+      "expected_height": 151.33333333333331,
+      "matched": true,
+      "measured": {
+        "height": 151.33333333333334,
+        "referenceLineHeight": 30.266666666666666,
+        "font": "26px monospace",
+        "computedHeight": "151.333333333333px",
+        "rows": 5
+      }
+    }
+  ],
+  "dynamic_cols": [
+    {
+      "case": "initial",
+      "cols": 20,
+      "author_width": null,
+      "expected_width": 168,
+      "matched": true,
+      "measured": {
+        "width": 168,
+        "referenceWidth": 168,
+        "cols": 20,
+        "attribute": "20",
+        "font": "16px Liberation Sans, sans-serif",
+        "computedWidth": "168px"
+      }
+    },
+    {
+      "case": "shrink-cols",
+      "cols": 5,
+      "author_width": null,
+      "expected_width": 48,
+      "matched": true,
+      "measured": {
+        "width": 48,
+        "referenceWidth": 48,
+        "cols": 5,
+        "attribute": "5",
+        "font": "16px Liberation Sans, sans-serif",
+        "computedWidth": "48px"
+      }
+    },
+    {
+      "case": "grow-cols",
+      "cols": 30,
+      "author_width": null,
+      "expected_width": 248,
+      "matched": true,
+      "measured": {
+        "width": 248,
+        "referenceWidth": 248,
+        "cols": 30,
+        "attribute": "30",
+        "font": "16px Liberation Sans, sans-serif",
+        "computedWidth": "248px"
+      }
+    },
+    {
+      "case": "removed-cols-attribute",
+      "cols": null,
+      "author_width": null,
+      "expected_width": 168,
+      "matched": true,
+      "measured": {
+        "width": 168,
+        "referenceWidth": 168,
+        "cols": 20,
+        "attribute": null,
+        "font": "16px Liberation Sans, sans-serif",
+        "computedWidth": "168px"
+      }
+    },
+    {
+      "case": "fractional-font-metrics",
+      "cols": 12,
+      "author_width": null,
+      "expected_width": 113.75,
+      "matched": true,
+      "measured": {
+        "width": 113.75,
+        "referenceWidth": 113.75,
+        "cols": 12,
+        "attribute": "12",
+        "font": "17.5px monospace",
+        "computedWidth": "113.75px"
+      }
+    },
+    {
+      "case": "author-width",
+      "cols": 34,
+      "author_width": "140px",
+      "expected_width": 140,
+      "matched": true,
+      "measured": {
+        "width": 140,
+        "referenceWidth": 140,
+        "cols": 34,
+        "attribute": "34",
+        "font": "24px serif",
+        "computedWidth": "140px"
+      }
+    },
+    {
+      "case": "removed-author-width",
+      "cols": 34,
+      "author_width": null,
+      "expected_width": 420,
+      "matched": true,
+      "measured": {
+        "width": 420,
+        "referenceWidth": 420,
+        "cols": 34,
+        "attribute": "34",
+        "font": "24px serif",
+        "computedWidth": "420px"
+      }
+    },
+    {
+      "case": "restored",
+      "cols": 20,
+      "author_width": null,
+      "expected_width": 168,
+      "matched": true,
+      "measured": {
+        "width": 168,
+        "referenceWidth": 168,
+        "cols": 20,
+        "attribute": "20",
+        "font": "16px Liberation Sans, sans-serif",
+        "computedWidth": "168px"
+      }
+    }
+  ],
+  "line_height_units": [
+    {
+      "unit": "lh",
+      "factor": 3,
+      "expected_height": 55.199999999999996,
+      "matched": true,
+      "measured": {
+        "height": 55.2,
+        "referenceLineHeight": 18.4,
+        "computedHeight": "55.2px",
+        "localFont": "16px Liberation Sans, sans-serif",
+        "rootFont": "12px / 9px monospace"
+      }
+    },
+    {
+      "unit": "lh",
+      "factor": 2,
+      "expected_height": 49.03333333333333,
+      "matched": true,
+      "measured": {
+        "height": 49.03333333333333,
+        "referenceLineHeight": 24.516666666666666,
+        "computedHeight": "49.0333333333333px",
+        "localFont": "18px serif",
+        "rootFont": "12px / 9px monospace"
+      }
+    },
+    {
+      "unit": "lh",
+      "factor": 3,
+      "expected_height": 54.2,
+      "matched": true,
+      "measured": {
+        "height": 54.15,
+        "referenceLineHeight": 18.066666666666666,
+        "computedHeight": "54.15px",
+        "localFont": "15.5px monospace",
+        "rootFont": "12px / 9px serif"
+      }
+    },
+    {
+      "unit": "lh",
+      "factor": 2,
+      "expected_height": 48.13333333333333,
+      "matched": true,
+      "measured": {
+        "height": 48.13333333333333,
+        "referenceLineHeight": 24.066666666666666,
+        "computedHeight": "48.1333333333333px",
+        "localFont": "17.5px / 24.0625px sans-serif",
+        "rootFont": "12px / 9px monospace"
+      }
+    },
+    {
+      "unit": "rlh",
+      "factor": 3,
+      "expected_height": 55.199999999999996,
+      "matched": true,
+      "measured": {
+        "height": 55.2,
+        "referenceLineHeight": 18.4,
+        "computedHeight": "55.2px",
+        "localFont": "12px / 9px monospace",
+        "rootFont": "16px Liberation Sans, sans-serif"
+      }
+    },
+    {
+      "unit": "rlh",
+      "factor": 2,
+      "expected_height": 51.766666666666666,
+      "matched": true,
+      "measured": {
+        "height": 51.766666666666666,
+        "referenceLineHeight": 25.883333333333333,
+        "computedHeight": "51.7666666666667px",
+        "localFont": "12px / 9px sans-serif",
+        "rootFont": "19px serif"
+      }
+    },
+    {
+      "unit": "rlh",
+      "factor": 3,
+      "expected_height": 62.849999999999994,
+      "matched": true,
+      "measured": {
+        "height": 62.85,
+        "referenceLineHeight": 20.95,
+        "computedHeight": "62.85px",
+        "localFont": "12px / 9px serif",
+        "rootFont": "18px monospace"
+      }
+    },
+    {
+      "unit": "rlh",
+      "factor": 2,
+      "expected_height": 48.13333333333333,
+      "matched": true,
+      "measured": {
+        "height": 48.13333333333333,
+        "referenceLineHeight": 24.066666666666666,
+        "computedHeight": "48.1333333333333px",
+        "localFont": "12px / 9px monospace",
+        "rootFont": "17.5px / 24.0625px sans-serif"
+      }
+    }
+  ],
+  "native_transports": [
+    {
+      "case": "initial-keyframe",
+      "exact": true,
+      "width": 680,
+      "height": 800,
+      "rgba_sha256": "4934db693f0cb6ea48a95030cb109273112fb819204a5c857407b15067e5a0f7",
+      "payload_bytes": 2176000,
+      "rects": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 680,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "case": "unchanged",
+      "exact": true,
+      "width": 680,
+      "height": 800,
+      "rgba_sha256": "4934db693f0cb6ea48a95030cb109273112fb819204a5c857407b15067e5a0f7",
+      "payload_bytes": 0,
+      "rects": []
+    }
+  ]
+}

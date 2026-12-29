@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><title>Genez · Qualification locale</title>
+<style>
+body{margin:0;background:#111822;color:#eff8ff;font:18px sans-serif}
+button{position:fixed;z-index:2;left:8px;top:8px;width:232px;height:48px}
+main{padding:64px 32px;width:min(900px,85vw)}
+video[hidden]{display:none}
+canvas,video{width:min(480px,75vw);display:block}
+article{width:50%;height:44px;background:#159c96;margin:10px 0;animation:move 2s infinite alternate ease-in-out}
+@keyframes move{to{transform:translateX(72%) rotate(2deg)}}
+</style>
+<button id="start">Interaction</button>
+<main><h1>Genez · Scène locale</h1><video id="film" playsinline loop hidden></video>
+<canvas id="canvas" width="480" height="270"></canvas><div id="rows"></div></main>
+<script>
+"use strict";
+const media = location.pathname === "/media";
+const film = document.querySelector("#film"), button = document.querySelector("#start");
+const ping = name => fetch("/event/" + name).catch(() => {});
+const ctx = document.querySelector("#canvas").getContext("2d");
+const rows = document.querySelector("#rows");
+for (let i=0; i<80; i++) rows.appendChild(document.createElement("article"));
+function draw(t) {
+  ctx.fillStyle = "#132736"; ctx.fillRect(0,0,480,270);
+  for (let i=0; i<48; i++) {
+    ctx.fillStyle = i % 2 ? "#2fe1b4" : "#79a9ff";
+    ctx.fillRect(i*10, 124+106*Math.sin(0.004*t+i/6), 8, 24);
+  }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+let scrolled = false;
+addEventListener("scroll", () => { if (!scrolled) { scrolled=true; ping("scroll"); } });
+if (media) {
+  film.hidden=false; film.volume=0.16; film.src="/clip.webm";
+  const stream=document.createElement("video");
+  stream.muted=true; stream.playsInline=true; film.after(stream);
+  const mse=new MediaSource();
+  const url=URL.createObjectURL(mse);
+  mse.addEventListener("sourceopen", async () => {
+    try {
+      const buffer=mse.addSourceBuffer('video/webm; codecs="vp8"');
+      buffer.addEventListener("updateend", () => mse.endOfStream(), {once:true});
+      buffer.onerror=() => ping("error");
+      buffer.appendBuffer(await (await fetch("/stream.webm")).arrayBuffer());
+    } catch (e) { ping("error"); }
+  }, {once:true});
+  stream.src=url;
+  let last=-1, audio, previous=0, step=0;
+  stream.ontimeupdate = () => {
+    if (stream.currentTime>0.5 && stream.videoWidth>0) {
+      stream.ontimeupdate=null; ping("mse"); URL.revokeObjectURL(url);
+    }
+  };
+  stream.onerror=() => ping("error");
+  film.onseeked=() => { if (step===2) { step=3; ping("seek"); } };
+  film.ontimeupdate = () => {
+    if (film.currentTime > 0 && film.currentTime !== last && performance.now()-previous > 2000) {
+      previous=performance.now(); last=film.currentTime; ping("video");
+    }
+  };
+  film.onerror = () => ping("error");
+  for (const type of ["webgl","webgl2"]) {
+    const gl = document.createElement("canvas").getContext(type);
+    if (gl) { gl.clearColor(0,0.5,0.5,1); gl.clear(gl.COLOR_BUFFER_BIT); if (!gl.getError()) ping(type); }
+  }
+  button.addEventListener("click", () => {
+    if (step===0) {
+      film.play().catch(() => ping("error"));
+      stream.play().catch(() => ping("error"));
+      step=1;
+    } else if (step===1 && film.readyState>=2) {
+      film.pause(); step=2; film.currentTime=1.5;
+    } else if (step===3) {
+      step=4; film.play().then(() => ping("resumed"), () => ping("error"));
+    }
+    if (!audio && window.AudioContext) {
+      audio=new AudioContext();
+      const tone=audio.createOscillator(), gain=audio.createGain();
+      tone.frequency.value=880; gain.gain.value=0.035;
+      tone.connect(gain); gain.connect(audio.destination);
+      audio.resume(); tone.start(); tone.stop(audio.currentTime+0.35);
+      tone.onended = () => { ping("webaudio"); audio.close(); };
+    }
+  });
+}
+let clicks=0;
+button.addEventListener("click", () => {
+  button.textContent="Interaction "+(++clicks); if (clicks===1) ping("click");
+});
+</script></html>

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "desktop": "target/debug/genez",
+  "desktop_sha256": "ed534b9591052a88f17fbe0e0bac7124fa98ffc23874a978ee21ced5249d73cf",
+  "native_engine_rebuilt": false,
+  "desktop_tests_passed": 46,
+  "ignored_microbenchmark": 1,
+  "logo_scale": 1.15,
+  "captures_generated": 16,
+  "retained_captures": [
+    {
+      "path": "minimal-home-1519x902.png",
+      "sha256": "79b6fb39364bb4eedc63ace52d232cee873f9bd228e2d9cfb9c5ff8c285d4a2e"
+    },
+    {
+      "path": "minimal-drawer-1519x902.png",
+      "sha256": "16dd76e75ad09d2d54dd51cafbbee3c6f2b4910f78a1d3e70764a536e1a3cc95"
+    }
+  ],
+  "site_pixels_identical": true,
+  "site_pixels_compared": 12272403,
+  "site_pixels_restyled": false,
+  "verification": "Existing desktop tests, build and actual egui CPU captures of unchanged Servo page frames; no physical desktop/GPU validation",
+  "smoke": {
+    "status": "passed",
+    "views": 5,
+    "vertices": 31334,
+    "html_css_commands": 240
+  },
+  "contrast_on_card": {
+    "text": 14.38,
+    "muted": 7.7,
+    "accent": 9.88
+  },
+  "palette": {
+    "background": "#0B0D10",
+    "toolbar": "#111419",
+    "panel": "#161A20",
+    "card": "#1C222A",
+    "text": "#F0F3F6",
+    "muted": "#ABB5BF",
+    "accent": "#94D8CD",
+    "selection": "#2A514B",
+    "border": "#3A4551"
+  }
+}

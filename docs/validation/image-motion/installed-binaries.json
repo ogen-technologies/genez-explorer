@@ -1,0 +1,587 @@
+{
+  "method": "Desktop and CLI optimized build: private copy, strip --strip-unneeded, identical SHF_ALLOC sections, atomic rename. Servo: reuse unchanged, previously optimized baseline after rejecting the experimental transform hint; byte-for-byte copy and atomic rename.",
+  "binaries": [
+    {
+      "built": {
+        "path": "target/browser/genez",
+        "bytes": 41046088,
+        "sha256": "ad25d4f7e8fb693a722215a5cfd7da52576812baa9fffd3c282599a212fa99a5"
+      },
+      "installed": {
+        "path": "target/debug/genez",
+        "bytes": 31178456,
+        "sha256": "b57b94c7585d113deb1f57741511826a23eb8dc6757ed24aed10581722404510"
+      },
+      "allocated_sections_identical": true,
+      "allocated_sections": [
+        {
+          "name": ".interp",
+          "type": 1,
+          "flags": 2,
+          "address": 736,
+          "bytes": 28,
+          "alignment": 1,
+          "sha256": "9097c98ea70f6f3b01d50145eb72bf55ad1f4e9713bccf27bd6405d6254eed00"
+        },
+        {
+          "name": ".note.ABI-tag",
+          "type": 7,
+          "flags": 2,
+          "address": 764,
+          "bytes": 32,
+          "alignment": 4,
+          "sha256": "6e48317ad93a8ac2dc04321465ede06d1274543fc8ab172e68171a9d684bb313"
+        },
+        {
+          "name": ".note.gnu.build-id",
+          "type": 7,
+          "flags": 2,
+          "address": 796,
+          "bytes": 36,
+          "alignment": 4,
+          "sha256": "411b713d1bae0d41b1360937101baddfd7671aede63ce33270abcb0b1b4e4521"
+        },
+        {
+          "name": ".dynsym",
+          "type": 11,
+          "flags": 2,
+          "address": 832,
+          "bytes": 4848,
+          "alignment": 8,
+          "sha256": "652406fad48bd4b5e28d803e3d55793274f4c0932885dd59ebc527a2b59e1f6a"
+        },
+        {
+          "name": ".gnu.version",
+          "type": 1879048191,
+          "flags": 2,
+          "address": 5680,
+          "bytes": 404,
+          "alignment": 2,
+          "sha256": "2d89dac2c9b322b694101d4bd7b5ce6f45f8357c1f2e1bfc6973432089c7cf02"
+        },
+        {
+          "name": ".gnu.version_r",
+          "type": 1879048190,
+          "flags": 2,
+          "address": 6084,
+          "bytes": 528,
+          "alignment": 4,
+          "sha256": "b90a900c59aae164ba5795e9fa0d22a7149cb314dc3b4d7774d21796f1421e89"
+        },
+        {
+          "name": ".gnu.hash",
+          "type": 1879048182,
+          "flags": 2,
+          "address": 6616,
+          "bytes": 28,
+          "alignment": 8,
+          "sha256": "a23bc6e993a0c71d685aa0b860c314b55a6264085711b276fcb72f6e977933ee"
+        },
+        {
+          "name": ".dynstr",
+          "type": 3,
+          "flags": 2,
+          "address": 6644,
+          "bytes": 2584,
+          "alignment": 1,
+          "sha256": "84538a6abedbad3c65e6ba85de67b538ff04e8782df5bc9da80423b7f727a238"
+        },
+        {
+          "name": ".rela.dyn",
+          "type": 4,
+          "flags": 2,
+          "address": 9232,
+          "bytes": 1502280,
+          "alignment": 8,
+          "sha256": "4317b9ec4b84f6d2977fe717790b8a21d4185e2cea8b834d05490945d76f5721"
+        },
+        {
+          "name": ".rela.plt",
+          "type": 4,
+          "flags": 66,
+          "address": 1511512,
+          "bytes": 120,
+          "alignment": 8,
+          "sha256": "91c17c46f0acdd4aeb4ec6c28dfd01091b1b79a85237305cad1c083fc872fccc"
+        },
+        {
+          "name": ".gcc_except_table",
+          "type": 1,
+          "flags": 2,
+          "address": 1511632,
+          "bytes": 1578288,
+          "alignment": 4,
+          "sha256": "ad6cdb8688626389be041cb699ff74ab255d953663223cea966d30e760d02dcc"
+        },
+        {
+          "name": ".rodata",
+          "type": 1,
+          "flags": 50,
+          "address": 3092480,
+          "bytes": 5177224,
+          "alignment": 4096,
+          "sha256": "9fc1883bf6b11fe098bde70514cc92c5c52c743aa24a7affa89a7095c7644d0c"
+        },
+        {
+          "name": ".eh_frame_hdr",
+          "type": 1,
+          "flags": 2,
+          "address": 8269704,
+          "bytes": 270932,
+          "alignment": 4,
+          "sha256": "3a5bc373802e76179e489c7dc46f8cc1453841e54863e08a8ac7724085cb802b"
+        },
+        {
+          "name": ".eh_frame",
+          "type": 1,
+          "flags": 2,
+          "address": 8540640,
+          "bytes": 2033944,
+          "alignment": 8,
+          "sha256": "ef48bc66cbe899795b5ed5b53d1c14863ff1a00da99f6eec232d7967e6d36f53"
+        },
+        {
+          "name": ".text",
+          "type": 1,
+          "flags": 6,
+          "address": 10578688,
+          "bytes": 19445856,
+          "alignment": 64,
+          "sha256": "e3fa7ccc9ddf93d095e56cd0db26e61279d1061495f3e16f6ea6c3466fbd9c62"
+        },
+        {
+          "name": ".init",
+          "type": 1,
+          "flags": 6,
+          "address": 30024544,
+          "bytes": 27,
+          "alignment": 4,
+          "sha256": "37ebef65a30ed26e948cb8f205b84b5b731de274b6028324b95b28aff6391b0f"
+        },
+        {
+          "name": ".fini",
+          "type": 1,
+          "flags": 6,
+          "address": 30024572,
+          "bytes": 13,
+          "alignment": 4,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".plt",
+          "type": 1,
+          "flags": 6,
+          "address": 30024592,
+          "bytes": 96,
+          "alignment": 16,
+          "sha256": "6d864ee77a5633c84804ef36646b368728df849d403e5a8fd3488ff8ae489a23"
+        },
+        {
+          "name": ".tdata",
+          "type": 1,
+          "flags": 1027,
+          "address": 30028784,
+          "bytes": 2304,
+          "alignment": 8,
+          "sha256": "000a8d6c1ac50dd314577fdc244b02db7077ceb47a4f30377af0b393d31ddc20"
+        },
+        {
+          "name": ".tbss",
+          "type": 8,
+          "flags": 1027,
+          "address": 30031088,
+          "bytes": 864,
+          "alignment": 8,
+          "sha256": null
+        },
+        {
+          "name": ".fini_array",
+          "type": 15,
+          "flags": 3,
+          "address": 30031088,
+          "bytes": 8,
+          "alignment": 8,
+          "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+        },
+        {
+          "name": ".init_array",
+          "type": 14,
+          "flags": 2097155,
+          "address": 30031096,
+          "bytes": 16,
+          "alignment": 8,
+          "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        {
+          "name": ".data.rel.ro",
+          "type": 1,
+          "flags": 3,
+          "address": 30031112,
+          "bytes": 1082696,
+          "alignment": 8,
+          "sha256": "fbe2e68b5014a7f467130388bc4a0562fc5db1e6d6b7d77c9d2e0148888a3d18"
+        },
+        {
+          "name": ".dynamic",
+          "type": 6,
+          "flags": 3,
+          "address": 31113808,
+          "bytes": 480,
+          "alignment": 8,
+          "sha256": "210778c8a80b9b858817d89b0882c9ce080183219a6163495cf01f0fa0117c3d"
+        },
+        {
+          "name": ".got",
+          "type": 1,
+          "flags": 3,
+          "address": 31114288,
+          "bytes": 47648,
+          "alignment": 8,
+          "sha256": "44b49fc742bf33a8d37a62155ccba213ff0604a835357f3b16196868ef2ad229"
+        },
+        {
+          "name": ".got.plt",
+          "type": 1,
+          "flags": 3,
+          "address": 31161936,
+          "bytes": 64,
+          "alignment": 8,
+          "sha256": "7fb0a5a76c33ba522b2e4e9d05dcb5c7e1a34485fc0521b27b960002046f13ec"
+        },
+        {
+          "name": ".relro_padding",
+          "type": 8,
+          "flags": 3,
+          "address": 31162000,
+          "bytes": 368,
+          "alignment": 1,
+          "sha256": null
+        },
+        {
+          "name": ".tm_clone_table",
+          "type": 1,
+          "flags": 3,
+          "address": 31166096,
+          "bytes": 0,
+          "alignment": 8,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": ".data",
+          "type": 1,
+          "flags": 3,
+          "address": 31166208,
+          "bytes": 21928,
+          "alignment": 128,
+          "sha256": "c6caec42a2338d1a08c99babde4dd0d9859c172abb6941d3ac085f14aa53adcd"
+        },
+        {
+          "name": ".bss",
+          "type": 8,
+          "flags": 3,
+          "address": 31188136,
+          "bytes": 8524,
+          "alignment": 8,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "built": {
+        "path": "target/browser/genez-inspect",
+        "bytes": 22842448,
+        "sha256": "fcdd156ab12184291016b48c9016fe6f7d31ab2afc00ee6de51741d77f2ec6f0"
+      },
+      "installed": {
+        "path": "target/debug/genez-inspect",
+        "bytes": 17485040,
+        "sha256": "457c99013ed1f7baf5eb47417c30e96485de4cdde1bcd52b3296c3a5cf2e6b4c"
+      },
+      "allocated_sections_identical": true,
+      "allocated_sections": [
+        {
+          "name": ".interp",
+          "type": 1,
+          "flags": 2,
+          "address": 736,
+          "bytes": 28,
+          "alignment": 1,
+          "sha256": "9097c98ea70f6f3b01d50145eb72bf55ad1f4e9713bccf27bd6405d6254eed00"
+        },
+        {
+          "name": ".note.ABI-tag",
+          "type": 7,
+          "flags": 2,
+          "address": 764,
+          "bytes": 32,
+          "alignment": 4,
+          "sha256": "6e48317ad93a8ac2dc04321465ede06d1274543fc8ab172e68171a9d684bb313"
+        },
+        {
+          "name": ".note.gnu.build-id",
+          "type": 7,
+          "flags": 2,
+          "address": 796,
+          "bytes": 36,
+          "alignment": 4,
+          "sha256": "f0a7d2d408f4fc97f697b1f9966a326e8a667b1008cb59d89d96d31c64fc33ff"
+        },
+        {
+          "name": ".dynsym",
+          "type": 11,
+          "flags": 2,
+          "address": 832,
+          "bytes": 4248,
+          "alignment": 8,
+          "sha256": "b8f9d13ed2470cce3efc4715e4881b86b17c3b28ea136b08a1043ee47c862f36"
+        },
+        {
+          "name": ".gnu.version",
+          "type": 1879048191,
+          "flags": 2,
+          "address": 5080,
+          "bytes": 354,
+          "alignment": 2,
+          "sha256": "033b267883df9cbac8cb778cd766335a94b32b725aacd309dffeab0781223065"
+        },
+        {
+          "name": ".gnu.version_r",
+          "type": 1879048190,
+          "flags": 2,
+          "address": 5436,
+          "bytes": 496,
+          "alignment": 4,
+          "sha256": "2b46c75d45e73b17a59616b6cc668d85f22c0c281257f1a9a24518c4aa624c66"
+        },
+        {
+          "name": ".gnu.hash",
+          "type": 1879048182,
+          "flags": 2,
+          "address": 5936,
+          "bytes": 28,
+          "alignment": 8,
+          "sha256": "8a6a9192aa1a4f7cfa012185dca2f05e7f3563326d7aff7fbb28f350b5108933"
+        },
+        {
+          "name": ".dynstr",
+          "type": 3,
+          "flags": 2,
+          "address": 5964,
+          "bytes": 2369,
+          "alignment": 1,
+          "sha256": "a83b42eac6ecfc1805ecd9ff129ae22f644ca91db5f4037af77cad0e638670e7"
+        },
+        {
+          "name": ".rela.dyn",
+          "type": 4,
+          "flags": 2,
+          "address": 8336,
+          "bytes": 1123416,
+          "alignment": 8,
+          "sha256": "d8370ee2af04adda71bae26bc4f19a9736a7fb78dace0b0281fe1aa557e63fee"
+        },
+        {
+          "name": ".rela.plt",
+          "type": 4,
+          "flags": 66,
+          "address": 1131752,
+          "bytes": 96,
+          "alignment": 8,
+          "sha256": "cd90393b58726db536b88a7eb6877bd32ec868b5bfda5472f6c99e23d1d6da44"
+        },
+        {
+          "name": ".rodata",
+          "type": 1,
+          "flags": 50,
+          "address": 1134592,
+          "bytes": 1823944,
+          "alignment": 4096,
+          "sha256": "e83af2a2f8b4a8b49a55df5c6807e6aaea976f4bb482072f0c3281cd022ec963"
+        },
+        {
+          "name": ".gcc_except_table",
+          "type": 1,
+          "flags": 2,
+          "address": 2958536,
+          "bytes": 757416,
+          "alignment": 4,
+          "sha256": "107a3623268226b07490172a220cd6de12b431165a5e8dc0bbdbf607bbfc9686"
+        },
+        {
+          "name": ".eh_frame_hdr",
+          "type": 1,
+          "flags": 2,
+          "address": 3715952,
+          "bytes": 149924,
+          "alignment": 4,
+          "sha256": "018a347343e4bfa064e7d4e28e53e27a622e7404cda96d7341b58b0fc53b1ceb"
+        },
+        {
+          "name": ".eh_frame",
+          "type": 1,
+          "flags": 2,
+          "address": 3865880,
+          "bytes": 1169476,
+          "alignment": 8,
+          "sha256": "e73973b7403246aefb52b563ecc4a63161e160484d3ed1137196837dd6de3172"
+        },
+        {
+          "name": ".text",
+          "type": 1,
+          "flags": 6,
+          "address": 5039488,
+          "bytes": 11581229,
+          "alignment": 64,
+          "sha256": "0aef2be65995adf51304c71860a15e32e3660b843f01d1640e548381cb5e8dd8"
+        },
+        {
+          "name": ".init",
+          "type": 1,
+          "flags": 6,
+          "address": 16620720,
+          "bytes": 27,
+          "alignment": 4,
+          "sha256": "e67034b5fc30718264a8b87715b08ebe8e097f3c53e0afd68cb5da259c015d73"
+        },
+        {
+          "name": ".fini",
+          "type": 1,
+          "flags": 6,
+          "address": 16620748,
+          "bytes": 13,
+          "alignment": 4,
+          "sha256": "6a4f3e5efc7c1f7ee7d6f21afd9ed040ba1d7f0b97bb12b016f5b176cc558bd8"
+        },
+        {
+          "name": ".plt",
+          "type": 1,
+          "flags": 6,
+          "address": 16620768,
+          "bytes": 80,
+          "alignment": 16,
+          "sha256": "1c4ff92d67b72420c21278b2d7f53b457acb2e945802e7ee66e0658bacdbf00e"
+        },
+        {
+          "name": ".tdata",
+          "type": 1,
+          "flags": 1027,
+          "address": 16624944,
+          "bytes": 192,
+          "alignment": 8,
+          "sha256": "8210d8e5c526a88ac9ec8500aaa34b201eb59c5b48cd89318522c5fd7de54b3b"
+        },
+        {
+          "name": ".tbss",
+          "type": 8,
+          "flags": 1027,
+          "address": 16625136,
+          "bytes": 456,
+          "alignment": 8,
+          "sha256": null
+        },
+        {
+          "name": ".fini_array",
+          "type": 15,
+          "flags": 3,
+          "address": 16625136,
+          "bytes": 8,
+          "alignment": 8,
+          "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+        },
+        {
+          "name": ".init_array",
+          "type": 14,
+          "flags": 2097155,
+          "address": 16625144,
+          "bytes": 16,
+          "alignment": 8,
+          "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+        },
+        {
+          "name": ".data.rel.ro",
+          "type": 1,
+          "flags": 3,
+          "address": 16625160,
+          "bytes": 834416,
+          "alignment": 8,
+          "sha256": "9dfc2df20b92e402d15f3b378673f42cca595da3cec3a9dec68bf7434bdaf7ec"
+        },
+        {
+          "name": ".dynamic",
+          "type": 6,
+          "flags": 3,
+          "address": 17459576,
+          "bytes": 480,
+          "alignment": 8,
+          "sha256": "98ea71e832ed2ca263035c63ddaf84ec92d8baab2a1489ced5a60cdbfe4389c4"
+        },
+        {
+          "name": ".got",
+          "type": 1,
+          "flags": 3,
+          "address": 17460056,
+          "bytes": 25872,
+          "alignment": 8,
+          "sha256": "1cf0b1acbc67c1ec963ede1f575adb722cffe7b5808c43406a6811846f09df7d"
+        },
+        {
+          "name": ".got.plt",
+          "type": 1,
+          "flags": 3,
+          "address": 17485928,
+          "bytes": 56,
+          "alignment": 8,
+          "sha256": "990d0c859203283fc2b9d48def13452ba90003891fff0b2ba78e4a46a6e09024"
+        },
+        {
+          "name": ".relro_padding",
+          "type": 8,
+          "flags": 3,
+          "address": 17485984,
+          "bytes": 3936,
+          "alignment": 1,
+          "sha256": null
+        },
+        {
+          "name": ".tm_clone_table",
+          "type": 1,
+          "flags": 3,
+          "address": 17490080,
+          "bytes": 0,
+          "alignment": 8,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": ".data",
+          "type": 1,
+          "flags": 3,
+          "address": 17490080,
+          "bytes": 4640,
+          "alignment": 8,
+          "sha256": "20120242bde38696381fb3e31d32952d179cbd30913e98d30627c241ce655836"
+        },
+        {
+          "name": ".bss",
+          "type": 8,
+          "flags": 3,
+          "address": 17494720,
+          "bytes": 924,
+          "alignment": 8,
+          "sha256": null
+        }
+      ]
+    },
+    {
+      "reused_baseline": true,
+      "installed": {
+        "path": ".tooling/servo-target/debug/genez-servo",
+        "sha256": "742b3831a002015792778cdf240c2a571fd72fd36ee475364b25c62d59fbd3c7",
+        "bytes": 125771200
+      },
+      "source": ".tooling/validation/image-motion/before-servo",
+      "source_sha256": "742b3831a002015792778cdf240c2a571fd72fd36ee475364b25c62d59fbd3c7",
+      "copy_byte_identical": true,
+      "reason": "Experimental 2D hint has no demonstrated gain and lower 4K software cadence; vendor source and patch restored exactly to HEAD. Host changes preserve the existing worker protocol."
+    }
+  ]
+}

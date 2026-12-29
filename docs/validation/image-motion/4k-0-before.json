@@ -1,0 +1,968 @@
+{
+  "schema": 1,
+  "measured_at_utc": "2026-10-19T02:21:05Z",
+  "binary": ".tooling/validation/image-motion/before-servo",
+  "binary_sha256": "742b3831a002015792778cdf240c2a571fd72fd36ee475364b25c62d59fbd3c7",
+  "binary_size_bytes": 125771200,
+  "binary_build_profile": "browser",
+  "fixture_sha256": "4ff7d8fed6a9f1fbc379b95628bb58b6e148b588f5a0877f2c9f22650ec11c2a",
+  "observer_sha256": "dbc677e066cc63c8bbb37bc45ef405a4903b32d85abdaf0ace38078f6610d2fd",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "cpu_count": 16,
+  "viewport": [
+    3840,
+    2160
+  ],
+  "renderer_requested": "software",
+  "validation_scope": "Worker-level actual PNG decode, CSS/rAF native image pixels, RAW/delta transport and pointer hit-testing.",
+  "notes": [
+    "Ten real HTMLImageElement instances share three deterministic embedded RGB8 PNG bitmaps, each 1024x512.",
+    "Image stripes are encoded bitmap pixels. Region CRCs and observed stripe positions determine visual cadence independently of JS counters.",
+    "rAF applies GSAP-like cubic easing to native transforms and opacity. The GSAP package itself is not part of this offline fixture.",
+    "Includes native render/readback, stdout transport and Python processing; excludes application GPU sharing, desktop presentation and physical display timing.",
+    "The observer and synchronous readback limit measured cadence; pixel_observer_cpu_ms quantifies additional Python work.",
+    "Poll captures can mask missed invalidations; events captures follow worker frame notifications. Static events mode may produce no further captures.",
+    "Warmup excludes decoding and first-visible latency from steady-state samples. Native decode counters and durations remain diagnostics.",
+    "Optional native pointer checks run after sampling with computed image transforms and opacity frozen by CSS; each requested click is dispatched once.",
+    "Use --seconds 20 (or GENEZ_IMAGE_BENCH_SECONDS=20) for longer ABBA comparisons, and --clicks 100 for native hit-testing.",
+    "One generated grayscale PNG data URI is shared by three CSS background-size:cover lanes; a real Image load/decode completes before warmup."
+  ],
+  "cases": [
+    {
+      "mode": "combined",
+      "capture_mode": "events",
+      "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+      "renderer_backend": "software",
+      "native_refresh_rate_hz": 60,
+      "transport": "raw",
+      "first_images_visible_ms": 1725.439,
+      "duration_ms": 10041.741,
+      "capture_count": 149,
+      "captured_frames_per_second": 14.838,
+      "requested_capture_hz": 60,
+      "missed_capture_slots": 454,
+      "capture_roundtrip_ms": {
+        "samples": 149,
+        "min": 46.274,
+        "p50": 50.145,
+        "p95": 55.295,
+        "p99": 79.034,
+        "max": 83.811,
+        "mean": 50.758
+      },
+      "capture_interval_ms": {
+        "samples": 148,
+        "min": 60.617,
+        "p50": 66.804,
+        "p95": 72.415,
+        "p99": 79.687,
+        "max": 95.816,
+        "mean": 67.257
+      },
+      "pixel_observer_cpu_ms": {
+        "samples": 149,
+        "min": 7.907,
+        "p50": 8.477,
+        "p95": 9.27,
+        "p99": 9.936,
+        "max": 10.045,
+        "mean": 8.558
+      },
+      "protocol_bytes_during_sampling": 4976663187,
+      "frame_notifications": 150,
+      "visual": {
+        "css": {
+          "expected_to_animate": true,
+          "distinct_pixel_states": 136,
+          "changed_frames": 146,
+          "visual_updates_per_second": 14.539,
+          "change_interval_ms": {
+            "samples": 146,
+            "min": 60.617,
+            "p50": 66.825,
+            "p95": 75.309,
+            "p99": 136.258,
+            "max": 153.903,
+            "mean": 68.72
+          },
+          "longest_without_pixel_change_ms": 153.903,
+          "intervals_over_50ms": 146,
+          "intervals_over_100ms": 3,
+          "intervals_over_250ms": 0,
+          "position_step_px": {
+            "samples": 151,
+            "min": 0.0,
+            "p50": 5.5,
+            "p95": 28.5,
+            "p99": 29.0,
+            "max": 29.5,
+            "mean": 9.248
+          },
+          "observed_center_range_px": [
+            343.5,
+            798.5
+          ],
+          "missing_marker_frames": 0
+        },
+        "raf": {
+          "expected_to_animate": true,
+          "distinct_pixel_states": 128,
+          "changed_frames": 140,
+          "visual_updates_per_second": 13.942,
+          "change_interval_ms": {
+            "samples": 140,
+            "min": 60.617,
+            "p50": 66.837,
+            "p95": 79.477,
+            "p99": 269.437,
+            "max": 270.153,
+            "mean": 71.665
+          },
+          "longest_without_pixel_change_ms": 270.153,
+          "intervals_over_50ms": 140,
+          "intervals_over_100ms": 4,
+          "intervals_over_250ms": 2,
+          "position_step_px": {
+            "samples": 151,
+            "min": 0.0,
+            "p50": 5.5,
+            "p95": 27.5,
+            "p99": 29.0,
+            "max": 29.0,
+            "mean": 9.182
+          },
+          "observed_center_range_px": [
+            343.5,
+            798.5
+          ],
+          "missing_marker_frames": 0
+        },
+        "tiles": {
+          "expected_to_animate": true,
+          "distinct_pixel_states": 142,
+          "changed_frames": 148,
+          "visual_updates_per_second": 14.738,
+          "change_interval_ms": {
+            "samples": 148,
+            "min": 60.617,
+            "p50": 66.825,
+            "p95": 74.216,
+            "p99": 95.816,
+            "max": 136.057,
+            "mean": 67.791
+          },
+          "longest_without_pixel_change_ms": 136.057,
+          "intervals_over_50ms": 148,
+          "intervals_over_100ms": 1,
+          "intervals_over_250ms": 0,
+          "position_step_px": {
+            "samples": 151,
+            "min": 0.0,
+            "p50": 15.0,
+            "p95": 29.0,
+            "p99": 1336.5,
+            "max": 1338.5,
+            "mean": 32.5
+          },
+          "observed_center_range_px": [
+            35.5,
+            1376.0
+          ],
+          "missing_marker_frames": 0
+        }
+      },
+      "javascript_before": {
+        "mode": "combined",
+        "decoding": "async",
+        "promotion": "transform",
+        "imageCount": 10,
+        "loaded": 10,
+        "failed": 0,
+        "naturalSizes": [
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ]
+        ],
+        "decodeSupported": true,
+        "decoded": 10,
+        "decodeErrors": [],
+        "decodeDurations": [
+          42.04,
+          42.400000000000006,
+          40.78,
+          38.96,
+          37.66,
+          36.379999999999995,
+          35.11,
+          33.760000000000005,
+          32.39,
+          45.58
+        ],
+        "imageErrors": [],
+        "rafFrames": 19,
+        "rafIntervals": [
+          30.080000000000005,
+          204.98000000000002,
+          1.2699999999999818,
+          1342.25,
+          52.16000000000008,
+          9.75,
+          154.70000000000005,
+          70.16000000000008,
+          72.75999999999999,
+          72.05999999999995,
+          67.59000000000015,
+          70.21000000000004,
+          71.4699999999998,
+          72.86000000000013,
+          71.60999999999967,
+          74.01999999999998,
+          72.5300000000002,
+          74.82000000000016
+        ],
+        "badRafTimestamps": 0,
+        "hits": {
+          "css": 0,
+          "raf": 0,
+          "tiles": 0,
+          "static": 0
+        },
+        "pointerEvents": [],
+        "firstLoadMs": 45.16,
+        "allLoadedMs": 47.379999999999995,
+        "performanceNow": 2704.84,
+        "timeOrigin": 1792376465688.41,
+        "dateNow": 1792376468393,
+        "readyState": "complete",
+        "largeBackground": {
+          "enabled": true,
+          "loaded": true,
+          "decoded": true,
+          "decodeSupported": true,
+          "natural": [
+            5150,
+            3433
+          ],
+          "error": null
+        }
+      },
+      "javascript_after": {
+        "mode": "combined",
+        "decoding": "async",
+        "promotion": "transform",
+        "imageCount": 10,
+        "loaded": 10,
+        "failed": 0,
+        "naturalSizes": [
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ],
+          [
+            1024,
+            512
+          ]
+        ],
+        "decodeSupported": true,
+        "decoded": 10,
+        "decodeErrors": [],
+        "decodeDurations": [
+          42.04,
+          42.400000000000006,
+          40.78,
+          38.96,
+          37.66,
+          36.379999999999995,
+          35.11,
+          33.760000000000005,
+          32.39,
+          45.58
+        ],
+        "imageErrors": [],
+        "rafFrames": 170,
+        "rafIntervals": [
+          30.080000000000005,
+          204.98000000000002,
+          1.2699999999999818,
+          1342.25,
+          52.16000000000008,
+          9.75,
+          154.70000000000005,
+          70.16000000000008,
+          72.75999999999999,
+          72.05999999999995,
+          67.59000000000015,
+          70.21000000000004,
+          71.4699999999998,
+          72.86000000000013,
+          71.60999999999967,
+          74.01999999999998,
+          72.5300000000002,
+          74.82000000000016,
+          69.07999999999993,
+          0.5199999999999818,
+          60.81999999999971,
+          100.05000000000018,
+          83.26999999999998,
+          66.47000000000025,
+          66.69999999999982,
+          66.71000000000004,
+          66.59999999999991,
+          66.90000000000009,
+          66.38000000000011,
+          100.00999999999976,
+          66.80000000000018,
+          66.75999999999976,
+          66.59999999999991,
+          66.66000000000031,
+          66.59999999999991,
+          66.80999999999995,
+          66.67999999999984,
+          66.60000000000036,
+          66.51999999999998,
+          66.7800000000002,
+          66.60999999999967,
+          66.65999999999985,
+          66.77000000000044,
+          66.52999999999975,
+          66.60000000000036,
+          66.72999999999956,
+          66.73000000000047,
+          66.6899999999996,
+          66.59000000000015,
+          66.75,
+          66.57999999999993,
+          66.76999999999953,
+          66.70000000000073,
+          66.75999999999931,
+          66.59000000000015,
+          66.51000000000022,
+          66.75,
+          66.89000000000033,
+          66.3799999999992,
+          66.79000000000087,
+          66.6299999999992,
+          66.67000000000007,
+          66.77000000000044,
+          66.6899999999996,
+          66.48000000000047,
+          66.92999999999938,
+          66.60000000000036,
+          66.63000000000011,
+          66.76000000000022,
+          66.53999999999996,
+          66.59000000000015,
+          66.6899999999996,
+          66.67000000000007,
+          66.60999999999967,
+          66.63000000000011,
+          66.65999999999985,
+          66.73000000000047,
+          66.65999999999985,
+          66.77999999999975,
+          66.53999999999996,
+          66.59000000000015,
+          66.69000000000051,
+          66.61999999999989,
+          66.64999999999964,
+          66.80000000000018,
+          66.69999999999982,
+          66.5,
+          66.77999999999975,
+          66.68000000000029,
+          66.73000000000047,
+          66.60999999999967,
+          66.78999999999996,
+          66.73999999999978,
+          66.59000000000015,
+          66.59000000000015,
+          66.51999999999953,
+          66.98000000000047,
+          66.47000000000025,
+          66.61999999999989,
+          66.88000000000011,
+          66.41999999999916,
+          66.68000000000029,
+          66.6200000000008,
+          66.71999999999935,
+          66.64999999999964,
+          66.64000000000124,
+          66.65999999999985,
+          66.7599999999984,
+          66.66000000000167,
+          66.72999999999956,
+          66.52999999999884,
+          66.82000000000153,
+          66.56999999999971,
+          66.73999999999978,
+          66.77000000000044,
+          66.39999999999964,
+          83.39999999999964,
+          66.63999999999942,
+          66.76000000000022,
+          83.29000000000087,
+          66.65999999999985,
+          66.72999999999956,
+          66.63999999999942,
+          66.54000000000087,
+          66.81999999999971,
+          66.54000000000087,
+          66.70999999999913,
+          66.80999999999949,
+          66.51000000000022,
+          66.81000000000131,
+          66.59999999999854,
+          66.59000000000015,
+          66.78000000000065,
+          66.53000000000065,
+          66.73999999999978,
+          66.78999999999905,
+          66.43000000000029,
+          66.85000000000036,
+          66.57999999999993,
+          66.68000000000029,
+          66.75,
+          66.51000000000022,
+          66.72999999999956,
+          66.70999999999913,
+          66.63000000000102,
+          66.68000000000029,
+          66.67999999999847,
+          66.71000000000095,
+          66.70999999999913,
+          66.56000000000131,
+          66.72999999999956,
+          66.53999999999905,
+          66.77000000000044,
+          66.51000000000022,
+          66.79000000000087,
+          66.59999999999854,
+          66.64000000000124,
+          66.67000000000007,
+          66.67000000000007,
+          66.76999999999862,
+          66.70000000000073,
+          66.6200000000008,
+          66.55999999999949,
+          66.73999999999978,
+          66.69000000000051,
+          66.6299999999992,
+          66.65999999999985,
+          66.71000000000095,
+          66.68999999999869
+        ],
+        "badRafTimestamps": 0,
+        "hits": {
+          "css": 0,
+          "raf": 0,
+          "tiles": 0,
+          "static": 0
+        },
+        "pointerEvents": [],
+        "firstLoadMs": 45.16,
+        "allLoadedMs": 47.379999999999995,
+        "performanceNow": 12807.85,
+        "timeOrigin": 1792376465688.41,
+        "dateNow": 1792376478496,
+        "readyState": "complete",
+        "largeBackground": {
+          "enabled": true,
+          "loaded": true,
+          "decoded": true,
+          "decodeSupported": true,
+          "natural": [
+            5150,
+            3433
+          ],
+          "error": null
+        }
+      },
+      "decode_duration_ms_diagnostic": {
+        "samples": 10,
+        "min": 32.39,
+        "p50": 38.31,
+        "p95": 45.58,
+        "p99": 45.58,
+        "max": 45.58,
+        "mean": 38.506
+      },
+      "native_pointer_clicks": {
+        "expected": 40,
+        "actual": 40,
+        "passed": true,
+        "animation_state": {
+          "method": "Native computed transform/opacity frozen by CSS cascade after sampling",
+          "values": [
+            {
+              "selector": "#cssImage",
+              "transform": "matrix3d(1.03926, 0, 0, 0, 0, 1.03926, 0, 0, 0, 0, 1, 0, 48.4782, 0, 0, 1)",
+              "opacity": "0.743566"
+            },
+            {
+              "selector": "#rafImage",
+              "transform": "matrix3d(1.03708, 0, 0, 0, 0, 1.03708, 0, 0, 0, 0, 1, 0, 37.0747, 0, 0, 1)",
+              "opacity": "0.738022"
+            },
+            {
+              "selector": "#tiles",
+              "transform": "matrix3d(1.08423, 0, 0, 0, 0, 1.08423, 0, 0, 0, 0, 1, 0, -851.905, 0, 0, 1)",
+              "opacity": "0.98515"
+            }
+          ]
+        },
+        "dispatch_and_observation_ms": {
+          "samples": 40,
+          "min": 1.228,
+          "p50": 14.636,
+          "p95": 33.662,
+          "p99": 34.505,
+          "max": 34.505,
+          "mean": 17.883
+        },
+        "attempts": [
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 0,
+            "after": 1,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 22.485
+          },
+          {
+            "target": "css",
+            "x": 381.5,
+            "y": 397,
+            "before": 0,
+            "after": 1,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 9.188
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 1,
+            "after": 2,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 13.649
+          },
+          {
+            "target": "raf",
+            "x": 373.0,
+            "y": 1079,
+            "before": 0,
+            "after": 1,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 13.605
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 2,
+            "after": 3,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 14.111
+          },
+          {
+            "target": "css",
+            "x": 381.5,
+            "y": 397,
+            "before": 1,
+            "after": 2,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 5.321
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 3,
+            "after": 4,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 13.56
+          },
+          {
+            "target": "raf",
+            "x": 373.0,
+            "y": 1079,
+            "before": 1,
+            "after": 2,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 30.78
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 4,
+            "after": 5,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 19.414
+          },
+          {
+            "target": "css",
+            "x": 381.5,
+            "y": 397,
+            "before": 2,
+            "after": 3,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 5.567
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 5,
+            "after": 6,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 15.644
+          },
+          {
+            "target": "raf",
+            "x": 373.0,
+            "y": 1079,
+            "before": 2,
+            "after": 3,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 33.662
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 6,
+            "after": 7,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 18.623
+          },
+          {
+            "target": "css",
+            "x": 381.5,
+            "y": 397,
+            "before": 3,
+            "after": 4,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 31.732
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 7,
+            "after": 8,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 9.356
+          },
+          {
+            "target": "raf",
+            "x": 373.0,
+            "y": 1079,
+            "before": 3,
+            "after": 4,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 31.888
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 8,
+            "after": 9,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 14.604
+          },
+          {
+            "target": "css",
+            "x": 381.5,
+            "y": 397,
+            "before": 4,
+            "after": 5,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 31.853
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 9,
+            "after": 10,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 18.61
+          },
+          {
+            "target": "raf",
+            "x": 373.0,
+            "y": 1079,
+            "before": 4,
+            "after": 5,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 4.969
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 10,
+            "after": 11,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 13.984
+          },
+          {
+            "target": "css",
+            "x": 381.5,
+            "y": 397,
+            "before": 5,
+            "after": 6,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 33.481
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 11,
+            "after": 12,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 15.348
+          },
+          {
+            "target": "raf",
+            "x": 373.0,
+            "y": 1079,
+            "before": 5,
+            "after": 6,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 5.81
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 12,
+            "after": 13,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 14.361
+          },
+          {
+            "target": "css",
+            "x": 381.5,
+            "y": 397,
+            "before": 6,
+            "after": 7,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 31.057
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 13,
+            "after": 14,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 15.505
+          },
+          {
+            "target": "raf",
+            "x": 373.0,
+            "y": 1079,
+            "before": 6,
+            "after": 7,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 34.301
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 14,
+            "after": 15,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 15.005
+          },
+          {
+            "target": "css",
+            "x": 381.5,
+            "y": 397,
+            "before": 7,
+            "after": 8,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 1.632
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 15,
+            "after": 16,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 14.4
+          },
+          {
+            "target": "raf",
+            "x": 373.0,
+            "y": 1079,
+            "before": 7,
+            "after": 8,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 5.828
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 16,
+            "after": 17,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 14.511
+          },
+          {
+            "target": "css",
+            "x": 381.5,
+            "y": 397,
+            "before": 8,
+            "after": 9,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 30.826
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 17,
+            "after": 18,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 14.104
+          },
+          {
+            "target": "raf",
+            "x": 373.0,
+            "y": 1079,
+            "before": 8,
+            "after": 9,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 1.228
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 18,
+            "after": 19,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 14.668
+          },
+          {
+            "target": "css",
+            "x": 381.5,
+            "y": 397,
+            "before": 9,
+            "after": 10,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 34.505
+          },
+          {
+            "target": "static",
+            "x": 3718,
+            "y": 2134,
+            "before": 19,
+            "after": 20,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 13.842
+          },
+          {
+            "target": "raf",
+            "x": 373.0,
+            "y": 1079,
+            "before": 9,
+            "after": 10,
+            "acknowledged": true,
+            "dispatch_and_observation_ms": 32.32
+          }
+        ]
+      },
+      "failures": [],
+      "passed": true,
+      "console": []
+    }
+  ],
+  "large_background": {
+    "width": 5150,
+    "height": 3433,
+    "color_type": "grayscale8",
+    "rgba_decoded_bytes": 70719800,
+    "encoded_bytes": 112393,
+    "source_sha256": "120f73bcf952732a4c21be42cff06438d800be3c168c9265e2d4c8a4290008eb"
+  },
+  "effective_fixture_sha256": "0e53e11a43a1eb5f95914bcb80000383fd0bcb47287919aa14d66c905506b8e3"
+}

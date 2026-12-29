@@ -1,0 +1,67 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Flexbox main axis and inline SVG paint</title>
+<style>
+  body { margin: 0; background: #e8edf2 }
+  #grid { display: grid; grid-template-columns: repeat(8, 80px) }
+  .box { width: 72px; height: 72px; margin: 4px; background: #203040; display: flex }
+  .box i { flex: none; width: 16px; height: 16px; background: #0c8 }
+  #colors { --brand: #3878bc; display: flex; color: #3878bc; background: #fff }
+  svg { display: block; width: 80px; height: 80px }
+  .icon path:first-child { fill: currentColor }
+  .icon path:last-child, .swatch g { fill: #9c3064 }
+  .swatch circle { fill: #4252c8 }
+  .stroke path { stroke: #1c9464 }
+  .change path { fill: #c42540 }
+  .active .change path { fill: #7038bc }
+  #labels { display: flex; background: white }
+  #labels svg { width: 160px }
+  #late { width: 2px; height: 2px; background: red }
+</style>
+<div id="grid"></div>
+<div id="colors">
+  <svg class="icon" viewBox="0 0 80 80"><path d="M0 0H40V80H0Z"/><path d="M40 0H80V80H40Z"/></svg>
+  <svg class="swatch" viewBox="0 0 80 80"><g><rect width="80" height="80"/><circle cx="40" cy="40" r="20"/></g></svg>
+  <svg class="stroke" fill="none" viewBox="0 0 80 80"><path d="M0 40H80" stroke-width="16"/></svg>
+  <svg class="change" fill="currentColor" viewBox="0 0 80 80"><path d="M0 0H80V80H0Z"/></svg>
+  <svg viewBox="0 0 80 80"><g><rect id="mutable" width="80" height="80" fill="red"/></g></svg>
+  <svg viewBox="0 0 80 80"><defs><linearGradient id="t"><stop stop-color="#f00"/><stop offset="1" stop-color="#00f"/></linearGradient></defs><rect width="80" height="80" fill="url(#t)"/></svg>
+  <svg id="brand" style="color: var(--brand)" viewBox="0 0 80 80">
+    <g style="fill: currentColor"><rect width="80" height="80"/></g>
+  </svg>
+  <svg viewBox="0 0 80 80" fill="none"><g class="swatch"><g><path d="M0 0H80V80H0Z"/></g></g></svg>
+</div>
+<div id="labels">
+  <svg><text x="8" y="46" font-size="26">Label</text></svg>
+  <svg><text x="8" y="46" font-size="26" font-family="Missing-Test-Family">Label</text></svg>
+  <svg><defs><path id="curve" d="M8 48Q80 12 150 48"/></defs>
+    <text font-size="20"><textPath href="#curve" textLength="130">A <tspan>B</tspan> C <tspan>D</tspan> E</textPath></text></svg>
+  <svg><text x="8" y="46" font-size="26">Label</text></svg>
+</div>
+<div id="late"></div>
+<script>
+  const axes = ["row", "row-reverse", "column", "column-reverse"];
+  const modes = ["flex-start", "flex-end", "start", "end", "space-between", "center", "left", "right"];
+  const grid = document.getElementById("grid");
+  for (const dir of ["ltr", "rtl"]) {
+    for (const axis of axes) {
+      for (const align of modes) {
+        const box = document.createElement("div");
+        box.className = "box";
+        box.style.cssText = "flex-direction:" + axis + ";justify-content:" + align;
+        box.dir = dir;
+        box.append(document.createElement("i"));
+        grid.append(box);
+      }
+    }
+  }
+  setTimeout(() => {
+    document.getElementById("colors").classList.add("active");
+    document.getElementById("mutable").setAttribute("fill", "#348850");
+    const brand = document.getElementById("brand");
+    if (brand.style.color === "var(--brand)" && !brand.hasAttribute("color") &&
+        !brand.firstElementChild.hasAttribute("fill")) {
+      document.getElementById("late").style.background = "lime";
+    }
+  }, 200);
+</script>
